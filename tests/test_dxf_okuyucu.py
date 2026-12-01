@@ -1,0 +1,115 @@
+"""Round trip with known truth: synthetic Bina -> DXF -> geometry-first reader -> adaptor -> Bina, compared at 1 mm.
+
+The reader never sees the synthetic model; truth is only used for comparison.
+"""
+import ezdxf
+import pytest
+from shapely.affinity import translate
+from shapely.ops import unary_union
+
+from algi.a1.adaptor import cevir
+from algi.okuma.dxf_okuyucu import oku
+from bina.geometri.cokgen import shapely_e
+from dogrula.sentetik.dxf_yaz import dxf_yaz
+from dogrula.sentetik.uretici import Parametre, uret
+
+TOL_MM = 1.0
+PROJE = {"kat_yuksekligi": 2.8, "subasman": 0.0}
+
+CASES = [
+    Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=2, mahal_sayisi=1),
+    Parametre(sekil="L", govde=(14000, 8000), kanat=(6000, 5000), kat_sayisi=2, mahal_sayisi=1),
+    Parametre(sekil="T", govde=(18000, 8000), kanat=(10000, 4000), kat_sayisi=1, mahal_sayisi=1),
+    Parametre(sekil="U", govde=(16000, 10000), kanat=(4000, 5000), kat_sayisi=2, mahal_sayisi=1),
+    Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=3, kademe=1000.0, mahal_sayisi=1),
+]
+
+
+def _walls(kat):
+    return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar])
+
+
+def _read(path, denizlik_m=0.9):
+    r = oku(path, denizlik_m=denizlik_m)   # sill height is an architect DECLARATION (generator default 900 mm)
+    b, sorular = cevir(r.sozluk, proje=PROJE, ad="test")
+    assert b is not None, [s.ayrinti for s in sorular + r.sorular]
+    return r, b
+
+
+def _aligned(truth, got):
+    """Translate truth so that floor 0 sits where the reader put it (reader origin = wall-bbox min of floor 0)."""
+    x0, y0, _, _ = _walls(truth.kat(0)).bounds
+    return lambda g: translate(g, -x0, -y0)
+
+
+@pytest.mark.parametrize("p", CASES, ids=lambda p: f"{p.sekil}-{p.kat_sayisi}k-kademe{p.kademe:g}")
+@pytest.mark.parametrize("birim_metre", [100.0, 1000.0], ids=["cm", "mm"])
+def test_round_trip_1mm(tmp_path, p, birim_metre):
+    truth = uret(p)
+    f = tmp_path / "plan.dxf"
+    dxf_yaz(truth, f, birim_metre=birim_metre)
+    r, got = _read(f)
+    assert r.rapor["mm_birim"] == pytest.approx(1000.0 / birim_metre)
+    assert len(got.katlar) == len(truth.katlar)
+    T = _aligned(truth, got)
+    for kt, kg in zip(truth.katlar, got.katlar):
+        assert len(kg.duvarlar) == len(kt.duvarlar)
+        assert len(kg.kolonlar) == len(kt.kolonlar)
+        assert sorted(b.tur for b in kg.bosluklar) == sorted(b.tur for b in kt.bosluklar)
+        # wall footprint union: Hausdorff distance at 1 mm
+        assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM
+        # columns and openings: every true element has a read element within 1 mm (centre and footprint)
+        for kind in ("kolonlar", "bosluklar"):
+            for e in getattr(kt, kind):
+                gt = T(shapely_e(e.prizma.taban))
+                best = min(getattr(kg, kind), key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
+                assert gt.hausdorff_distance(shapely_e(best.prizma.taban)) <= TOL_MM
+                assert best.prizma.yukseklik == pytest.approx(e.prizma.yukseklik, abs=TOL_MM)
+                assert best.prizma.z0 == pytest.approx(e.prizma.z0, abs=TOL_MM)
+        # rooms: one named room = NET inner area of the floor. The generator's room ignores columns; the net room
+        # is derived from the generator's own geometry (room minus true columns), never from the reader's output.
+        assert [m.ad for m in kg.mahaller] == [m.ad for m in kt.mahaller]
+        cols = unary_union([shapely_e(c.prizma.taban) for c in kt.kolonlar])
+        for mt, mg in zip(kt.mahaller, kg.mahaller):
+            net = T(shapely_e(mt.sinir).difference(cols))
+            assert net.symmetric_difference(shapely_e(mg.sinir)).area <= TOL_MM * net.length
+
+
+def test_layer_names_are_not_used(tmp_path):
+    """Same result when every entity is moved to layer '0' (name-independent detection)."""
+    truth = uret(CASES[1])
+    f, g = tmp_path / "a.dxf", tmp_path / "b.dxf"
+    dxf_yaz(truth, f)
+    doc = ezdxf.readfile(str(f))
+    for e in doc.modelspace():
+        e.dxf.layer = "0"
+    doc.saveas(str(g))
+    ra, rb = oku(f), oku(g)
+    assert ra.rapor == rb.rapor
+    ba, _ = cevir(ra.sozluk, proje=PROJE, ad="a")
+    bb, _ = cevir(rb.sozluk, proje=PROJE, ad="b")
+    for ka, kb in zip(ba.katlar, bb.katlar):
+        assert _walls(ka).symmetric_difference(_walls(kb)).area == pytest.approx(0.0, abs=1e-6)
+
+
+def test_unknowns_become_questions_not_values(tmp_path):
+    """Window sill and storey alignment are not in the drawing: they must come back as questions."""
+    truth = uret(CASES[0])
+    f = tmp_path / "plan.dxf"
+    dxf_yaz(truth, f)
+    r = oku(f)
+    ne = {s.ne for s in r.sorular}
+    assert "denizlik" in ne and "kat hizalaması" in ne
+    assert "denizlik" not in {s.ne for s in oku(f, denizlik_m=0.9).sorular}   # declared -> no question
+    assert "birim" not in ne   # generator writes $INSUNITS; header and geometry agree
+
+
+def test_unlabelled_room_split_is_reported(tmp_path):
+    """Two room names in one closed region (no partition wall drawn): reported, not silently split."""
+    truth = uret(Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=1, mahal_sayisi=2))
+    f = tmp_path / "plan.dxf"
+    dxf_yaz(truth, f)
+    r = oku(f)
+    assert any(s.ne == "mahal sınırı" for s in r.sorular)
+    b, _ = cevir(r.sozluk, proje=PROJE, ad="t")
+    assert len(b.kat(0).mahaller) == 1 and b.kat(0).mahaller[0].meta.guven == "TAHMIN"

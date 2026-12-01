@@ -1,0 +1,14 @@
+# Structural defaults (illustrative). These are ARCHITECT DECISIONS: a project declaration (proje.yaml) always wins
+# and is marked DOGRULANDI; a value from this file enters the model as TAHMIN (estimate) and opens a question.
+doseme_kalinligi_m: 0.12
+kiris_yuksekligi_m: 0.50
+cati:
+  egim_yuzde: 33
+  egim_aralik: [15, 45]         # outside this range generation stops with a question
+  sacak_m: 0.775
+  tip: "ahşap oturtma kırma"    # timber hipped roof
+  dis_hat_sadelestirme_mm: 150  # roof is built on the main outline; small jogs do not create roof planes
+parapet:
+  yukseklik_m: 1.10
+  azami_kalinlik_m: 0.15        # unnamed region's outer wall thinner than this -> parapet CANDIDATE (estimate + question)
+  mahal_adlari: [BALKON, TERAS]

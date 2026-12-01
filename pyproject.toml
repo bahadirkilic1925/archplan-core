@@ -1,0 +1,24 @@
+[project]
+name = "archplan-core"
+version = "0.1.0"
+description = "Geometry-first DXF floor-plan reader and building model with 1 mm round-trip verification"
+requires-python = ">=3.10"
+dependencies = [
+  "ezdxf>=1.4,<2",
+  "pydantic>=2.10,<3",
+  "shapely>=2.0,<3",
+  "numpy>=1.26",
+  "pyyaml>=6",
+  "ifcopenshell>=0.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "olcut"]

@@ -1,0 +1,68 @@
+# turet/stil/katalog.yaml — NEUTRAL drawing style (AIA-like layer names, ISO-like pen weights).
+# Geometry is NOT here: only layer name / lineweight (1/100 mm) / ACI colour / text sizes.
+# An office's own drafting language is a separate catalog with the same keys (not part of this repository).
+birim: cm
+kesit:
+  katmanlar:
+    kesilen_duvar:   {ad: A-SECT-WALL,        lw: 50, renk: 7}
+    siva:            {ad: A-SECT-PLST,        lw: 13, renk: 8}
+    kesilen_kolon:   {ad: A-SECT-STRC,        lw: 50, renk: 6}
+    kesilen_pencere: {ad: A-SECT-GLAZ,        lw: 25, renk: 4}
+    arkada:          {ad: A-SECT-BEYOND,      lw: 25, renk: 9}
+    uzak:            {ad: A-SECT-FAR,         lw: 13, renk: 9}
+    merdiven:        {ad: A-SECT-STAIR,       lw: 18, renk: 5}
+    doseme:          {ad: A-SECT-WALL,        lw: 50, renk: 7}
+    kesilen_kiris:   {ad: A-SECT-STRC,        lw: 50, renk: 6}
+    cati_kesit:      {ad: A-SECT-ROOF,        lw: 35, renk: 30}
+    cati_arkada:     {ad: A-SECT-ROOF-BEYOND, lw: 13, renk: 1}
+    kot:             {ad: A-ANNO-LEVL,        lw: 13, renk: 7}
+    yazi:            {ad: A-ANNO-TEXT,        lw: -3, renk: 3}
+  pencere_kasa_mm: 40        # window frame depth drawn in section
+  kapi_ustluk_mm: 100        # door head (lintel) square in section
+  kot_yazi_x_mm: -1500       # level-tag x position
+  kot_yazi_h_mm: 250
+  uzak_mm: 4000              # elements more than 4 m behind the cut -> far pen
+  baslik: "SECTION {harf}-{harf} - 1:50"
+  baslik_h_mm: 350
+gorunus:
+  katmanlar:
+    kutle:           {ad: A-ELEV-OUTL,        lw: 50, renk: 7}
+    kutle_arkada:    {ad: A-ELEV-OUTL,        lw: 25, renk: 7}
+    kutle_uzak:      {ad: A-ELEV-OUTL,        lw: 13, renk: 7}
+    dograma:         {ad: A-ELEV-GLAZ,        lw: 25, renk: 4}
+    arkada:          {ad: A-ELEV-BEYOND,      lw: 25, renk: 9}
+    uzak:            {ad: A-ELEV-FAR,         lw: 13, renk: 9}
+    kot:             {ad: A-ANNO-LEVL,        lw: 13, renk: 7}
+    tabii_zemin:     {ad: A-ELEV-GRND,        lw: -3, renk: 3}
+    cati:            {ad: A-ELEV-ROOF,        lw: 35, renk: 30}
+    oluk:            {ad: A-ROOF-GUTR,        lw: 18, renk: 3}
+    yazi:            {ad: A-ANNO-TEXT,        lw: -3, renk: 3}
+  derinlik_ince_mm: 500      # more than 0.5 m behind the front face -> one pen thinner
+  uzak_mm: 4000
+  ortulme_orani: 0.5         # an opening hidden by a wall in front for more than this share is not drawn
+  kenar_gorunum_orani: 0.5   # an opening seen edge-on (projected width below this share) is not drawn
+  kot_yazi_x_mm: -1500
+  kot_yazi_h_mm: 250
+  baslik: "{ad} ELEVATION - 1:50"
+  adlar: {"on": FRONT, "arka": REAR, "sag": RIGHT, "sol": LEFT}   # quoted: YAML 1.1 reads a bare `on` as true
+  baslik_h_mm: 350
+cati_plani:
+  katmanlar:
+    dis_hat:         {ad: A-ROOF-OUTL,        lw: 35, renk: 7}
+    oluk:            {ad: A-ROOF-GUTR,        lw: 18, renk: 3}
+    cati:            {ad: A-ROOF-LINE,        lw: 25, renk: 1}
+    dere:            {ad: A-ROOF-VALY,        lw: 25, renk: 4}
+    teras:           {ad: A-ROOF-LINE,        lw: 13, renk: 1}
+    ok:              {ad: A-ROOF-LINE,        lw: 13, renk: 1}
+    kesit_hat:       {ad: A-ANNO-SECT,        lw: 25, renk: 3}
+    kot:             {ad: A-ANNO-LEVL,        lw: 13, renk: 7}
+    yazi:            {ad: A-ANNO-TEXT,        lw: -3, renk: 3}
+  ok_boy_mm: 1000           # slope arrow length
+  ok_bas_mm: 200            # arrow head
+  egim_yazi: "%{egim:g}"
+  mahya_egim_orani: 0.05    # an inner edge whose end-level difference / length is below this is a RIDGE
+  kot_yazi_h_mm: 250
+  kesit_hat_tasma_mm: 1500  # section line overshoot beyond the eaves
+  kesit_harf_h_mm: 350
+  baslik: "ROOF PLAN - 1:50"
+  baslik_h_mm: 350
