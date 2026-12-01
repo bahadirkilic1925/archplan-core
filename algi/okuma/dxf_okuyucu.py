@@ -38,6 +38,10 @@ COLUMN_MAX_SIDE_MM = 1200.0
 WALL_THICKNESS_MM = (80.0, 600.0)        # plausible wall thickness band used for unit inference
 OPENING_INSIDE_RATIO = 0.95              # share of an opening's area that must lie inside walls
 TAG_MAX_DIST_MM = 2000.0                 # door/window tag search radius
+_EPS = 1e-6                              # drawing units. An opening as deep as its wall shares both long edges with it;
+                                         # on a rotated drawing GEOS can return a ZERO intersection for such near-coincident
+                                         # rectangles (measured: benchmark rot_30, case 213). Growing the host by a negligible
+                                         # epsilon makes the overlap test robust without changing any geometry.
 _UNITS_MM = {4: 1.0, 5: 10.0, 6: 1000.0}  # $INSUNITS: mm, cm, m
 _TAG = re.compile(r"^\s*([KP])\s*\d*\s+(\d+(?:[.,]\d+)?)\s*/\s*(\d+(?:[.,]\d+)?)\s*$", re.I)
 _AREA = re.compile(r"^\s*\d+(?:[.,]\d+)?\s*m(²|2)\s*$", re.I)
@@ -175,7 +179,7 @@ def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
     # 2) walls vs openings: an elongated polygon inside another elongated polygon is an opening
     for p in elongated:
         host = [q for q in elongated if q is not p and q.geom.area > p.geom.area
-                and q.geom.intersection(p.geom).area >= OPENING_INSIDE_RATIO * p.geom.area]
+                and q.geom.buffer(_EPS).intersection(p.geom).area >= OPENING_INSIDE_RATIO * p.geom.area]
         p.kind = "opening" if host else "wall"
     # 3) columns: compact and column sized
     for p in rest:

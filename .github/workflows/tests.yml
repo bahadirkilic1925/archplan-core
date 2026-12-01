@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e .[dev]
+      - run: pytest
+      - name: end-to-end demo with independent audit
+        run: |
+          archplan demo --shape U --storeys 3 --out out
+          python -c "import json,sys; s=json.load(open('out/summary.json')); a=s['independent_audit']; print(a); sys.exit(0 if all(v.startswith('PASS') for v in a.values()) else 1)"
+      - name: benchmark smoke (20 cases per perturbation)
+        run: archplan bench --n 20 --out bench-smoke

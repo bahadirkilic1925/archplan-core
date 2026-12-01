@@ -1,0 +1,83 @@
+# Roadmap
+
+Each item is written as an issue: why it matters, and a measurable acceptance criterion. Following the
+measure-first rules, "done" means the benchmark or the audit says so, not that the code exists.
+
+## Reader (algi/okuma)
+
+**R1 · Line-pair walls.** Most real drafts draw walls as two parallel LINEs, not closed polylines.
+*Accept:* new benchmark perturbation `line_pairs` (synthetic walls exploded to lines) reaches ≥ 299/300 at 1 mm.
+The existing rows do not regress.
+
+**R2 · Walls broken at openings.** Real plans interrupt the wall at a door and close it with jamb lines.
+*Accept:* perturbation `broken_walls` ≥ 299/300. Door width read from the gap matches the tag at 1 mm.
+
+**R3 · Door and window blocks.** Read INSERT blocks (and their attributes) as openings. Use geometry first
+and the block name only as a prior.
+*Accept:* perturbation `opening_blocks` ≥ 299/300. The test with layer names erased still passes.
+
+**R4 · Column-anchored storey alignment.** Replace envelope-centre alignment (a question today) with a
+column-trace match between storeys.
+*Accept:* the `kat hizalaması` question disappears when ≥ 3 columns match within 1 mm. A deliberately shifted
+upper floor is detected as a setback and raised as CONFLICT.
+
+**R5 · Noise-robust classification.** Benchmark `jitter_0.5` passes 0/300 at 1 mm, because vertex noise propagates
+unchanged. Add orthogonality / parallelism regularisation with an explicit, reported snap tolerance.
+*Accept:* `jitter_0.5` ≥ 290/300 at 1 mm. `none` and `rot_*` rows stay at their current values. Every
+snapped vertex is listed in the report.
+
+**R6 · Units without $INSUNITS and with a wrong header.** Perturbation that writes a misleading header.
+*Accept:* geometry wins, and exactly one `birim` question is raised per drawing.
+
+**R7 · Room splits from partition walls and room tags.** Today one closed region holding two names is reported, not split.
+*Accept:* synthetic generator emits interior partitions. Rooms are matched at 1 mm, and two names without a partition
+are still reported, not split.
+
+## Generation (turet)
+
+**G1 · Stairs from plan projection.** Section through a stair: steps from the plan's tread lines.
+*Accept:* synthetic stairs. Riser count and tread positions match the plan projection at 1 mm and are audited
+by the independent channel.
+
+**G2 · Dimension lines on sections and elevations.** Overall and storey dimensions as DXF DIMENSION entities.
+*Accept:* every dimension value is re-measured from the drawn geometry by the audit and agrees at 1 mm.
+
+**G3 · Foundation and plinth band.** The section currently ends at ±0.00.
+*Accept:* a declared plinth height and foundation depth are drawn. Undeclared values become questions, not defaults.
+
+## Verification (dogrula)
+
+**V1 · Elevation audit.** Extend the independent audit to elevations: opening positions on each façade
+against the raw plan projected onto that façade's axis.
+*Accept:* passes on all demo shapes, and mutation tests fail on a 5 mm shifted window and on a hidden window
+that is drawn.
+
+**V2 · Roof-plan audit.** Eaves outline in the roof plan against the raw plan outline offset by the
+declared eaves.
+*Accept:* 1 mm agreement, and a mutation test.
+
+**V3 · Public-dataset benchmark.** Run the reader on a license-compatible public CAD floor-plan dataset.
+There is no 1 mm truth there, so report physical consistency (closed rooms, stacked storeys, openings in walls) with
+denominators.
+*Accept:* a reproducible script and a table in `docs/benchmark/`. Dataset license recorded.
+
+**V4 · Benchmark history.** Store each benchmark run with commit hash and date. CI compares against the last
+run and fails on any row regression.
+*Accept:* CI job fails on an injected regression and passes otherwise.
+
+**V5 · Shapely buffer warnings.** The benchmark emits `RuntimeWarning: divide by zero encountered in buffer`
+on some cases. Results are unaffected, but the source is not yet located.
+*Accept:* the warning is traced to a call site, a regression case reproduces it, and the benchmark runs with
+warnings treated as errors.
+
+## Product surface
+
+**P1 · Viewer: section planes.** An interactive cutting plane in the 3D viewer that matches the generated
+sections.
+*Accept:* the plane position equals the section line used for `10_section_*.dxf`.
+
+**P2 · Viewer: open-questions panel.** List `sorular` in the viewer and highlight the element each question is about.
+*Accept:* every question with an element id highlights exactly that element.
+
+**P3 · Packaging.** Wheels on PyPI, `archplan run` documented with a real-world-style example (synthetic).
+*Accept:* `pip install archplan-core && archplan demo` works on a clean machine (CI job).

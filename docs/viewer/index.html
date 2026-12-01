@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>archplan model viewer</title>
+<style>
+  :root { --bg:#f6f5f2; --panel:#ffffffee; --ink:#1d1d1f; --mute:#6b6b70; --line:#d9d7d2; --acc:#2d5bd7;
+          --ok:#2e9d5b; --est:#d99a1e; --bad:#d23c3c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15161a; --panel:#1f2026ee; --ink:#ececef; --mute:#9a9aa3; --line:#33343b; --acc:#7aa2ff; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+               font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #view { position:fixed; inset:0; }
+  .panel { position:fixed; top:16px; left:16px; width:280px; max-width:calc(100vw - 32px); background:var(--panel);
+           border:1px solid var(--line); border-radius:12px; padding:14px 16px; backdrop-filter:blur(8px); }
+  h1 { font-size:15px; margin:0 0 2px; } .sub { color:var(--mute); font-size:12px; margin:0 0 12px; }
+  fieldset { border:0; padding:0; margin:0 0 12px; } legend { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin-bottom:4px; }
+  label { display:flex; align-items:center; gap:8px; padding:2px 0; cursor:pointer; }
+  input[type=range] { width:100%; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { flex:1; border:0; background:transparent; color:var(--ink); padding:6px 4px; cursor:pointer; font:inherit; font-size:12px; }
+  .seg button.on { background:var(--acc); color:#fff; }
+  .legend { display:none; gap:10px; font-size:12px; color:var(--mute); flex-wrap:wrap; margin-top:6px; }
+  .legend.on { display:flex; } .dot { width:10px; height:10px; border-radius:3px; display:inline-block; margin-right:4px; vertical-align:-1px; }
+  #info { position:fixed; right:16px; bottom:16px; width:320px; max-width:calc(100vw - 32px); background:var(--panel);
+          border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; display:none; }
+  #info b { font-size:13px; } #info code { font-size:11.5px; color:var(--mute); word-break:break-all; }
+  .stats { font-size:12px; color:var(--mute); border-top:1px solid var(--line); padding-top:8px; }
+  #drop { margin-top:8px; font-size:12px; color:var(--mute); } #drop input { font-size:11px; max-width:100%; }
+  @media (max-width:640px) { .panel { width:auto; right:16px; } #info { left:16px; width:auto; } }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div class="panel">
+  <h1 id="title">archplan model</h1>
+  <p class="sub">Building model read from a draft DXF. Drag to orbit · scroll to zoom</p>
+  <fieldset><legend>Colour by</legend>
+    <div class="seg"><button data-mode="type" class="on">Element type</button><button data-mode="conf">Confidence</button></div>
+    <div class="legend" id="legend"><span><i class="dot" style="background:var(--ok)"></i>verified</span>
+      <span><i class="dot" style="background:var(--est)"></i>estimate</span><span><i class="dot" style="background:var(--bad)"></i>conflict</span>
+      <span><i class="dot" style="background:#8c8c94"></i>derived</span></div>
+  </fieldset>
+  <fieldset><legend>Show</legend><div id="layers"></div></fieldset>
+  <fieldset><legend>Storeys up to: <span id="flv"></span></legend><input id="floors" type="range" min="0" max="0" value="0"></fieldset>
+  <div class="stats" id="stats"></div>
+  <div id="drop">Load another <code>model.json</code>: <input type="file" id="file" accept=".json,application/json"></div>
+</div>
+<div id="info"></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const KINDS = { duvarlar:["Walls","#e8e2d6"], kolonlar:["Columns","#8d8f99"], dosemeler:["Slabs","#c9c4ba"],
+                kirisler:["Beams","#a3a09a"], bosluklar:["Openings","#5b8def"], cati:["Roof","#b5583f"] };
+const CONF = { DOGRULANDI:"#2e9d5b", TAHMIN:"#d99a1e", CELISKI:"#d23c3c" };
+const S = 1/1000;  // mm -> m
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(30, 50, 20); scene.add(sun);
+const root = new THREE.Group(); scene.add(root);
+
+let groups = {}, meshes = [], mode = "type", model = null;
+const visible = Object.fromEntries(Object.keys(KINDS).map(k => [k, true]));
+
+function prism(pr, inflate = 0) {
+  const pts = pr.taban.dis.map(p => new THREE.Vector2(p.x * S, p.y * S));
+  const shape = new THREE.Shape(pts);
+  for (const h of pr.taban.delikler || []) shape.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p.x * S, p.y * S))));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: pr.yukseklik * S, bevelEnabled:false });
+  g.rotateX(-Math.PI / 2);                      // model (x, y, z-up) -> three (x, z, -y)
+  g.translate(0, pr.z0 * S, 0);
+  if (inflate) { g.computeBoundingBox(); const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
+                 g.translate(-c.x, -c.y, -c.z); g.scale(1 + inflate, 1.001, 1 + inflate); g.translate(c.x, c.y, c.z); }
+  return g;
+}
+function face(koseler) {   // planar roof face: triangulate in plan projection
+  const c2 = koseler.map(p => new THREE.Vector2(p.x, p.y));
+  const tris = THREE.ShapeUtils.triangulateShape(c2, []);
+  const pos = [];
+  for (const t of tris) for (const i of t) { const p = koseler[i]; pos.push(p.x * S, p.z * S, -p.y * S); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals(); return g;
+}
+function material(kind, meta) {
+  const col = mode === "conf" ? (CONF[meta?.guven] || "#8c8c94") : KINDS[kind][1];
+  const glass = kind === "bosluklar";
+  return new THREE.MeshStandardMaterial({ color: col, roughness:.85, metalness:0, side:THREE.DoubleSide,
+                                          transparent: glass, opacity: glass ? .55 : 1 });
+}
+function build() {
+  root.clear(); meshes = []; groups = {};
+  for (const k of Object.keys(KINDS)) { groups[k] = new THREE.Group(); root.add(groups[k]); }
+  const maxFloor = +document.getElementById("floors").value;
+  for (const kat of model.katlar) {
+    if (kat.no > maxFloor) continue;
+    for (const kind of ["duvarlar", "kolonlar", "dosemeler", "kirisler", "bosluklar"]) {
+      for (const o of kat[kind] || []) {
+        const m = new THREE.Mesh(prism(o.prizma, kind === "bosluklar" ? 0.02 : 0), material(kind, o.meta));
+        m.userData = { kind, id: o.id, meta: o.meta, extra: o.tur || o.rol || "" };
+        groups[kind].add(m); meshes.push(m);
+        if (kind !== "bosluklar") m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30),
+                                       new THREE.LineBasicMaterial({ color:0x000000, transparent:true, opacity:.18 })));
+      }
+    }
+  }
+  const top = Math.max(...model.katlar.map(k => k.no));
+  if (model.cati && maxFloor >= top) for (const y of model.cati.yuzeyler) {
+    const m = new THREE.Mesh(face(y.koseler), material("cati", y.meta));
+    m.userData = { kind:"cati", id:y.id, meta:y.meta, extra:`pitch ${model.cati.egim_yuzde ?? "?"}%` };
+    groups.cati.add(m); meshes.push(m);
+  }
+  for (const k of Object.keys(KINDS)) groups[k].visible = visible[k];
+}
+function frame() {
+  const box = new THREE.Box3().setFromObject(root), c = new THREE.Vector3(), s = new THREE.Vector3();
+  box.getCenter(c); box.getSize(s);
+  const r = Math.max(s.x, s.y, s.z);
+  controls.target.copy(c); camera.position.set(c.x + r * 1.1, c.y + r * .8, c.z + r * 1.3); controls.update();
+}
+function stats() {
+  const n = k => model.katlar.reduce((a, kat) => a + (kat[k] || []).length, 0);
+  const all = model.katlar.flatMap(k => ["duvarlar","kolonlar","bosluklar"].flatMap(x => k[x] || []));
+  const ver = all.filter(o => o.meta?.guven === "DOGRULANDI").length;
+  document.getElementById("stats").innerHTML =
+    `${model.katlar.length} storeys · ${n("duvarlar")} walls · ${n("kolonlar")} columns · ${n("bosluklar")} openings · `
+    + `${model.cati ? model.cati.yuzeyler.length : 0} roof planes<br>${ver}/${all.length} elements verified · `
+    + `${(model.sorular || []).length} open questions`;
+}
+function load(m) {
+  model = m;
+  document.getElementById("title").textContent = m.ad || "archplan model";
+  const f = document.getElementById("floors"), top = Math.max(...m.katlar.map(k => k.no));
+  f.min = Math.min(...m.katlar.map(k => k.no)); f.max = top; f.value = top;
+  document.getElementById("flv").textContent = top;
+  build(); frame(); stats();
+}
+
+// UI
+const lay = document.getElementById("layers");
+for (const [k, [name]] of Object.entries(KINDS)) {
+  const l = document.createElement("label");
+  l.innerHTML = `<input type="checkbox" checked> ${name}`;
+  l.querySelector("input").onchange = e => { visible[k] = e.target.checked; if (groups[k]) groups[k].visible = visible[k]; };
+  lay.appendChild(l);
+}
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
+  mode = b.dataset.mode; document.getElementById("legend").classList.toggle("on", mode === "conf"); build();
+});
+document.getElementById("floors").oninput = e => { document.getElementById("flv").textContent = e.target.value; build(); };
+document.getElementById("file").onchange = async e => { const f = e.target.files[0]; if (f) load(JSON.parse(await f.text())); };
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), info = document.getElementById("info");
+let hovered = null;
+renderer.domElement.addEventListener("pointermove", e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(meshes.filter(m => m.parent.visible), false)[0];
+  if (hovered) hovered.material.emissive?.setHex(0); hovered = hit?.object || null;
+  if (!hovered) { info.style.display = "none"; return; }
+  hovered.material.emissive.setHex(0x333333);
+  const u = hovered.userData, mt = u.meta || {};
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  info.innerHTML = `<b>${esc(KINDS[u.kind][0].replace(/s$/, ""))}</b> ${esc(u.extra)}<br><code>${esc(u.id)}</code><br>`
+    + `source: <b>${esc(mt.kaynak ?? "–")}</b> · confidence: <b style="color:${CONF[mt.guven] || "inherit"}">${esc(mt.guven ?? "–")}</b>`
+    + (mt.yuzey ? ` · face: ${esc(mt.yuzey)}` : "")
+    + ((mt.kanit || []).length ? `<br>evidence: <code>${esc(mt.kanit.slice(0, 3).join(" · "))}</code>` : "");
+  info.style.display = "block";
+});
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+fetch("model.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(load)
+  .catch(() => { document.getElementById("stats").textContent = "Open via a web server (python -m http.server) or load a model.json below."; });
+</script>
+</body>
+</html>

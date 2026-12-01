@@ -1,0 +1,207 @@
+"""Randomised round-trip benchmark with perturbations.
+
+    python -m dogrula.benchmark --n 300 --seed 7 --out docs/benchmark
+
+For every case: a random synthetic building (known truth) is written to DXF, the DXF is perturbed
+(independently of the reader), read back, turned into a model and compared element by element with the
+truth. Every score line carries its denominator (cases attempted), the failure classes and the threshold.
+
+Perturbations
+  none        clean drawing (cm units)
+  units_mm    same drawing in millimetre units
+  no_layers   every entity moved to layer "0" (name-independent detection)
+  rot_0.5     whole drawing rotated 0.5 deg (typical hand-drafted skew)
+  rot_30      whole drawing rotated 30 deg
+  jitter_0.1  every polygon vertex displaced by N(0, 0.1 mm)
+  jitter_0.5  every polygon vertex displaced by N(0, 0.5 mm)
+  no_tags     door/window tags deleted (expected: openings NOT modelled, one question each — never invented)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import re
+import statistics
+import tempfile
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import ezdxf
+from ezdxf.math import Matrix44
+from shapely.affinity import rotate as s_rotate, translate as s_translate
+from shapely.ops import unary_union
+
+from algi.a1.adaptor import cevir
+from algi.okuma.dxf_okuyucu import oku
+from bina.geometri.cokgen import shapely_e
+from dogrula.sentetik.dxf_yaz import dxf_yaz
+from dogrula.sentetik.uretici import Parametre, uret
+
+TOL_MM = 1.0
+PERTURBATIONS = ["none", "units_mm", "no_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags"]
+_TAG = re.compile(r"^\s*[KP]\d*\s+\d")
+
+
+def random_parametre(rng: random.Random) -> Parametre:
+    sekil = rng.choice(["dikdortgen", "L", "T", "U"])
+    a = rng.randrange(9000, 24001, 100)
+    b = rng.randrange(7000, 14001, 100)
+    kanat = (0.0, 0.0)
+    if sekil == "L":
+        kanat = (rng.randrange(3000, int(a * 0.6), 100), rng.randrange(3000, 7001, 100))
+    elif sekil == "T":
+        kanat = (rng.randrange(4000, int(a * 0.7), 100), rng.randrange(3000, 7001, 100))
+    elif sekil == "U":
+        kanat = (rng.randrange(3000, int(a * 0.35), 100), rng.randrange(3000, 7001, 100))
+    katlar = rng.randint(1, 4)
+    kademe = rng.choice([0.0, 0.0, 0.0, 600.0, 1000.0]) if katlar > 1 and sekil == "dikdortgen" else 0.0
+    return Parametre(sekil=sekil, govde=(float(a), float(b)), kanat=(float(kanat[0]), float(kanat[1])),
+                     kat_sayisi=katlar, kat_yukseklik=float(rng.choice([2800, 3000, 3200])),
+                     duvar_kalinlik=float(rng.choice([150, 200, 250, 300])), kolon=float(rng.choice([300, 350, 400, 500])),
+                     kademe=kademe, mahal_sayisi=1)
+
+
+def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
+    """Apply a perturbation to the DXF file. Returns the rotation in degrees (0 if none)."""
+    doc = ezdxf.readfile(str(src))
+    msp = doc.modelspace()
+    deg = 0.0
+    if kind == "no_layers":
+        for e in msp:
+            e.dxf.layer = "0"
+    elif kind.startswith("rot_"):
+        deg = float(kind.split("_")[1])
+        m = Matrix44.z_rotate(math.radians(deg))
+        for e in msp:
+            e.transform(m)
+    elif kind.startswith("jitter_"):
+        sigma_mm = float(kind.split("_")[1])
+        unit_mm = 10.0  # benchmark writes cm drawings for every perturbation except units_mm
+        for e in msp.query("LWPOLYLINE"):
+            pts = [(x + rng.gauss(0, sigma_mm) / unit_mm, y + rng.gauss(0, sigma_mm) / unit_mm) for x, y in e.get_points("xy")]
+            e.set_points(pts, format="xy")
+    elif kind == "no_tags":
+        for e in list(msp.query("TEXT")):
+            if _TAG.match(e.dxf.text or ""):
+                msp.delete_entity(e)
+    doc.saveas(str(dst))
+    return deg
+
+
+@dataclass
+class Result:
+    ok: bool
+    failure: str = ""
+    max_err_mm: float = 0.0
+    questions: int = 0
+    seconds: float = 0.0
+    detail: dict = field(default_factory=dict)
+
+
+def _walls(kat):
+    return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar])
+
+
+def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path) -> Result:
+    t0 = time.perf_counter()
+    truth = uret(p)
+    # unique names per case: reusing one file name hit a Windows file lock (instrument defect, jitter case 290)
+    stem = f"{kind}-{rng.getrandbits(32):08x}"
+    raw, f = tmp / f"{stem}-raw.dxf", tmp / f"{stem}.dxf"
+    dxf_yaz(truth, raw, birim_metre=1000.0 if kind == "units_mm" else 100.0)
+    deg = _perturb(raw, f, kind, rng)
+    try:
+        r = oku(f, denizlik_m=p.pencere[2] / 1000.0)
+        got, sorular = cevir(r.sozluk, proje={"kat_yuksekligi": p.kat_yukseklik / 1000.0, "subasman": 0.0}, ad="bench")
+    except Exception as e:  # a crash is a failure class, not a skipped case
+        return Result(False, f"crash:{type(e).__name__}", seconds=time.perf_counter() - t0)
+    nq = len(r.sorular) + len(sorular)
+    if got is None:
+        return Result(False, "no_model", questions=nq, seconds=time.perf_counter() - t0)
+    if len(got.katlar) != len(truth.katlar):
+        return Result(False, "floor_count", questions=nq, seconds=time.perf_counter() - t0)
+
+    # truth in the reader's frame: rotate like the drawing, then move floor-0 wall-bbox min to the origin
+    def rot(g):
+        return s_rotate(g, deg, origin=(0, 0)) if deg else g
+    x0, y0, _, _ = rot(_walls(truth.kat(0))).bounds
+
+    def T(g):
+        return s_translate(rot(g), -x0, -y0)
+
+    err = 0.0
+    for kt, kg in zip(truth.katlar, got.katlar):
+        if len(kg.duvarlar) != len(kt.duvarlar) or len(kg.kolonlar) != len(kt.kolonlar):
+            return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0)
+        err = max(err, T(_walls(kt)).hausdorff_distance(_walls(kg)))
+        for e in kt.kolonlar:
+            gt = T(shapely_e(e.prizma.taban))
+            best = min(kg.kolonlar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
+            err = max(err, gt.hausdorff_distance(shapely_e(best.prizma.taban)))
+        if kind == "no_tags":
+            if kg.bosluklar:   # an opening without a tag must NOT be modelled (height unknown)
+                return Result(False, "invented_opening", questions=nq, seconds=time.perf_counter() - t0)
+            continue
+        if sorted(b.tur for b in kg.bosluklar) != sorted(b.tur for b in kt.bosluklar):
+            return Result(False, "opening_type", questions=nq, seconds=time.perf_counter() - t0)
+        for e in kt.bosluklar:
+            gt = T(shapely_e(e.prizma.taban))
+            best = min(kg.bosluklar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
+            err = max(err, gt.hausdorff_distance(shapely_e(best.prizma.taban)),
+                      abs(best.prizma.z0 - e.prizma.z0), abs(best.prizma.yukseklik - e.prizma.yukseklik))
+    if kind == "no_tags":
+        n_open = sum(len(k.bosluklar) for k in truth.katlar)
+        n_q = sum(1 for s in sorular if s.ne == "yükseklik")
+        if n_q != n_open:
+            return Result(False, "missing_question", err, nq, time.perf_counter() - t0)
+    ok = err <= TOL_MM
+    return Result(ok, "" if ok else "over_1mm", round(err, 4), nq, time.perf_counter() - t0)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="randomised round-trip benchmark")
+    ap.add_argument("--n", type=int, default=300, help="cases per perturbation")
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--out", type=Path, default=Path("docs/benchmark"))
+    ap.add_argument("--only", nargs="*", default=None)
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    rows, raw = [], {}
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        for kind in (a.only or PERTURBATIONS):
+            rng = random.Random(f"{a.seed}-{kind}")
+            res = [run_case(random_parametre(rng), kind, rng, tmp) for _ in range(a.n)]
+            fails: dict[str, int] = {}
+            for r in res:
+                if not r.ok:
+                    fails[r.failure] = fails.get(r.failure, 0) + 1
+            errs = [r.max_err_mm for r in res if r.failure in ("", "over_1mm")]
+            rows.append({"perturbation": kind, "passed": sum(r.ok for r in res), "cases": len(res),
+                         "failures": fails, "median_err_mm": round(statistics.median(errs), 4) if errs else None,
+                         "max_err_mm": round(max(errs), 4) if errs else None,
+                         "median_questions": statistics.median(r.questions for r in res),
+                         "seconds_per_case": round(statistics.mean(r.seconds for r in res), 3)})
+            raw[kind] = [r.__dict__ for r in res]
+            print(f"{kind:12s} {rows[-1]['passed']}/{rows[-1]['cases']}  fails={fails}  max={rows[-1]['max_err_mm']} mm")
+    meta = {"seed": a.seed, "n_per_perturbation": a.n, "threshold_mm": TOL_MM,
+            "threshold_source": "fixed before the run: 1 mm (architectural dimensions have no tolerance)",
+            "label": "ACCURACY vs independently generated synthetic truth (not fidelity to own output)",
+            "denominator": "cases attempted per perturbation; crashes and missing models count as failures"}
+    (a.out / "results.json").write_text(json.dumps({"meta": meta, "rows": rows, "cases": raw}, indent=1), encoding="utf-8")
+    lines = ["| perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |",
+             "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        fc = ", ".join(f"{k} {v}" for k, v in sorted(r["failures"].items())) or "—"
+        lines.append(f"| `{r['perturbation']}` | **{r['passed']} / {r['cases']}** | {fc} | {r['median_err_mm']} | "
+                     f"{r['max_err_mm']} | {r['median_questions']} | {r['seconds_per_case']} |")
+    (a.out / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

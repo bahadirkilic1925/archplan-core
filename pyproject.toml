@@ -3,6 +3,7 @@ name = "archplan-core"
 version = "0.1.0"
 description = "Geometry-first DXF floor-plan reader and building model with 1 mm round-trip verification"
 requires-python = ">=3.10"
+readme = "README.md"
 dependencies = [
   "ezdxf>=1.4,<2",
   "pydantic>=2.10,<3",
@@ -11,6 +12,9 @@ dependencies = [
   "pyyaml>=6",
   "ifcopenshell>=0.8",
 ]
+
+[project.scripts]
+archplan = "cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6.100"]
@@ -21,4 +25,8 @@ pythonpath = ["."]
 addopts = "-q"
 
 [tool.setuptools]
-packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "olcut"]
+packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "olcut", "turet", "turet.stil"]
+py-modules = ["cli", "pipeline", "demo"]
+
+[tool.setuptools.package-data]
+"turet.stil" = ["katalog.yaml"]

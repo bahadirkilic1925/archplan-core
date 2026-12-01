@@ -12,18 +12,35 @@ drawing set from that model only. When the drawing does not say something, the p
 | **Front elevation (output)** | **Roof plan (output)** |
 | ![elevation](docs/img/elevation.png) | ![roof plan](docs/img/roof_plan.png) |
 
-*All images are produced by `python demo.py` from a synthetic plan. No real project data ships with this repository.*
+*All images are produced by `archplan demo` from a synthetic plan. No real project data ships with this repository.*
+
+![3D viewer coloured by confidence: walls, windows and roof verified (green); slab and beam thickness are rule defaults, so they are estimates (amber)](docs/img/viewer.jpg)
+
+**Highlights**
+
+- **Measured, not claimed:** **2,100 of 2,400 randomised buildings round-trip at 1 mm** across 8 perturbations, including a 30° rotated drawing, erased layer names and deleted door/window tags. Vertex noise of σ = 0.5 mm fails all 300. See the [benchmark](#benchmark), including the row that fails.
+- **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
+  file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
+- **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
+  its source and confidence, and the [3D viewer](docs/viewer/) can colour the building by confidence.
+- **A written engineering method:** a [methodology handbook](docs/methodology/) (~13,000 words) on measure-first
+  development, reading messy architectural DXF, separating architect decisions from derived facts, and
+  running AI agents for diagnosis.
 
 ## Quick start
 
 ```bash
 pip install -e .[dev]
-python demo.py --sekil T --katlar 2 --out out     # shapes: dikdortgen | L | T | U
-pytest                                            # 133 tests
+archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
+archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
+archplan bench --n 300                            # randomised benchmark (≈15 min)
+pytest                                            # 147 tests
 ```
 
 `out/` then holds the draft plan, two sections, four elevations, the roof plan, an IFC 4.3 model,
-`model.json` and `QUESTIONS.md`, the open questions the pipeline could not answer from the drawing.
+`model.json`, `AUDIT.json` (independent audit) and `QUESTIONS.md`, the open questions the pipeline
+could not answer from the drawing. Open `docs/viewer/` through any static server
+(`python -m http.server`) and load the `model.json` to inspect the model in 3D.
 
 ## Pipeline
 
@@ -33,8 +50,11 @@ draft DXF ──► algi/okuma   geometry-first reader          (DXF → reader 
                                                               rooms, slabs, beams, roof)
           ──► bina/        model schema, invariants, geometry kernels, IFC export
           ──► turet/       sections · elevations · roof plan (from the model only, never from DXF)
-          ──► dogrula/     synthetic generator, metamorphic tests, round-trip checks
+          ──► dogrula/     synthetic generator, metamorphic tests, benchmark, independent audit
 ```
+
+The audit reads two files, the raw draft plan and the generated section. It shares no code path with the
+reader or the generators.
 
 ## Design principles
 
@@ -68,8 +88,39 @@ draft DXF ──► algi/okuma   geometry-first reader          (DXF → reader 
 | Model invariants (storey stacking, openings inside walls, outline closure) | `tests/test_degismez*.py` |
 | Sections, elevations, roof plan: cut / beyond / far pens, hidden openings, roof profile and silhouette | `tests/test_kesit*.py`, `test_gorunus.py`, `test_cati_plani.py` |
 | IFC 4.3 export validates with zero errors | `tests/test_ifc.py` |
+| Independent audit: section vs raw plan at 1 mm, through doors too; fails on a 5 mm shift, a deleted wall, a plan without units | `tests/test_denetim.py` |
+| CLI end to end (`archplan demo`, `archplan run`) | `tests/test_cli.py` |
 
-Two defects this suite found while the repository was being assembled:
+## Benchmark
+
+Each case is a random building with known truth: shape T / L / U / rectangle, 1–4 storeys, setbacks, wall
+150–300 mm and column 300–500 mm. It is written to DXF, the file is perturbed independently of the reader, and the result is read back and compared
+element by element. Command: `archplan bench --n 300 --seed 7`. Threshold: **1 mm, fixed before the run.** Denominator:
+cases attempted, so crashes and missing models count as failures.
+
+| perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |
+|---|---|---|---|---|---|---|
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.287 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.264 |
+| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.214 |
+| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 5.0 | 0.26 |
+| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 5.0 | 0.215 |
+| `jitter_0.1` | **300 / 300** | — | 0.5099 | 0.8062 | 5.0 | 0.205 |
+| `jitter_0.5` | **0 / 300** | over_1mm 300 | 2.5268 | 3.8275 | 5.0 | 0.204 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 21.0 | 0.163 |
+
+How to read it:
+
+- `no_tags` passes because the pipeline **refuses** to model openings whose size is not written. It raises one question each
+  (median 21 questions) instead of inventing heights.
+- `jitter_*` rows measure what happens when vertices are noisy. The reader does not denoise yet, so input noise
+  passes through amplified roughly 5×: σ = 0.1 mm → max 0.81 mm (pass), σ = 0.5 mm → median 2.5 mm (fail). The
+  1 mm threshold was **not** relaxed after seeing this. Fixing it is roadmap item R5.
+- The first run of this benchmark had one failure in `rot_30` (a real numerical bug, described below) and one
+  crash in `jitter_0.5` (a file lock in the benchmark harness itself, i.e. an instrument defect). Both were fixed
+  and the table above is the re-run.
+
+Defects this suite found while the repository was being assembled:
 
 - **The synthetic generator had a defect.** At re-entrant corners of T and U plans two wall bodies touched at a
   single point, so the room never closed. The reader now treats walls *plus columns* as the enclosing body,
@@ -77,6 +128,12 @@ Two defects this suite found while the repository was being assembled:
 - **"Net room" was a definition gap, not a reader bug.** The generator's rooms ignored the corners of
   columns that stick out of the walls. The test's truth is now derived from the generator's own columns,
   never from the reader's output, so the test was not bent to fit the code.
+- **The audit was weaker than it looked.** Its first mutation test (delete a wall from the section) passed,
+  because the beam above the wall covered the same interval. The audit now samples at floor level, where
+  a plan cut is.
+- **A numerical failure in a rotated drawing.** In benchmark row `rot_30`, case 213, the wall was 300 mm thick,
+  exactly as deep as its window. GEOS returned a *zero* intersection for those near-coincident rectangles, so
+  a window was read as a wall. Fixed with a negligible epsilon, and the case is now a regression test.
 
 ## Lessons from real drawings (anonymised)
 
@@ -105,11 +162,18 @@ projects, metamorphic tests and the measure-first rules above.
 
 ## Roadmap
 
-- [ ] Line-pair wall reader (two parallel lines → wall body) with gap closing at openings
-- [ ] Block and attribute reading for doors and windows
-- [ ] Column-anchored storey alignment
-- [ ] Public-dataset benchmark (license-compatible CAD floor plans)
-- [ ] Stair sections from plan projection
+Written as issues with measurable acceptance criteria: [docs/ROADMAP.md](docs/ROADMAP.md). The next items are
+line-pair walls, walls broken at openings, door and window blocks, column-anchored storey alignment,
+noise-robust classification (the failing `jitter_0.5` row), an elevation audit, stairs and a public-dataset benchmark.
+
+## Documentation
+
+| | |
+|---|---|
+| [Methodology handbook](docs/methodology/) | measure-first development · reading architectural DXF · architect decisions vs derived facts · parallel diagnosis with AI agents |
+| [Architecture decisions](docs/adr/) | five ADRs, each with the alternative that was rejected |
+| [3D viewer](docs/viewer/) | static three.js viewer for `model.json`, with colour-by-confidence and per-element provenance on hover |
+| [Benchmark data](docs/benchmark/) | every case with its parameters, result and failure class |
 
 ## Repository layout
 
@@ -119,9 +183,10 @@ projects, metamorphic tests and the measure-first rules above.
 | `algi/a1/` | reader dictionary → model; outline, structure (slabs, beams, roof), sheet-leak repair |
 | `bina/` | model schema (pydantic), invariants, geometry (polygons, prisms, straight skeleton), IFC export |
 | `turet/` | section, elevation and roof-plan generators; DXF writer; style catalog |
-| `dogrula/` | synthetic building generator and DXF writer, metamorphic checks |
+| `dogrula/` | synthetic generator and DXF writer, metamorphic checks, benchmark, independent audit |
 | `olcut/` | measurement contract schema: every score line has a denominator, a label and a threshold source |
 | `kurallar/` | tolerances and structural defaults (data, not code) |
+| `pipeline.py`, `cli.py` | the chain as one function, and the `archplan` command |
 
 Identifiers are Turkish, since the product serves Turkish practices. A short glossary: *bina* building ·
 *kat* storey · *duvar* wall · *kolon* column · *boşluk* opening · *kapı/pencere* door/window ·

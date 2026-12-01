@@ -113,3 +113,17 @@ def test_unlabelled_room_split_is_reported(tmp_path):
     assert any(s.ne == "mahal sınırı" for s in r.sorular)
     b, _ = cevir(r.sozluk, proje=PROJE, ad="t")
     assert len(b.kat(0).mahaller) == 1 and b.kat(0).mahaller[0].meta.guven == "TAHMIN"
+
+
+def test_regression_rotated_drawing_opening_as_deep_as_wall(tmp_path):
+    """Benchmark rot_30 case 213: wall 300 mm = window depth, drawing rotated 30 deg. GEOS returned a zero
+    intersection for the near-coincident rectangles and a window was read as a wall."""
+    import random
+    from dogrula.benchmark import _perturb
+    p = Parametre(sekil="T", govde=(12000.0, 7200.0), kanat=(6800.0, 3900.0), kat_sayisi=1, kat_yukseklik=3200.0,
+                  duvar_kalinlik=300.0, kolon=300.0, mahal_sayisi=1)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "rot.dxf"
+    dxf_yaz(uret(p), raw)
+    _perturb(raw, f, "rot_30", random.Random(0))
+    r = oku(f, denizlik_m=0.9)
+    assert r.rapor["duvar"] == 8 and r.rapor["bosluk"] == 7
