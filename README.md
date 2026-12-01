@@ -1,5 +1,9 @@
 # archplan-core
 
+[![tests](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml/badge.svg)](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml)
+[![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![3D viewer](https://img.shields.io/badge/3D%20viewer-live-2e9d5b.svg)](https://bahadirkilic1925.github.io/archplan-core/viewer/)
+
 **Draft floor-plan DXF → verified building model → sections, elevations, roof plan (DXF) and IFC.**
 
 A geometry-first pipeline for architectural drawing production. It reads an architect's draft plan,
@@ -22,7 +26,7 @@ drawing set from that model only. When the drawing does not say something, the p
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
-  its source and confidence, and the [3D viewer](docs/viewer/) can colour the building by confidence.
+  its source and confidence, and the [live 3D viewer](https://bahadirkilic1925.github.io/archplan-core/viewer/) colours the building by confidence.
 - **A written engineering method:** a [methodology handbook](docs/methodology/) (~13,000 words) on measure-first
   development, reading messy architectural DXF, separating architect decisions from derived facts, and
   running AI agents for diagnosis.
@@ -162,7 +166,7 @@ projects, metamorphic tests and the measure-first rules above.
 
 ## Roadmap
 
-Written as issues with measurable acceptance criteria: [docs/ROADMAP.md](docs/ROADMAP.md). The next items are
+Written as [issues](https://github.com/bahadirkilic1925/archplan-core/issues) with measurable acceptance criteria (also in [docs/ROADMAP.md](docs/ROADMAP.md)). The next items are
 line-pair walls, walls broken at openings, door and window blocks, column-anchored storey alignment,
 noise-robust classification (the failing `jitter_0.5` row), an elevation audit, stairs and a public-dataset benchmark.
 
@@ -172,7 +176,7 @@ noise-robust classification (the failing `jitter_0.5` row), an elevation audit, 
 |---|---|
 | [Methodology handbook](docs/methodology/) | measure-first development · reading architectural DXF · architect decisions vs derived facts · parallel diagnosis with AI agents |
 | [Architecture decisions](docs/adr/) | five ADRs, each with the alternative that was rejected |
-| [3D viewer](docs/viewer/) | static three.js viewer for `model.json`, with colour-by-confidence and per-element provenance on hover |
+| [3D viewer (live)](https://bahadirkilic1925.github.io/archplan-core/viewer/) | static three.js viewer for `model.json`, with colour-by-confidence and per-element provenance on hover |
 | [Benchmark data](docs/benchmark/) | every case with its parameters, result and failure class |
 
 ## Repository layout
