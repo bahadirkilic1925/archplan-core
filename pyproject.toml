@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Geometry-first DXF floor-plan reader and building model with 1 mm round-trip verification"
 requires-python = ">=3.10"
 readme = "README.md"
+license = {text = "AGPL-3.0-or-later"}
 dependencies = [
   "ezdxf>=1.4,<2",
   "pydantic>=2.10,<3",

@@ -195,4 +195,5 @@ Identifiers are Turkish, since the product serves Turkish practices. A short glo
 
 ## License
 
-TBD.
+[GNU AGPL-3.0](LICENSE). You may use, study and modify the code. If you run a modified version as a network
+service, you must publish your changes under the same license. For other licensing, open an issue.
