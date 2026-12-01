@@ -16,6 +16,7 @@ from algi.okuma.dxf_okuyucu import oku
 from bina.geometri.prizma import Hat
 from bina.ifc_disa import ifc_yaz, dogrula as ifc_dogrula
 from bina.sema import Nokta2
+from dogrula.denetim import kesit_denetle
 from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import Parametre, uret
 from turet.cati_plani import cati_plani_dxf
@@ -61,8 +62,15 @@ def main() -> int:
     hatlar = {"A": Hat(a=Nokta2(x=xm + 350, y=y0 - 2000), b=Nokta2(x=xm + 350, y=y1 + 2000)),   # vertical cut
               "B": Hat(a=Nokta2(x=x0 - 2000, y=ym + 350), b=Nokta2(x=x1 + 2000, y=ym + 350))}   # horizontal cut
     out = {}
+    bands = [(k.kot, k.kot + k.yukseklik) for k in bina.katlar]
+    audit = {}
     for harf, hat in hatlar.items():
-        out[f"section_{harf}"] = kesit_dxf(bina, hat, harf, stil, a.out / f"10_section_{harf}-{harf}.dxf")
+        sec = a.out / f"10_section_{harf}-{harf}.dxf"
+        out[f"section_{harf}"] = kesit_dxf(bina, hat, harf, stil, sec)
+        # independent audit: raw draft plan vs generated section file, 1 mm (never the model)
+        r_a = kesit_denetle(taslak, sec, ((hat.a.x, hat.a.y), (hat.b.x, hat.b.y)), bands, stil)
+        audit[f"section_{harf}"] = {"ok": r_a.ok, "max_dev_mm": r_a.max_dev_mm, "bands": r_a.bands, "problems": r_a.problems}
+    (a.out / "AUDIT.json").write_text(json.dumps(audit, indent=1, ensure_ascii=False), encoding="utf-8")
     for yon in ("on", "arka", "sag", "sol"):
         out[f"elevation_{yon}"] = gorunus_dxf(bina, yon, stil, a.out / f"20_elevation_{yon}.dxf")
     out["roof_plan"] = cati_plani_dxf(bina, stil, a.out / "30_roof_plan.dxf", hatlar=hatlar)
@@ -77,7 +85,8 @@ def main() -> int:
     (a.out / "model.json").write_text(bina.model_dump_json(indent=1), encoding="utf-8")
     summary = {"reader": r.rapor, "floors": len(bina.katlar), "questions": len(sorular),
                "roof_planes": len(bina.cati.yuzeyler) if bina.cati else 0,
-               "ifc_errors": out["ifc_validation"].get("hata")}
+               "ifc_errors": out["ifc_validation"].get("hata"),
+               "independent_audit": {k: f"{'PASS' if v['ok'] else 'FAIL'} (max {v['max_dev_mm']} mm)" for k, v in audit.items()}}
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
     print(f"files in {a.out}/: " + ", ".join(sorted(f.name for f in a.out.iterdir())))
