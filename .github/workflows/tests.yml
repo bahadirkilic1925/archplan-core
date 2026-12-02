@@ -1,6 +1,20 @@
 name: tests
 on: [push, pull_request]
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .[dev]
+      - name: ruff
+        run: ruff check .
+      - name: mypy
+        run: mypy
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -14,10 +28,11 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e .[dev]
-      - run: pytest
-      - name: end-to-end demo with independent audit
+      - name: tests with coverage (fails under 85 %)
+        run: pytest --cov --cov-report=term
+      - name: end-to-end demo; every audit (section, elevation, roof plan, dimensions) must PASS
         run: |
           archplan demo --shape U --storeys 3 --out out
-          python -c "import json,sys; s=json.load(open('out/summary.json')); a=s['independent_audit']; print(a); sys.exit(0 if all(v.startswith('PASS') for v in a.values()) else 1)"
+          python -c "import json,sys; s=json.load(open('out/summary.json')); a=list(s['independent_audit'].values())+[s['dimension_audit']]; print(a); sys.exit(0 if all(v.startswith('PASS') for v in a) else 1)"
       - name: benchmark smoke (20 cases per perturbation; any crash or numeric warning fails the build)
         run: python -W error::RuntimeWarning -m dogrula.benchmark --n 20 --out bench-smoke --strict

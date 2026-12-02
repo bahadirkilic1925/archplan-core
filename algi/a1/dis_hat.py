@@ -3,15 +3,17 @@
 Kapanmazsa None (uydurma yok). Parametreler kurallar/degismez.yaml.
 """
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+
 import yaml
-from shapely.geometry import Polygon, MultiPolygon
-from shapely.ops import unary_union
 from shapely import BufferJoinStyle
+from shapely.geometry import MultiPolygon, Polygon
+from shapely.ops import unary_union
+
+from bina.geometri.cokgen import shapely_den, shapely_e
 from bina.sema import Cokgen
-from bina.geometri.cokgen import shapely_e, shapely_den
 
 KOK = Path(__file__).resolve().parents[2]
 
@@ -36,7 +38,7 @@ def _mitre(g, d: float):
 
 
 def dis_hat(cokgenler: list[Cokgen], kapatma_mm: float, sadelestirme_mm: float, acma_mm: float = 0.0,
-            kutle_sahitleri: Optional[list[Cokgen]] = None) -> tuple[Optional[Cokgen], Rapor]:
+            kutle_sahitleri: list[Cokgen] | None = None) -> tuple[Cokgen | None, Rapor]:
     """kapatma: içe boşlukları kapatır (buffer +k −k). acma: dış halkadaki ince çıkıntıları (sıva ucu, duvar
     başı) temizler (buffer −a +a); 0 ise uygulanmaz. Her ikisi de mitre köşe korur.
     kutle_sahitleri: verilirse ayrık parça yalnız bu çokgenlerden (duvar) en az birine değiyorsa KÜTLE sayılır

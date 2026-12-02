@@ -1,9 +1,11 @@
 """Metamorfik dönüşümler: aynı binanın döndürülmüş/aynalanmış/ötelenmiş hâli aynı kesiti vermeli."""
 from __future__ import annotations
+
 import math
-from typing import Callable
-from bina.sema import Bina, Cokgen, Nokta2, Nokta3, Prizma
+from collections.abc import Callable
+
 from bina.geometri.prizma import Hat, KesitParca
+from bina.sema import Bina, Cokgen, Nokta2, Nokta3, Prizma
 
 F2 = Callable[[float, float], tuple[float, float]]
 

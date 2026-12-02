@@ -1,7 +1,8 @@
 import pytest
-from algi.a1.yapi import cati_parametreleri, doseme_kiris, cati_kur
-from dogrula.sentetik.uretici import Parametre, uret
+
+from algi.a1.yapi import cati_kur, cati_parametreleri, doseme_kiris
 from bina.sema import Cokgen, Nokta2
+from dogrula.sentetik.uretici import Parametre, uret
 
 
 def test_cati_parametreleri_beyan_ve_varsayilan():
@@ -59,7 +60,7 @@ def test_kat_tabani_paylas_eksik_kolonlu_kat_referans_tabani_alir():
 def _kat_parapet_senaryosu(ad="BALKON", guven="DOGRULANDI", kalinlik=150.0):
     """10×8 m dikdörtgen kat. Ön (y=0) duvarın 0–4 m parçası `kalinlik` kalınlığında ve `ad` mahaline bitişik;
     4–10 m parçası 200 mm ve SALON'a bitişik. Bir de iç duvar (y=4000)."""
-    from bina.sema import Kat, Duvar, Mahal, Prizma, Meta
+    from bina.sema import Duvar, Kat, Mahal, Meta, Prizma
     def kutu(x0, y0, x1, y1):
         return Cokgen(dis=[Nokta2(x=x0, y=y0), Nokta2(x=x1, y=y0), Nokta2(x=x1, y=y1), Nokta2(x=x0, y=y1)])
     def duvar(id_, x0, y0, x1, y1, kal):

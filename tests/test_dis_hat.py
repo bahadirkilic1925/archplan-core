@@ -1,7 +1,8 @@
 import pytest
-from bina.sema import Nokta2, Cokgen
-from bina.geometri.cokgen import alan
+
 from algi.a1.dis_hat import dis_hat, yaml_oku
+from bina.geometri.cokgen import alan
+from bina.sema import Cokgen, Nokta2
 from dogrula.sentetik.uretici import Parametre, uret
 
 

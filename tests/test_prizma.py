@@ -1,6 +1,5 @@
-import pytest
-from bina.sema import Nokta2, Cokgen, Prizma, Meta, Duvar, Kolon, Kat, Bina
-from bina.geometri.prizma import Hat, Dikdortgen2, kesit, izdusum, kesit_bina
+from bina.geometri.prizma import Dikdortgen2, Hat, izdusum, kesit, kesit_bina
+from bina.sema import Bina, Cokgen, Duvar, Kat, Kolon, Meta, Nokta2, Prizma
 
 M = Meta(kaynak="sentetik", guven="DOGRULANDI")
 

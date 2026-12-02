@@ -11,7 +11,7 @@ from bina.geometri.cokgen import shapely_e
 from dogrula.benchmark import TOL_MM, _perturb, random_parametre
 from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import uret
-from turet.liste import area_table, opening_schedule
+from turet.liste import opening_schedule
 
 PARAMS = [random_parametre(random.Random(f"liste-{i}")) for i in range(8)]
 

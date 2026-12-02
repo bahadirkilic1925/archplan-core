@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import ezdxf
+from ezdxf.entities import MText
 
 TOL_MM = 1.0
 _NUM = re.compile(r"-?\d+(?:[.,]\d+)?")
@@ -50,7 +51,6 @@ def olcu_denetle(dxf: Path, olcu_katmani: str, govde_katmanlari: set[str], mm_pe
     msp = doc.modelspace()
     yapi = _verts(msp, skip={olcu_katmani})
     govde = _verts(msp, skip={olcu_katmani}, only=govde_katmanlari)
-    tol = TOL_MM / mm_per_unit
     problems, dev, dims = [], 0.0, []
     for e in msp.query("DIMENSION"):
         if e.dxf.layer != olcu_katmani:
@@ -60,7 +60,7 @@ def olcu_denetle(dxf: Path, olcu_katmani: str, govde_katmanlari: set[str], mm_pe
         dx, dy = math.cos(a), math.sin(a)
         meas = abs((p2[0] - p1[0]) * dx + (p2[1] - p1[1]) * dy)
         blk = doc.blocks.get(e.dxf.geometry)
-        texts = [t.plain_text() if t.dxftype() == "MTEXT" else t.dxf.text for t in blk if t.dxftype() in ("MTEXT", "TEXT")]
+        texts = [str(t.plain_text()) if isinstance(t, MText) else t.dxf.text for t in blk if t.dxftype() in ("MTEXT", "TEXT")]
         m = _NUM.search(" ".join(texts))
         if not m:
             problems.append(f"dimension without a value at {p1}"); continue

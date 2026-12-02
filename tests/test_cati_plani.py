@@ -1,12 +1,14 @@
-from turet.stil import yukle as _yukle, katman as _katman
 import ezdxf
 import pytest
-from bina.sema import Nokta2
+
 from bina.geometri.prizma import Hat
-from turet.stil import yukle
-from turet.cati_plani import cati_plani_ogeleri, cati_plani_dxf
-from tests.test_kesit_cati import catili
+from bina.sema import Nokta2
 from dogrula.sentetik.uretici import Parametre
+from tests.test_kesit_cati import catili
+from turet.cati_plani import cati_plani_dxf, cati_plani_ogeleri
+from turet.stil import katman as _katman
+from turet.stil import yukle
+from turet.stil import yukle as _yukle
 
 S = yukle()
 HAT_A = {"A": Hat(a=Nokta2(x=9000, y=-3000), b=Nokta2(x=9000, y=15000))}

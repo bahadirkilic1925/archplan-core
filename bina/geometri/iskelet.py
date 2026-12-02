@@ -13,15 +13,18 @@ kenarı üzerinde eş doğrusal köşe olarak bırakıyor, 300 mm'lik çıkmalar
 adım adım zincirleme buffer ise kıymıkları büyütüp köşeleri kaydırıyor (0,8 mm → son mahya kayboldu).
 """
 from __future__ import annotations
+
 import math
 from dataclasses import dataclass, field
-from typing import Optional
-from shapely.geometry import Polygon, LineString
+from typing import Any
+
+from shapely.geometry import LineString, Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import polygonize, unary_union
+
 from bina.birim import HASSASIYET_MM
-from bina.sema import Cokgen, CatiYuzeyi, Nokta3, Nokta2, Meta
 from bina.geometri.cokgen import ofset, shapely_e
+from bina.sema import CatiYuzeyi, Cokgen, Meta, Nokta2, Nokta3
 
 _TOL = HASSASIYET_MM          # köşe kümeleme toleransı (mm) — olay noktaları kapalı biçimde hesaplanır, 0,1 mm yeter
 _KENET = 20 * _TOL        # 2 mm: taban eşleme, kısa kenar eşiği (ölçüldü)
@@ -37,12 +40,12 @@ class IskeletBilgi:
     dusen: int = 0
     birlesmis: int = 0
     iskelet_kenar: int = 0
-    mahya_kotu: Optional[float] = None
-    yuzey_azami_z: Optional[float] = None   # yüzey köşelerinden; mahya_kotu (iskeletten) ile EŞİT olmalı — ayrı kanal
+    mahya_kotu: float | None = None
+    yuzey_azami_z: float | None = None   # yüzey köşelerinden; mahya_kotu (iskeletten) ile EŞİT olmalı — ayrı kanal
     mahya_uzunluk_mm: float = 0.0
     sacak_kotu: float = 0.0
     kenarlar: list = field(default_factory=list)   # (tur, (x0,y0,z0), (x1,y1,z1))
-    sacak_cokgeni: Optional[Cokgen] = None
+    sacak_cokgeni: Cokgen | None = None
     notlar: list = field(default_factory=list)
 
 
@@ -180,7 +183,7 @@ def iskelet(P: Polygon) -> tuple[list[tuple], list[_Kenar], list[str]]:
     lavlar = [lav]
     simdi = 0.0
 
-    def temizle(L: list, t: float) -> Optional[list]:
+    def temizle(L: list, t: float) -> list | None:
         """Çakışan komşuları birleştir, anti-paralel çiftleri çöz. → yeni liste ya da None (cephe bitti)."""
         for _ in range(4 * len(L) + 4):
             m = len(L)
@@ -250,7 +253,7 @@ def iskelet(P: Polygon) -> tuple[list[tuple], list[_Kenar], list[str]]:
     for _ in range(40 * n + 40):
         if not lavlar:
             break
-        en = None   # (t, tur, L, idx, j, q)
+        en: tuple[Any, ...] | None = None   # (t, tur, L, idx, j, q)
         for L in lavlar:
             m = len(L)
             for idx in range(m):
@@ -296,9 +299,9 @@ def iskelet(P: Polygon) -> tuple[list[tuple], list[_Kenar], list[str]]:
             L1 = [_Tepe(q, t, hiz(e, r.eR), e, r.eR)] + sira[:ea_pos + 1]
             L2 = [_Tepe(q, t, hiz(r.eL, e), r.eL, e)] + sira[ea_pos + 1:]
             for Lx in (L1, L2):
-                Lx = temizle(Lx, t)
-                if Lx:
-                    lavlar.append(Lx)
+                Lt = temizle(Lx, t)
+                if Lt:
+                    lavlar.append(Lt)
         if _IZ:
             notlar.append(f"t={t:.1f} {en[1]} → cephe {[len(L) for L in lavlar]}")
         simdi = t
@@ -306,7 +309,7 @@ def iskelet(P: Polygon) -> tuple[list[tuple], list[_Kenar], list[str]]:
 
 
 def cati_yuzeyleri(dis_hat: Cokgen, sacak_mm: float, egim_yuzde: float, sacak_kotu: float,
-                   kimlik_on: str = "cati", meta: Optional[Meta] = None) -> tuple[list[CatiYuzeyi], IskeletBilgi]:
+                   kimlik_on: str = "cati", meta: Meta | None = None) -> tuple[list[CatiYuzeyi], IskeletBilgi]:
     meta = meta or Meta(kaynak="turetildi", guven="TAHMIN")
     sacak = ofset(dis_hat, float(sacak_mm)) if sacak_mm > 0 else dis_hat
     S = orient(shapely_e(sacak), sign=1.0)
@@ -388,8 +391,8 @@ def cati_yuzeyleri(dis_hat: Cokgen, sacak_mm: float, egim_yuzde: float, sacak_ko
             mahyalar.append(((X0[0], X0[1], za), (X1[0], X1[1], zb)))
             continue
         elif t0 <= HASSASIYET_MM:
-            k = (round(X0[0], 1), round(X0[1], 1))
-            t_ = "kalca" if k in konveks else "dere"
+            kose = (round(X0[0], 1), round(X0[1], 1))
+            t_ = "kalca" if kose in konveks else "dere"
         else:
             t_ = "kalca"
         bilgi.kenarlar.append((t_, (X0[0], X0[1], za), (X1[0], X1[1], zb)))

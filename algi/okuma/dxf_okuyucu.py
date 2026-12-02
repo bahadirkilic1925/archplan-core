@@ -25,6 +25,7 @@ import re
 import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import ezdxf
 from shapely.geometry import Point, Polygon
@@ -252,7 +253,8 @@ def _regularize(own: list[_Poly], mm: float) -> int:
     tol = FACE_CLUSTER_MM / mm
     for axis in ("u", "v"):
         vals = sorted((f[k], i, k) for i, (_, f) in enumerate(rects) for k in (axis + "0", axis + "1"))
-        groups, cur = [], []
+        groups: list[list] = []
+        cur: list = []
         for v, i, k in vals:
             if cur and v - cur[-1][0] > tol:
                 groups.append(cur); cur = []
@@ -287,8 +289,8 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
     (a glazing rectangle in the gap, or an empty door gap) agrees with the written width of a nearby tag within
     TAG_WIDTH_AGREE_MM. Two independent channels, geometry and text, must agree; otherwise nothing is merged.
     Returns the number of chains merged. Mutates `polys`."""
-    tags = [(t, _TAG.match(t.text)) for t in texts]
-    tags = [(Point(t.x, t.y), float(m.group(2).replace(",", ".")) * 10.0) for t, m in tags if m]
+    matches = [(t, _TAG.match(t.text)) for t in texts]
+    tags = [(Point(t.x, t.y), float(m.group(2).replace(",", ".")) * 10.0) for t, m in matches if m]
     tol = FACE_CLUSTER_MM / mm
     # squares are excluded: a square column on the same face lines as a wall of its thickness is not a wall piece
     # (benchmark none, cases 210/220: 300 mm walls with 300x300 columns lost a column to the chain)
@@ -336,7 +338,7 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
         items.sort(key=lambda it: it[1][0])
         i = 0
         while i < len(items):
-            chain = [("item", items[i])]
+            chain: list[tuple[str, Any]] = [("item", items[i])]
             j = i
             while j + 1 < len(items):
                 gap = items[j + 1][1][0] - items[j][1][1]
@@ -372,7 +374,7 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
             if ok:
                 first, last = chain[0][1], chain[-1][1]
                 u0, u1, v0, v1 = first[1][0], last[1][1], first[2], first[3]
-                to_w = lambda u, v: (u * gx - v * gy, u * gy + v * gx)
+                to_w = lambda u, v, gx=gx, gy=gy: (u * gx - v * gy, u * gy + v * gx)
                 body = [to_w(u0, v0), to_w(u1, v0), to_w(u1, v1), to_w(u0, v1)]
                 for k, (kind, it) in enumerate(chain):
                     if k % 2 == 0:
@@ -513,7 +515,8 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> Re
         allg = unary_union([p.geom for p in polys]).envelope
         frames = [_Poly(list(allg.exterior.coords)[:-1], allg, kind="frame")]
 
-    katlar, paftalar = [], []
+    katlar: list[dict[str, Any]] = []
+    paftalar: list[dict[str, Any]] = []
     used_nos: set[int] = set()
     n_regularized = 0
     for fi, fr in enumerate(sorted(frames, key=lambda f: f.geom.bounds[0])):
@@ -546,8 +549,7 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> Re
 
         # openings + nearest unused tag (greedy by distance; unmatched -> no height -> question in adaptor)
         openings = [p for p in own if p.kind == "opening"]
-        tags = [(t, _TAG.match(t.text)) for t in ftexts]
-        tags = [(t, m) for t, m in tags if m]
+        tags = [(t, m) for t in ftexts if (m := _TAG.match(t.text))]
         pairs = sorted(((Point(t.x, t.y).distance(o.geom.centroid) * mm, oi, ti)
                         for oi, o in enumerate(openings) for ti, (t, _) in enumerate(tags)), key=lambda x: x[0])
         o_tag: dict[int, int] = {}

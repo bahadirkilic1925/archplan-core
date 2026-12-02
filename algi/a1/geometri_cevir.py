@@ -1,11 +1,13 @@
 """Eski okuyucu kayıtları → v3 prizma/mahal. Saf fonksiyonlar; DXF yok. Birim: çizim → mm (Cerceve)."""
 from __future__ import annotations
+
 import math
 from dataclasses import dataclass
-from typing import Optional
+
 from shapely.geometry import Point
-from bina.sema import Nokta2, Cokgen, Prizma, Mahal, Meta
+
 from bina.geometri.cokgen import shapely_e
+from bina.sema import Cokgen, Mahal, Meta, Nokta2, Prizma
 
 
 @dataclass(frozen=True)
@@ -79,7 +81,7 @@ def kolon_prizma(k: dict, c: Cerceve, z0: float, yuk: float) -> Prizma:
 
 
 def bosluk_prizma(b: dict, govdeler: list[tuple[str, Prizma]], c: Cerceve, z0: float,
-                  azami_uzaklik_mm: float = 300.0) -> tuple[Optional[Prizma], str]:
+                  azami_uzaklik_mm: float = 300.0) -> tuple[Prizma | None, str]:
     """Boşluk → (prizma, duvar_id) ya da (None, neden). neden ∈ {'yukseklik', 'duvar'}.
     Derinlik en yakın PARALEL gövdenin kalınlığı; gövde `azami_uzaklik_mm`den uzaksa boşluk duvarsızdır (uydurma yok)."""
     h = (b.get("yukseklik_cm") or {}).get("deger")

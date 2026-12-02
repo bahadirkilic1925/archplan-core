@@ -43,7 +43,8 @@ def main(argv: list[str] | None = None) -> int:
                   denizlik_m=0.9, ad=f"demo-{a.sekil}")
     print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
     print(f"files in {a.out}/: " + ", ".join(sorted(f.name for f in a.out.iterdir())))
-    return 0 if summary.get("model") else 1
+    audits = list(summary.get("independent_audit", {}).values()) + [summary.get("dimension_audit", "")]
+    return 0 if summary.get("model") and not any(a.startswith("FAIL") for a in audits) else 1   # a failed audit fails
 
 
 if __name__ == "__main__":

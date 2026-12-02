@@ -88,3 +88,17 @@ def test_audit_fails_when_the_building_is_drawn_wider(out, tmp_path):
                 e.set_points([(x + 0.5 if abs(x - xmax) < 1e-6 else x, y) for x, y in e.get_points("xy")], format="xy")
     a = _audit(_mutate(out / "10_section_A-A.dxf", tmp_path / "m.dxf", widen))
     assert not a.ok and any("width" in p for p in a.problems)
+
+
+@pytest.mark.parametrize("sekil", ["dikdortgen", "U"])
+def test_dimensions_pass_without_a_plinth(sekil, tmp_path):
+    """With no plinth (demo: subasman 0) the ground slab is drawn below +-0.00. The storey chain must start at the
+    lowest drawn level like the overall height does (found by the audit on the U demo: chain from 0, overall from
+    -120 mm, the chain 120 mm short)."""
+    import json
+
+    import demo
+    rc = demo.main(["--sekil", sekil, "--katlar", "3", "--out", str(tmp_path)])
+    s = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    assert s["dimension_audit"].startswith("PASS"), s["dimension_audit"]
+    assert rc == 0   # the demo exits non-zero when any audit fails (CI relies on it)

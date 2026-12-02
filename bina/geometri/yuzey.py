@@ -1,9 +1,11 @@
 """Düzlemsel 3D çokgen (çatı yüzeyi) ile düşey kesit düzleminin kesişimi ve izdüşüm."""
 from __future__ import annotations
+
 from dataclasses import dataclass
-from bina.birim import yuvarla, HASSASIYET_MM
-from bina.sema import Nokta2, CatiYuzeyi
+
+from bina.birim import HASSASIYET_MM, yuvarla
 from bina.geometri.prizma import Hat
+from bina.sema import CatiYuzeyi, Nokta2
 
 
 @dataclass(frozen=True, order=True)

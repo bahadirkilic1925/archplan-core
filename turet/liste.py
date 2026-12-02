@@ -106,9 +106,9 @@ def write_csv(bina: Bina, out: Path) -> dict:
         w.writerow(["storey", "room", "name", "net_m2"])
         for r in rooms:
             w.writerow([r.storey, r.room, r.name, f"{r.net_m2:.2f}"])
-        for n, t in totals.items():
-            w.writerow([n, "TOTAL NET", "", f"{t['net_m2']:.2f}"])
-            w.writerow([n, "GROSS (outline)", "", f"{t['gross_m2']:.2f}"])
+        for n, tot in totals.items():
+            w.writerow([n, "TOTAL NET", "", f"{tot['net_m2']:.2f}"])
+            w.writerow([n, "GROSS (outline)", "", f"{tot['gross_m2']:.2f}"])
     return {"opening_types": len(sched), "openings": sum(t.total for t in sched), "rooms": len(rooms),
             "net_m2": round(sum(t["net_m2"] for t in totals.values()), 2),
             "gross_m2": round(sum(t["gross_m2"] for t in totals.values()), 2)}

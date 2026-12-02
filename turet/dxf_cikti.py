@@ -3,7 +3,9 @@
 Denetim (`tools/denetim.py`) bu çıktıyı okur: kapalı LWPOLYLINE duvarlar, TEXT kotlar, LINE kütle kenarları.
 """
 from __future__ import annotations
+
 from pathlib import Path
+
 import ezdxf
 
 MM_CM = 0.1
@@ -32,7 +34,7 @@ class Cizim:
         self.cokgen([(u0, z0), (u1, z0), (u1, z1), (u0, z1)], ad, kapali=True)
 
     def cokgen(self, noktalar: list[tuple[float, float]], ad: str, kapali: bool = True, lw: int | None = None) -> None:
-        attr = {"layer": ad}
+        attr: dict[str, str | int] = {"layer": ad}
         if lw is not None:
             attr["lineweight"] = lw  # nesne kalemi (katman kaleminden farklıysa)
         self.msp.add_lwpolyline([(u * MM_CM, z * MM_CM) for u, z in noktalar], close=kapali, dxfattribs=attr)

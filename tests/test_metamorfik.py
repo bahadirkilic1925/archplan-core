@@ -1,10 +1,13 @@
 import math
-from hypothesis import given, settings, strategies as st
-from bina.sema import Nokta2
-from bina.geometri.prizma import Hat, kesit_bina
+
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
 from bina.geometri.cokgen import alan
+from bina.geometri.prizma import Hat, kesit_bina
+from bina.sema import Nokta2
+from dogrula.metamorfik import aynala, dondur, genislikler, hat_donustur, otele
 from dogrula.sentetik.uretici import Parametre, uret
-from dogrula.metamorfik import dondur, aynala, otele, hat_donustur, genislikler
 
 
 def T():

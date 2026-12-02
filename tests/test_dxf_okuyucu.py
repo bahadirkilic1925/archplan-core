@@ -135,6 +135,7 @@ def test_regression_rotated_drawing_opening_as_deep_as_wall(tmp_path):
     """Benchmark rot_30 case 213: wall 300 mm = window depth, drawing rotated 30 deg. GEOS returned a zero
     intersection for the near-coincident rectangles and a window was read as a wall."""
     import random
+
     from dogrula.benchmark import _perturb
     p = Parametre(sekil="T", govde=(12000.0, 7200.0), kanat=(6800.0, 3900.0), kat_sayisi=1, kat_yukseklik=3200.0,
                   duvar_kalinlik=300.0, kolon=300.0, mahal_sayisi=1)
@@ -168,7 +169,8 @@ def test_walls_drawn_as_loose_lines(tmp_path, p):
     """Issue R1: walls drawn as LINEs up to the column faces. The load-bearing body (walls + columns) and every
     opening must still be read at 1 mm."""
     import random
-    from dogrula.benchmark import _perturb, _body
+
+    from dogrula.benchmark import _body, _perturb
     truth = uret(p)
     raw, f = tmp_path / "raw.dxf", tmp_path / "lines.dxf"
     dxf_yaz(truth, raw)
@@ -186,6 +188,7 @@ def test_walls_broken_at_openings(tmp_path, p):
     """Issue R2: walls cut at every opening (glazing rectangle in a window gap; empty door gap with leaf + swing).
     Chains are merged only where geometry and the written tag width agree."""
     import random
+
     from dogrula.benchmark import _perturb
     truth = uret(p)
     raw, f = tmp_path / "raw.dxf", tmp_path / "broken.dxf"
@@ -203,6 +206,7 @@ def test_untagged_gap_is_not_bridged(tmp_path):
     """Without a tag whose written width matches the gap, a gap between two collinear wall pieces stays a gap:
     one channel alone never merges."""
     import random
+
     from dogrula.benchmark import _perturb
     truth = uret(CASES[0])
     raw, f, g = tmp_path / "raw.dxf", tmp_path / "broken.dxf", tmp_path / "notag.dxf"
@@ -239,6 +243,7 @@ def test_untagged_gap_ends_a_chain_without_rejecting_it(tmp_path):
     walls lie on the same face lines. The courtyard gap has no tag, so it must END the chain, not reject the
     tag-confirmed window before it (the wall was left in three pieces)."""
     import random
+
     from dogrula.benchmark import _perturb
     p = Parametre(sekil="U", govde=(9000.0, 7900.0), kanat=(3000.0, 5500.0), kat_sayisi=1, kat_yukseklik=3200.0,
                   duvar_kalinlik=300.0, kolon=500.0, kapi=(900.0, 2100.0), pencere=(1200.0, 1400.0, 900.0),

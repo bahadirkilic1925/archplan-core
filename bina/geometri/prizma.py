@@ -1,11 +1,13 @@
 """Prizma geometrisi: düşey düzlemle kesit ve eksene izdüşüm. Mesh yok, analitik."""
 from __future__ import annotations
+
 from dataclasses import dataclass
-from typing import Optional
-from shapely.geometry import LineString, MultiLineString, GeometryCollection
+
+from shapely.geometry import GeometryCollection, LineString, MultiLineString
+
 from bina.birim import yuvarla
-from bina.sema import Nokta2, Prizma, Bina
 from bina.geometri.cokgen import shapely_e
+from bina.sema import Bina, Nokta2, Prizma
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,7 @@ def kesit(prizma: Prizma, hat: Hat) -> list[Dikdortgen2]:
     return sorted(out)
 
 
-def izdusum(prizma: Prizma, hat: Hat) -> Optional[Dikdortgen2]:
+def izdusum(prizma: Prizma, hat: Hat) -> Dikdortgen2 | None:
     us = [hat.u(p) for p in prizma.taban.dis]
     if not us:
         return None

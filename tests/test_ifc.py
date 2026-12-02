@@ -2,9 +2,10 @@ import ifcopenshell
 import ifcopenshell.geom
 import numpy as np
 import pytest
+
+from algi.a1.yapi import cati_kur, cati_parametreleri, doseme_kiris
 from bina.geometri.cokgen import alan
-from bina.ifc_disa import ifc_yaz, dogrula
-from algi.a1.yapi import cati_parametreleri, cati_kur, doseme_kiris
+from bina.ifc_disa import dogrula, ifc_yaz
 from dogrula.sentetik.uretici import Parametre, uret
 
 

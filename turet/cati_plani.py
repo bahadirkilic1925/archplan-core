@@ -6,17 +6,21 @@ Kenar türleri yüzeylerden türetilir (iskelet bilgisi modelde tutulmaz; üreti
 Eğim oku: yüzey düzlem normalinin yatay bileşeni (aşağı yön), ağırlık merkezinden.
 """
 from __future__ import annotations
+
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
+
 import numpy as np
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
+
 from bina.birim import HASSASIYET_MM, yuvarla
-from bina.sema import Bina, CatiYuzeyi
 from bina.geometri.prizma import Hat
-from turet.stil import katman
+from bina.sema import Bina, CatiYuzeyi
 from turet.dxf_cikti import Cizim
+from turet.stil import katman
 
 
 @dataclass
@@ -53,7 +57,7 @@ def _asagi_yon(y: CatiYuzeyi):
 
 
 def cati_plani_ogeleri(bina: Bina, stil: dict, hatlar: dict[str, Hat] | None = None) -> tuple[list[PlanOge], dict]:
-    bilgi = {"mahya": 0, "kalca": 0, "dere": 0, "sacak": 0, "teras": 0, "ok": 0, "yazilar": [], "notlar": [],
+    bilgi: dict[str, Any] = {"mahya": 0, "kalca": 0, "dere": 0, "sacak": 0, "teras": 0, "ok": 0, "yazilar": [], "notlar": [],
              "mahya_kotu": None, "sacak_kotu": None}
     ogeler: list[PlanOge] = []
     if not bina.cati or not bina.cati.yuzeyler:
@@ -89,6 +93,7 @@ def cati_plani_ogeleri(bina: Bina, stil: dict, hatlar: dict[str, Hat] | None = N
             cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
             konveks[(yuvarla(b[0]), yuvarla(b[1]))] = cr > 0
     for (a, b), adet in sayim.items():
+        assert sacak_z is not None   # sayim is filled from sloped planes only, and sacak_z is set whenever there are any
         if adet < 2:
             bilgi["sacak"] += 1
             continue
@@ -137,6 +142,7 @@ def cati_plani_ogeleri(bina: Bina, stil: dict, hatlar: dict[str, Hat] | None = N
             my = (m.noktalar[0][1] + m.noktalar[1][1]) / 2
             bilgi["yazilar"].append((f"+{mahya_z / 1000.0:.2f} (mahya)", round(mx, 1), round(my, 1), "kot"))
         if halkalar:
+            assert sacak_z is not None   # halkalar too
             bilgi["yazilar"].append((f"+{sacak_z / 1000.0:.2f} (saçak)", round(halkalar[0][0][0], 1), round(halkalar[0][0][1], 1), "kot"))
     # en üst kat dış hattı
     if bina.katlar:

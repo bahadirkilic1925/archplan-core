@@ -1,6 +1,9 @@
 # archplan-core
 
 [![tests](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml/badge.svg)](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml)
+[![coverage 91%](https://img.shields.io/badge/coverage-91%25-2e9d5b.svg)](.github/workflows/tests.yml)
+[![typed: mypy](https://img.shields.io/badge/typed-mypy-2a6db2.svg)](pyproject.toml)
+[![lint: ruff](https://img.shields.io/badge/lint-ruff-d7ff64.svg)](pyproject.toml)
 [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![3D viewer](https://img.shields.io/badge/3D%20viewer-live-2e9d5b.svg)](https://bahadirkilic1925.github.io/archplan-core/viewer/)
 
@@ -59,7 +62,8 @@ pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
 archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
-pytest                                            # 248 tests
+pytest --cov                                      # 250 tests; CI fails under 85 % coverage
+ruff check . && mypy                              # both run in CI and must be clean
 ```
 
 `out/` then holds the draft plan, two sections, four elevations, the roof plan, an IFC 4.3 model, a door/window
@@ -264,7 +268,6 @@ noise-robust classification (the failing `jitter_0.5` row), an elevation audit, 
 | `bina/` | model schema (pydantic), invariants, geometry (polygons, prisms, straight skeleton), IFC export |
 | `turet/` | section, elevation and roof-plan generators; DXF writer; style catalog |
 | `dogrula/` | synthetic generator and DXF writer, metamorphic checks, benchmark, independent audit |
-| `olcut/` | measurement contract schema: every score line has a denominator, a label and a threshold source |
 | `kurallar/` | tolerances and structural defaults (data, not code) |
 | `pipeline.py`, `cli.py` | the chain as one function, and the `archplan` command |
 

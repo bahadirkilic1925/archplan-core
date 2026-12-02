@@ -1,6 +1,7 @@
 import ezdxf
+
+from dogrula.sentetik.dxf_yaz import KATMANLAR_VARSAYILAN, dxf_yaz
 from dogrula.sentetik.uretici import Parametre, uret
-from dogrula.sentetik.dxf_yaz import dxf_yaz, KATMANLAR_VARSAYILAN
 
 
 def test_dxf_yazilir_ve_sayilar_tutar(tmp_path):

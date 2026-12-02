@@ -4,7 +4,8 @@ Every dimension's two definition points sit on a vertex of the drawn geometry, s
 the file (dogrula/olcu_denetim.py). A level that is not drawn (e.g. the plinth line on an elevation, where the
 facade runs down to the ground in one piece) gets no dimension rather than one that points at nothing.
 
-  - storey chain, left: between consecutive levels in {0, every storey level and top, roof top} that are drawn
+  - storey chain, left: between consecutive levels in {lowest drawn, 0, every storey level and top, roof top} that
+    are drawn, so the chain spans exactly what the overall height spans (a ground slab below +-0.00 is a link)
   - overall height, further left: lowest to highest drawn point
   - overall width, below: the body's (cut walls and columns / facade outline) leftmost to rightmost point
 """
@@ -36,7 +37,7 @@ def olculer(bina: Bina, cizili: list[tuple[float, float]], govde: list[tuple[flo
     zs = [z for _, z in cizili]
     u_left = min(u for u, _ in govde)
     zmin, zmax = min(zs), max(zs)
-    aday = {0.0, zmax} | {k.kot for k in bina.katlar} | {k.kot + k.yukseklik for k in bina.katlar}
+    aday = {0.0, zmin, zmax} | {k.kot for k in bina.katlar} | {k.kot + k.yukseklik for k in bina.katlar}
     if ust_kot is not None:
         aday.add(ust_kot)
 

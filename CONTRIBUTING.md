@@ -20,3 +20,18 @@ The project follows [measure-first development](docs/methodology/measure-first-d
 - Thresholds are fixed before a run and never relaxed after seeing the result.
 - A rejected approach is recorded with its reason and score, so nobody tries it again blind.
 - No real project data, client names or identifying building geometry in issues, tests or fixtures.
+
+## Checks a change must pass
+
+CI runs these on every push; run them locally before opening an issue with a proposed change:
+
+```bash
+pip install -e .[dev]
+ruff check .          # lint, config in pyproject.toml
+mypy                  # type check of every package
+pytest --cov          # tests; fails under 85 % line coverage
+python -m dogrula.benchmark --n 20 --out bench-smoke --strict   # benchmark smoke
+```
+
+A change to the reader, the model or the generators also reruns the full benchmark (`--n 300`, seed 7) and reports
+the before/after table, as described above.

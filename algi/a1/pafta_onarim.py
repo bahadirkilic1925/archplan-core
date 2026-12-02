@@ -9,7 +9,9 @@ Sızan kolonların bulunduğu taraf (A'nın sağlam kolonlarıyla sızanlar aras
 B'ye devredilir: duvar gövdesi, kolon, boşluk, bölge, merdiven kovası. Devir İŞARETLİDİR (soru + kanıt); uydurma yok.
 """
 from __future__ import annotations
+
 import math
+
 from bina.sema import Soru
 
 
@@ -78,11 +80,12 @@ def onar(eski: dict, tol_cizim: float) -> tuple[list[Soru], list[dict]]:
             dx, dy = ot(A)[0] - ot(B)[0], ot(A)[1] - ot(B)[1]
             L = math.hypot(dx, dy) or 1.0
             u = (dx / L, dy / L)
-            proj = lambda p: p[0] * u[0] + p[1] * u[1]
+            proj = lambda p, u=u: p[0] * u[0] + p[1] * u[1]
             sinir = (max(proj(tuple(c["merkez"])) for c in saglam) + min(proj(tuple(c["merkez"])) for c in sizan)) / 2.0
             sayilar = {}
             for tur in ("duvar_govde", "kolon", "bosluk", "bolge", "merdiven_kova"):
-                kalan, giden = [], []
+                kalan: list = []
+                giden: list = []
                 for oge in A.get(tur) or []:
                     m = _merkez(oge, tur)
                     (giden if m is not None and proj(m) > sinir else kalan).append(oge)

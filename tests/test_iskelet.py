@@ -1,5 +1,5 @@
 import pytest
-from bina.sema import Nokta2, Cokgen
+
 from bina.geometri.cokgen import alan, ofset
 from bina.geometri.iskelet import cati_yuzeyleri
 from dogrula.sentetik.uretici import Parametre, dis_hat

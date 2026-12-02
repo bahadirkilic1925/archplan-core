@@ -1,11 +1,15 @@
 """Yapı sınıfları: çatı parametreleri (beyan > varsayılan değer+soru), döşeme ve kiriş prizmaları, çatı yüzeyleri, teras."""
 from __future__ import annotations
+
 from pathlib import Path
+from typing import Any
+
 import yaml
-from bina.sema import Kat, Doseme, Kiris, Cati, CatiYuzeyi, Nokta3, Prizma, Meta, Soru, Cokgen
-from bina.geometri.cokgen import shapely_e, shapely_den
-from bina.geometri.iskelet import cati_yuzeyleri
+
 from bina.birim import HASSASIYET_MM
+from bina.geometri.cokgen import shapely_den, shapely_e
+from bina.geometri.iskelet import cati_yuzeyleri
+from bina.sema import Cati, CatiYuzeyi, Doseme, Guven, Kat, Kiris, Meta, Nokta3, Prizma, Soru
 
 KOK = Path(__file__).resolve().parents[2]
 
@@ -41,7 +45,7 @@ def cati_parametreleri(proje: dict | None, kr: dict | None = None) -> tuple[floa
     lo, hi = c["egim_aralik"]
     if not (lo <= egim <= hi):
         sorular.append(Soru(nerede="çatı", ne="çatı eğimi aralık dışı", ayrinti=f"%{egim:g} ∉ [{lo}, {hi}]; çatı üretilmedi"))
-    guven = "DOGRULANDI" if all(k.endswith("proje.yaml") for k in kaynaklar) else "TAHMIN"
+    guven: Guven = "DOGRULANDI" if all(k.endswith("proje.yaml") for k in kaynaklar) else "TAHMIN"
     meta = Meta(kaynak="beyan" if guven == "DOGRULANDI" else "cikarim", guven=guven, kanit=kaynaklar)
     return egim, sacak * 1000.0, tip, meta, sorular
 
@@ -67,9 +71,10 @@ def kat_tabani_paylas(katlar: list[Kat], kademe: bool | None, ortusme: float) ->
     """Tasarım kuralı: kademe YALNIZ beyanla. Beyan yoksa katlar aynı kolon izini ve tabanı paylaşır: kolon izi
     en tam kat (en çok kolon) REFERANS; referansın kolonlarından biri bir katta devam etmiyorsa o katın okuması eksik sayılır,
     dış hattı referansın dış hattıyla DEĞİŞTİRİLİR (GEÇİCİ, ÇELİŞKİ + soru). kademe=True → dokunulmaz. → (sorular, bilgi)."""
-    from bina.geometri.cokgen import kesisim_alani, alan as _alan
+    from bina.geometri.cokgen import alan as _alan
+    from bina.geometri.cokgen import kesisim_alani
     sorular: list[Soru] = []
-    bilgi = {"referans": None, "degisen": []}
+    bilgi: dict[str, Any] = {"referans": None, "degisen": []}
     if kademe is True or len(katlar) < 2 or not any(k.kolonlar for k in katlar):
         return sorular, bilgi
     def gecici(k: Kat) -> bool:   # dış hat geçici mi (ayrık kütle seçimi / sınır kutusu)
@@ -127,7 +132,7 @@ def cati_kur(katlar: list[Kat], egim: float, sacak_mm: float, meta: Meta) -> tup
         if ustteki is None:
             continue
         fark = shapely_e(kat.dis_hat).difference(shapely_e(ustteki.dis_hat))
-        from shapely.geometry import Polygon, MultiPolygon
+        from shapely.geometry import MultiPolygon, Polygon
         parcalar = [fark] if isinstance(fark, Polygon) else (list(fark.geoms) if isinstance(fark, MultiPolygon) else [])
         z = kat.kot + kat.yukseklik
         for i, p in enumerate(parcalar):
@@ -165,7 +170,7 @@ def parapetleri_isaretle(kat: Kat, kr: dict | None = None) -> tuple[list[Soru], 
     azami = float(pk["azami_kalinlik_m"]) * 1000.0
     adlar = {_ad_normal(a) for a in pk.get("mahal_adlari", [])}
     sorular: list[Soru] = []
-    bilgi = {"parapet": 0, "aday": 0, "ids": []}
+    bilgi: dict[str, Any] = {"parapet": 0, "aday": 0, "ids": []}
     tol = 20.0  # mm: sıva/kapatma payı — dış hat sıvalı yüzden kurulur, kaba yüz 0–50 mm içeride kalabilir
     dis_sinir = LineString(list(shapely_e(kat.dis_hat).exterior.coords))
     mahal_poly = [(m, shapely_e(m.sinir)) for m in kat.mahaller]

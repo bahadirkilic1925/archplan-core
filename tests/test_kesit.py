@@ -1,10 +1,12 @@
-from turet.stil import yukle as _yukle, katman as _katman
 import ezdxf
-from bina.sema import Nokta2
+
 from bina.geometri.prizma import Hat
-from turet.stil import yukle
-from turet.kesit import kesit_ogeleri, kesit_dxf
+from bina.sema import Nokta2
 from dogrula.sentetik.uretici import Parametre, uret
+from turet.kesit import kesit_dxf, kesit_ogeleri
+from turet.stil import katman as _katman
+from turet.stil import yukle
+from turet.stil import yukle as _yukle
 
 S = yukle()
 

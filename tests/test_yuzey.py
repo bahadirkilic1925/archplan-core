@@ -1,6 +1,6 @@
-from bina.sema import Nokta2, Nokta3, CatiYuzeyi, Meta
 from bina.geometri.prizma import Hat
-from bina.geometri.yuzey import Segment2, kesit_yuzey, izdusum_yuzey
+from bina.geometri.yuzey import Segment2, izdusum_yuzey, kesit_yuzey
+from bina.sema import CatiYuzeyi, Meta, Nokta2, Nokta3
 
 M = Meta(kaynak="sentetik", guven="DOGRULANDI")
 

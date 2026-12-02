@@ -4,14 +4,16 @@ Hata sınıfı 'sessizce yanlış değer'dir (G1 hükmü); sayaç değil bu değ
 Sabitler kurallar/degismez.yaml'da (S2); kodda eşik literal'i yok (bekçi).
 """
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+
 import yaml
 from shapely.ops import unary_union
+
 from bina.birim import HASSASIYET_MM
+from bina.geometri.cokgen import alan, icinde, kesisim_alani, shapely_e
 from bina.sema import Bina
-from bina.geometri.cokgen import alan, kesisim_alani, icinde, shapely_e
 
 _KURALLAR_YOLU = Path(__file__).resolve().parents[1] / "kurallar" / "degismez.yaml"
 
@@ -25,7 +27,7 @@ class Ihlal:
     kod: str
     eleman_id: str
     mesaj: str
-    deger: Optional[float] = None
+    deger: float | None = None
 
 
 def kontrol(bina: Bina) -> list[Ihlal]:
@@ -34,10 +36,10 @@ def kontrol(bina: Bina) -> list[Ihlal]:
     ortusme_bosluk = float(kr["ortusme_bosluk"])
     d4_pay = float(kr.get("d4_pay_mm", HASSASIYET_MM))
     ihl: list[Ihlal] = []
-    for a, b in zip(bina.katlar, bina.katlar[1:]):
-        fark = abs((a.kot + a.yukseklik) - b.kot)
+    for k0, k1 in zip(bina.katlar, bina.katlar[1:]):
+        fark = abs((k0.kot + k0.yukseklik) - k1.kot)
         if fark > HASSASIYET_MM:
-            ihl.append(Ihlal("D1_KAT_KOT", f"kat{a.no}", f"kat {a.no} üstü {a.kot + a.yukseklik} ≠ kat {b.no} kotu {b.kot}", fark))
+            ihl.append(Ihlal("D1_KAT_KOT", f"kat{k0.no}", f"kat {k0.no} üstü {k0.kot + k0.yukseklik} ≠ kat {k1.no} kotu {k1.kot}", fark))
     for kat in bina.katlar:
         sp = shapely_e(kat.dis_hat)
         if not sp.is_valid or sp.area <= 0:
@@ -52,13 +54,13 @@ def kontrol(bina: Bina) -> list[Ihlal]:
         # boşluk duvar+kolon gövdesinin içinde (köşedeki pencere kolona dayanır; kolon da taşıyıcı gövdedir)
         duvar_birlesim = unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar] + [shapely_e(k.prizma.taban) for k in kat.kolonlar]) if kat.duvarlar else None
         for b in kat.bosluklar:
-            d = duvarlar.get(b.duvar_id)
-            if d is None:
+            dv = duvarlar.get(b.duvar_id)
+            if dv is None or duvar_birlesim is None:
                 ihl.append(Ihlal("D3_BOSLUK_DUVARDA", b.id, f"duvar {b.duvar_id} yok"))
                 continue
             # boşluk DUVARLARIN içinde: derzden bölünmüş gövdeler (G4d) tek duvar gibi sayılır → birleşimle örtüşme
             oran = float(duvar_birlesim.intersection(shapely_e(b.prizma.taban)).area) / max(alan(b.prizma.taban), 1e-9)
-            z_icinde = d.prizma.z0 - HASSASIYET_MM <= b.prizma.z0 and b.prizma.ust <= d.prizma.ust + HASSASIYET_MM
+            z_icinde = dv.prizma.z0 - HASSASIYET_MM <= b.prizma.z0 and b.prizma.ust <= dv.prizma.ust + HASSASIYET_MM
             if oran < ortusme_bosluk or not z_icinde:
                 ihl.append(Ihlal("D3_BOSLUK_DUVARDA", b.id, f"boşluk duvar içinde değil (örtüşme {oran:.2f}, z {z_icinde})", oran))
     for alt, ust in zip(bina.katlar, bina.katlar[1:]):

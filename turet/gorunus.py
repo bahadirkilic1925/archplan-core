@@ -5,17 +5,21 @@ derinliğe göre kalem (kutle / arkada / uzak). Doğrama: kendisini örten daha 
 Çatı silueti modelden.
 """
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
-from shapely.geometry import Polygon, MultiPolygon, GeometryCollection, box
+from typing import Any
+
+from shapely.geometry import GeometryCollection, MultiPolygon, Polygon, box
 from shapely.ops import unary_union
+
 from bina.birim import HASSASIYET_MM
-from bina.sema import Bina, Nokta2
 from bina.geometri.prizma import Hat, izdusum
-from bina.geometri.cokgen import shapely_e
-from turet.stil import katman
+from bina.sema import Bina, Nokta2
 from turet.dxf_cikti import Cizim
-from turet.olcu import olculer, ciz as olcu_ciz
+from turet.olcu import ciz as olcu_ciz
+from turet.olcu import olculer
+from turet.stil import katman
 
 YONLER = ("on", "arka", "sag", "sol")
 ADLAR = {"on": "ÖN", "arka": "ARKA", "sag": "SAĞ", "sol": "SOL"}
@@ -113,7 +117,7 @@ def gorunus_ogeleri(bina: Bina, yon: str, stil: dict) -> tuple[list[GorunusOge],
     kenar_orani = float(stil["gorunus"]["kenar_gorunum_orani"])
     alan_eps = HASSASIYET_MM * HASSASIYET_MM
     ogeler: list[GorunusOge] = []
-    bilgi = {"yon": yon, "notlar": [], "kutle": 0, "arkada": 0, "dograma": 0, "dograma_arkada": 0,
+    bilgi: dict[str, Any] = {"yon": yon, "notlar": [], "kutle": 0, "arkada": 0, "dograma": 0, "dograma_arkada": 0,
              "dograma_ortulu": 0, "yazilar": []}
     # Duvar izdüşümleri (kat, u0, u1, derinlik, kutu)
     duvar_kutulari = []  # (derinlik, poly(u,z), kat_no, id)
@@ -163,8 +167,8 @@ def gorunus_ogeleri(bina: Bina, yon: str, stil: dict) -> tuple[list[GorunusOge],
             cos_t = abs(uz[0] * htx + uz[1] * hty) / (gen or 1.0)
             if gen * cos_t < kenar_orani * gen:
                 continue  # hatta dik duvar: kenar görünür, doğrama görünmez
-            d = duvar_idx.get(b.duvar_id)
-            derinlik = _derinlik(hat, (d or b).prizma.taban)
+            dv = duvar_idx.get(b.duvar_id)
+            derinlik = _derinlik(hat, (dv or b).prizma.taban)
             # Doğrama GERÇEK genişliğiyle (duvar ekseni boyunca), merkezden; bbox izdüşümü derinliği de katıyordu (ÖLÇÜLDÜ: +2 mm, 0,56°)
             cu = sum(p.x for p in ps) / 4.0
             cv = sum(p.y for p in ps) / 4.0

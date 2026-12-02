@@ -7,11 +7,15 @@ Cati→IfcRoof + yüzey başına IfcSlab(ROOF) (IfcPolygonalFaceSet, yerleşim a
 Birim mm (IfcSIUnit MILLI METRE). DXF okunmaz.
 """
 from __future__ import annotations
+
 from pathlib import Path
-import numpy as np
+from typing import Any
+
 import ifcopenshell
 import ifcopenshell.api
-from bina.sema import Bina, Cokgen, Prizma, Meta
+import numpy as np
+
+from bina.sema import Bina, Cokgen, Meta, Prizma
 
 PSET = "Pset_BinaModeli"
 
@@ -89,16 +93,16 @@ def ifc_yaz(bina: Bina, yol: Path) -> dict:
             _pset(m, c, k.meta)
             urunler.append(c)
             sayim["kolon"] += 1
-        for k in kat.kirisler:
-            b = ifcopenshell.api.run("root.create_entity", m, ifc_class="IfcBeam", name=k.id)
-            _prizma_temsil(m, body, b, k.prizma)
-            _pset(m, b, k.meta)
+        for kr in kat.kirisler:
+            b = ifcopenshell.api.run("root.create_entity", m, ifc_class="IfcBeam", name=kr.id)
+            _prizma_temsil(m, body, b, kr.prizma)
+            _pset(m, b, kr.meta)
             urunler.append(b)
             sayim["kiris"] += 1
-        for d in kat.dosemeler:
-            s = ifcopenshell.api.run("root.create_entity", m, ifc_class="IfcSlab", name=d.id, predefined_type="FLOOR")
-            _prizma_temsil(m, body, s, d.prizma)
-            _pset(m, s, d.meta)
+        for ds in kat.dosemeler:
+            s = ifcopenshell.api.run("root.create_entity", m, ifc_class="IfcSlab", name=ds.id, predefined_type="FLOOR")
+            _prizma_temsil(m, body, s, ds.prizma)
+            _pset(m, s, ds.meta)
             urunler.append(s)
             sayim["doseme"] += 1
         for md in kat.merdivenler:
@@ -157,8 +161,9 @@ def dogrula(yol: Path) -> dict:
     """ifcopenshell.validate (express kuralları dahil) + her ürünün üçgenlenebilirliği → {hata, urun, ucgenlenen, bos}."""
     import io
     import logging
-    import ifcopenshell.validate
+
     import ifcopenshell.geom
+    import ifcopenshell.validate
     f = ifcopenshell.open(str(yol))
     buf = io.StringIO()
     lg = logging.getLogger(f"ifc-dogrula-{id(buf)}")
@@ -173,7 +178,7 @@ def dogrula(yol: Path) -> dict:
             continue
         urun += 1
         try:
-            sh = ifcopenshell.geom.create_shape(ayar, e)
+            sh: Any = ifcopenshell.geom.create_shape(ayar, e)  # type: ignore[arg-type]  # stubs: by_type may yield sqlite_entity
             if len(sh.geometry.verts) >= 9:
                 ucgen += 1
             else:

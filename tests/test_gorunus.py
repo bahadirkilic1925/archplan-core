@@ -1,8 +1,10 @@
-from turet.stil import yukle as _yukle, katman as _katman
 import ezdxf
-from turet.stil import yukle
-from turet.gorunus import gorunus_hat, gorunus_ogeleri, gorunus_dxf
+
 from dogrula.sentetik.uretici import Parametre, uret
+from turet.gorunus import gorunus_dxf, gorunus_hat, gorunus_ogeleri
+from turet.stil import katman as _katman
+from turet.stil import yukle
+from turet.stil import yukle as _yukle
 
 S = yukle()
 

@@ -7,6 +7,7 @@ import shutil
 import ezdxf
 import pytest
 
+from bina.sema import Bina
 from dogrula.denetim import gorunus_denetle
 from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import uret
@@ -14,7 +15,6 @@ from pipeline import run
 from tests.test_dxf_okuyucu import CASES
 from turet.gorunus import gorunus_dxf, gorunus_hat
 from turet.stil import katman, yukle
-from bina.sema import Bina
 
 STIL = yukle()
 GLAZ = katman(STIL, "gorunus", "dograma")[0]

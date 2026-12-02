@@ -51,6 +51,7 @@ def test_opening_schedule_equals_the_design(draft, tmp_path):
     """P7: the door/window schedule of the read model, type by type and storey by storey, equals design.json
     (width = the design rectangle's long side: every opening is wider than its 200 mm wall)."""
     import collections
+
     from bina.sema import Bina
     from turet.liste import opening_schedule
     s = run(draft, tmp_path / "out", proje=tasarim.DECLARATION, denizlik_m=tasarim.SILL_M)

@@ -3,7 +3,7 @@
 Tek yuvarlama noktası burasıdır (CLAUDE.md kural: ölçüde tolerans yok;
 doğruluk ölçütü 1 mm, yuvarlama 0,1 mm). Dışa aktarımda metreye çevrilir.
 """
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 HASSASIYET_MM: float = 0.1
 _Q = Decimal("0.1")

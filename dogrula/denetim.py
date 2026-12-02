@@ -185,7 +185,7 @@ def section_intervals(section_path: Path, stil: dict, storey_bands_mm: list[tupl
             continue
         solids.append((x0, y0, x1, y1))
     out = []
-    for z0, z1 in storey_bands_mm:
+    for z0, _z1 in storey_bands_mm:
         z = z0 + SAMPLE_ABOVE_FLOOR_MM   # a plan is a horizontal cut just above the floor: beams / door heads are not there
         iv = [(x0, x1) for x0, y0, x1, y1 in solids if y0 <= z <= y1]
         out.append([q for q in _merge(iv, gap=0.5) if q[1] - q[0] >= MIN_SOLID_MM])
@@ -318,7 +318,7 @@ def elevation_openings(elev_path: Path, stil: dict, storey_bands_mm) -> tuple[li
     unit = _UNITS_MM.get(int(doc.header.get("$INSUNITS", 0)), 10.0)
     op_layers = {katman(stil, "gorunus", k)[0] for k in ("dograma", "arkada", "uzak")}
     outline = katman(stil, "gorunus", "kutle")[0]
-    out = [[] for _ in storey_bands_mm]
+    out: list[list[tuple[float, float]]] = [[] for _ in storey_bands_mm]
     umin = None
     for layer, g in _closed_polys(doc.modelspace()):
         x0, y0, x1, y1 = (v * unit for v in g.bounds)

@@ -7,10 +7,13 @@ Bosluk→IfcOpeningElement(+IfcDoor/IfcWindow), Mahal→IfcSpace, Kat→IfcBuild
 CatiYuzeyi→IfcSlab.ROOF, Bina→IfcBuilding.
 """
 from __future__ import annotations
-from typing import Literal, Optional
+
+from typing import Literal
+
 import numpy as np
 from pydantic import BaseModel, Field, field_validator, model_validator
-from bina.birim import yuvarla, HASSASIYET_MM
+
+from bina.birim import HASSASIYET_MM, yuvarla
 
 Kaynak = Literal["cizili", "yazili", "beyan", "turetildi", "olculdu", "cikarim",
                  "llm:oneri", "mimar_onay", "sentetik"]
@@ -21,7 +24,7 @@ Yuzey = Literal["kaba_yapi", "sivali"]
 class Meta(BaseModel):
     kaynak: Kaynak
     guven: Guven
-    yuzey: Optional[Yuzey] = None
+    yuzey: Yuzey | None = None
     kanit: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -105,7 +108,7 @@ class _Oge(BaseModel):
 
 class Duvar(_Oge):
     kalinlik: float = Field(gt=0)
-    kaba_prizma: Optional[Prizma] = None  # sıvasız gövde; `prizma` çizili (sıvalı) gövdedir
+    kaba_prizma: Prizma | None = None  # sıvasız gövde; `prizma` çizili (sıvalı) gövdedir
     rol: Literal["duvar", "parapet"] = "duvar"  # parapet: balkon/teras korkuluk duvarı — prizma yüksekliği parapet yüksekliğidir (S5b)
 
 
@@ -132,7 +135,7 @@ class Bosluk(_Oge):
 
 class Mahal(BaseModel):
     id: str
-    ad: Optional[str] = None
+    ad: str | None = None
     sinir: Cokgen
     meta: Meta
 
@@ -150,7 +153,7 @@ class Kat(BaseModel):
     bosluklar: list[Bosluk] = Field(default_factory=list)
     mahaller: list[Mahal] = Field(default_factory=list)
     merdivenler: list[Merdiven] = Field(default_factory=list)
-    pafta_kutu: Optional[Cokgen] = None  # bina çerçevesinde; D7 (dış hat pafta kutusunu kesmez)
+    pafta_kutu: Cokgen | None = None  # bina çerçevesinde; D7 (dış hat pafta kutusunu kesmez)
     meta: Meta
 
     @field_validator("kot", "yukseklik")
@@ -185,8 +188,8 @@ class CatiYuzeyi(BaseModel):
 
 class Cati(BaseModel):
     yuzeyler: list[CatiYuzeyi]
-    egim_yuzde: Optional[float] = None
-    sacak: Optional[float] = None
+    egim_yuzde: float | None = None
+    sacak: float | None = None
     meta: Meta
 
 
@@ -195,10 +198,10 @@ class Bina(BaseModel):
     ad: str
     birim: Literal["mm"] = "mm"
     katlar: list[Kat]
-    cati: Optional[Cati] = None
+    cati: Cati | None = None
     sorular: list[Soru] = Field(default_factory=list)
     meta: Meta
-    kademe: Optional[bool] = None   # mimar beyanı: katlar üst üste mi (False) kademeli mi (True); None = beyan yok (kademe yalnız beyanla)
+    kademe: bool | None = None   # mimar beyanı: katlar üst üste mi (False) kademeli mi (True); None = beyan yok (kademe yalnız beyanla)
 
     @model_validator(mode="after")
     def _katlar_sirali(self):

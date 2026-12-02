@@ -1,5 +1,4 @@
-import pytest
-from algi.a1.adaptor import cevir, proje_oku
+from algi.a1.adaptor import cevir
 from bina.degismez import kontrol
 
 

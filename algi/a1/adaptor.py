@@ -1,13 +1,16 @@
 """Eski okuyucu sözlüğü → Bina Modeli v3 + sorular. Sessiz varsayılan yok: eksik → Soru."""
 from __future__ import annotations
+
 from pathlib import Path
-from typing import Optional
+from typing import Literal
+
 import yaml
-from bina.sema import (Bina, Kat, Duvar, Kolon, Bosluk, Merdiven, Meta, Soru, Cokgen, Nokta2, Prizma)
-from bina.geometri.cokgen import birlesim, shapely_e
-from bina.geometri.birlesme import seat_wall_ends
-from algi.a1.geometri_cevir import Cerceve, govde_prizma, kolon_prizma, bosluk_prizma, bolge_mahal, kova_prizma
+
 from algi.a1.dis_hat import dis_hat, yaml_oku
+from algi.a1.geometri_cevir import Cerceve, bolge_mahal, bosluk_prizma, govde_prizma, kolon_prizma, kova_prizma
+from bina.geometri.birlesme import seat_wall_ends
+from bina.geometri.cokgen import birlesim, shapely_e
+from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Merdiven, Meta, Nokta2, Prizma, Soru
 
 
 def proje_oku(yaml_yolu) -> dict:
@@ -47,7 +50,7 @@ def _kat_no_coz(katlar: list[dict], sorular: list[Soru]) -> list[int]:
     return out
 
 
-def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Optional[Bina], list[Soru]]:
+def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None, list[Soru]]:
     sorular: list[Soru] = []
     proje = proje or {}
     birim_metre = float(d.get("birim_metre") or 0) or None
@@ -133,7 +136,7 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Optional[Bi
                                         ayrinti="boşluğun oturduğu duvar gövdesi okunamadı (en yakın paralel gövde uzak); modele alınmadı"))
                 continue
             cins = _deger(b.get("dograma_cinsi")) if isinstance(b.get("dograma_cinsi"), dict) else None
-            tur = cins if cins in ("kapi", "pencere") else "aciklik"
+            tur: Literal["kapi", "pencere", "aciklik"] = cins if cins in ("kapi", "pencere") else "aciklik"
             guven = "DOGRULANDI" if cins in ("kapi", "pencere") else "TAHMIN"
             bosluklar.append(Bosluk(id=f"kat{no}-bosluk-{b['kimlik']}", tur=tur, duvar_id=did, prizma=prz,
                                     meta=_meta("cizili", guven, None, [b["kimlik"]])))
@@ -185,7 +188,8 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Optional[Bi
         pr_sorular, _pr = parapetleri_isaretle(kat)
         sorular.extend(pr_sorular)
     # Kademe yalnız beyanla : beyan yoksa katlar kolon izini paylaşır; eksik okunan katın tabanı referanstan (GEÇİCİ)
-    from algi.a1.yapi import kurallar as _yapi_kurallar, cati_parametreleri, doseme_kiris, cati_kur, kat_tabani_paylas
+    from algi.a1.yapi import cati_kur, cati_parametreleri, doseme_kiris, kat_tabani_paylas
+    from algi.a1.yapi import kurallar as _yapi_kurallar
     from bina.degismez import _kurallar as _degismez_kurallar
     kademe = proje.get("kademe")
     p_sorular, _pb = kat_tabani_paylas(katlar, kademe, float(_degismez_kurallar()["ortusme_kolon"]))

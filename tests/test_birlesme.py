@@ -2,7 +2,7 @@
 import json
 import math
 
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from bina.geometri.birlesme import JOIN_SNAP_MM, OVERLAP_MM, seat_wall_ends
@@ -37,11 +37,11 @@ def test_free_end_and_far_neighbour_are_left_alone():
 
 
 def test_examples_wall_union_has_one_hole_per_room(tmp_path):
+    from bina.geometri.cokgen import shapely_e
+    from bina.sema import Bina
     from examples.kurgu_ev import tasarim as kurgu
     from examples.turev_ev import tasarim as turev
     from pipeline import run
-    from bina.geometri.cokgen import shapely_e
-    from bina.sema import Bina
     for name, mod in (("kurgu", kurgu), ("turev", turev)):
         draft = mod.yaz(tmp_path / f"{name}.dxf")
         run(draft, tmp_path / name, proje=mod.DECLARATION, denizlik_m=mod.SILL_M)

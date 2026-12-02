@@ -1,5 +1,5 @@
-from bina.sema import Nokta2, Cokgen, Bina
-from bina.degismez import kontrol, _kurallar
+from bina.degismez import _kurallar, kontrol
+from bina.sema import Bina, Cokgen, Nokta2
 from dogrula.sentetik.uretici import Parametre, uret
 
 

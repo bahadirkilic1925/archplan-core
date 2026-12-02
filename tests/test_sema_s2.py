@@ -1,4 +1,4 @@
-from bina.sema import Meta, Nokta2, Cokgen, Prizma, Duvar, Bosluk, Merdiven, Kat, Bina, Soru
+from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Merdiven, Meta, Nokta2, Prizma, Soru
 
 M = Meta(kaynak="sentetik", guven="DOGRULANDI")
 

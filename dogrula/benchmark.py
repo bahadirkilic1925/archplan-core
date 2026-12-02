@@ -37,10 +37,12 @@ import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 import ezdxf
 from ezdxf.math import Matrix44
-from shapely.affinity import rotate as s_rotate, translate as s_translate
+from shapely.affinity import rotate as s_rotate
+from shapely.affinity import translate as s_translate
 from shapely.ops import unary_union
 
 from algi.a1.adaptor import cevir
@@ -63,7 +65,7 @@ _TAG = re.compile(r"^\s*[KP]\d*\s+\d")
 
 
 def random_parametre(rng: random.Random) -> Parametre:
-    sekil = rng.choice(["dikdortgen", "L", "T", "U"])
+    sekil: Literal["dikdortgen", "T", "L", "U"] = rng.choice(["dikdortgen", "L", "T", "U"])
     a = rng.randrange(9000, 24001, 100)
     b = rng.randrange(7000, 14001, 100)
     kanat = (0.0, 0.0)

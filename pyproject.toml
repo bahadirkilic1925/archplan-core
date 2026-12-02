@@ -18,7 +18,7 @@ dependencies = [
 archplan = "cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "hypothesis>=6.100"]
+dev = ["pytest>=8", "hypothesis>=6.100", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -26,8 +26,30 @@ pythonpath = ["."]
 addopts = "-q"
 
 [tool.setuptools]
-packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "olcut", "turet", "turet.stil"]
+packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "turet", "turet.stil"]
 py-modules = ["cli", "pipeline", "demo"]
 
 [tool.setuptools.package-data]
 "turet.stil" = ["katalog.yaml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["docs", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# Style choices of this code base, not defects: dense geometry code keeps short statements on one line.
+ignore = ["E501", "E702", "E731", "E741", "B905"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["bina", "algi", "dogrula", "turet", "pipeline.py", "cli.py", "demo.py"]
+ignore_missing_imports = true   # ezdxf, shapely and ifcopenshell ship partial or no stubs
+warn_unused_ignores = true
+
+[tool.coverage.run]
+source = ["bina", "algi", "dogrula", "turet", "pipeline", "cli"]
+
+[tool.coverage.report]
+fail_under = 85

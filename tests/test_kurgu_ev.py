@@ -1,6 +1,5 @@
 """The fictional house end to end: the draft is drafted 'like an office' (0.4 deg rotation, mm, office layer names,
 sigma 0.1 mm vertex noise). Everything is checked against the DESIGN, which the pipeline never sees."""
-import math
 import pytest
 from shapely.affinity import rotate, translate
 from shapely.geometry import box

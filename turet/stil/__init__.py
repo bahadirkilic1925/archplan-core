@@ -1,6 +1,8 @@
 """Çizim dili (stil kataloğu): katman adı, kalem, renk, yazı ölçüleri. Geometri içermez."""
 from __future__ import annotations
+
 from pathlib import Path
+
 import yaml
 
 _YOL = Path(__file__).resolve().parent / "katalog.yaml"

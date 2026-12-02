@@ -1,7 +1,8 @@
 import ezdxf
+
 from bina.geometri.cokgen import alan, icinde
-from dogrula.sentetik.uretici import Parametre, uret
 from dogrula.sentetik.dxf_yaz import dxf_yaz
+from dogrula.sentetik.uretici import Parametre, uret
 
 
 def test_mahaller_ic_hatti_doldurur():

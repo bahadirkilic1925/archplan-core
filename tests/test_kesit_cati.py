@@ -1,13 +1,15 @@
-from turet.stil import yukle as _yukle, katman as _katman
 import ezdxf
 import pytest
-from bina.sema import Nokta2
+
+from algi.a1.yapi import cati_kur, cati_parametreleri, doseme_kiris
 from bina.geometri.prizma import Hat
-from algi.a1.yapi import cati_parametreleri, cati_kur, doseme_kiris
-from turet.stil import yukle
-from turet.kesit import kesit_ogeleri, kesit_dxf
-from turet.gorunus import gorunus_ogeleri, gorunus_dxf
+from bina.sema import Nokta2
 from dogrula.sentetik.uretici import Parametre, uret
+from turet.gorunus import gorunus_dxf, gorunus_ogeleri
+from turet.kesit import kesit_dxf, kesit_ogeleri
+from turet.stil import katman as _katman
+from turet.stil import yukle
+from turet.stil import yukle as _yukle
 
 S = yukle()
 

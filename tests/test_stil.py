@@ -1,4 +1,4 @@
-from turet.stil import yukle, katman
+from turet.stil import katman, yukle
 
 
 def test_katalog_okunur():

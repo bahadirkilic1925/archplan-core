@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
-from bina.sema import (Meta, Nokta2, Nokta3, Cokgen, Prizma, Duvar, Kolon, Bosluk,
-                       Kat, CatiYuzeyi, Cati, Bina)
+
+from bina.sema import Bina, Bosluk, CatiYuzeyi, Cokgen, Duvar, Kat, Kolon, Meta, Nokta2, Nokta3, Prizma
 
 M = Meta(kaynak="sentetik", guven="DOGRULANDI")
 

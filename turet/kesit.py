@@ -5,17 +5,22 @@
 (örtülme çıkarılmış; derinliğe göre arkada/uzak kalem). Çatı, döşeme, kiriş modelden.
 """
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
-from shapely.geometry import Polygon, MultiPolygon, GeometryCollection, box
+from typing import Any
+
+from shapely.geometry import GeometryCollection, MultiPolygon, Polygon, box
 from shapely.ops import unary_union
+
 from bina.birim import HASSASIYET_MM
-from bina.sema import Bina, Nokta2, Cokgen
-from bina.geometri.prizma import Hat, Dikdortgen2, kesit_bina
 from bina.geometri.cokgen import shapely_e
-from turet.stil import katman
+from bina.geometri.prizma import Dikdortgen2, Hat, kesit_bina
+from bina.sema import Bina, Cokgen, Nokta2
 from turet.dxf_cikti import Cizim
-from turet.olcu import olculer, ciz as olcu_ciz
+from turet.olcu import ciz as olcu_ciz
+from turet.olcu import olculer
+from turet.stil import katman
 
 
 @dataclass(frozen=True)
@@ -82,7 +87,7 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
             if o is not None and getattr(o, "kaba_prizma", None) is not None:
                 from bina.geometri.prizma import kesit as _kesit
                 kaba_kesit[p.eleman_id] = _kesit(o.kaba_prizma, hat)
-    bilgi = {"notlar": [], "kesilen_duvar": 0, "kesilen_kolon": 0,
+    bilgi: dict[str, Any] = {"notlar": [], "kesilen_duvar": 0, "kesilen_kolon": 0,
              "kesilen_bosluk": 0, "arkada": 0, "u_kaydirma_mm": 0.0, "yazilar": []}
     if not kesilen:
         bilgi["notlar"].append("hat hiçbir öğeyi kesmiyor")
@@ -165,7 +170,8 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
     # columns come first (a beam under a slab is in its wall's plane). Ordering by raw centroid depth let 0.05 mm of
     # drafting noise decide whether a beyond wall was drawn whole or cut in three by its own beam (found with V6).
     gorunen.sort(key=lambda t: t[0])
-    planes, cur = [], []
+    planes: list[list] = []
+    cur: list = []
     for t in gorunen:
         if cur and t[0] - cur[0][0] > COPLANAR_MM:
             planes.append(cur); cur = []
@@ -186,8 +192,9 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
     # Çatı: kesilen yüzeyler → profil (Çatııı); kesmeyen ama bakış tarafındaki yüzeyler → izdüşüm dış çizgisi (ÇATI ince)
     mahya_kotu = None
     if bina.cati:
-        from bina.geometri.yuzey import kesit_yuzey, izdusum_yuzey
         from shapely.geometry import Polygon as _P
+
+        from bina.geometri.yuzey import izdusum_yuzey, kesit_yuzey
         kesilen_yz, arkada_yz = 0, 0
         arkada_polys = []
         for y in bina.cati.yuzeyler:

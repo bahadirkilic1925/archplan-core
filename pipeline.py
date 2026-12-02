@@ -4,20 +4,21 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+from typing import Any
 
 from algi.a1.adaptor import cevir
 from algi.okuma.dxf_okuyucu import oku
 from bina.geometri.prizma import Hat
-from bina.ifc_disa import dogrula as ifc_dogrula, ifc_yaz
+from bina.ifc_disa import dogrula as ifc_dogrula
+from bina.ifc_disa import ifc_yaz
 from bina.sema import Nokta2
 from dogrula.denetim import cati_denetle, gorunus_denetle, kesit_denetle
-from turet.cati_plani import cati_plani_dxf
-from turet.gorunus import bina_zarf, gorunus_dxf, gorunus_hat
-from turet.kesit import kesit_dxf
-from turet import liste
-from turet.stil import katman
 from dogrula.olcu_denetim import olcu_denetle
-from turet.stil import yukle
+from turet import liste
+from turet.cati_plani import cati_plani_dxf
+from turet.gorunus import gorunus_dxf, gorunus_hat
+from turet.kesit import kesit_dxf
+from turet.stil import katman, yukle
 
 DEFAULT_DECLARATION = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
 
@@ -69,7 +70,7 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
     stil = yukle()
     hatlar = _section_lines(bina)
     bands = [(k.kot, k.kot + k.yukseklik) for k in bina.katlar]
-    audit = {}
+    audit: dict[str, dict[str, Any]] = {}
     for harf, hat in hatlar.items():
         sec = out / f"10_section_{harf}-{harf}.dxf"
         kesit_dxf(bina, hat, harf, stil, sec)
@@ -78,7 +79,7 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
             audit[f"section_{harf}"] = {"ok": a.ok, "max_dev_mm": a.max_dev_mm, "bands": a.bands, "problems": a.problems}
         except ValueError as e:   # e.g. plan without $INSUNITS: the audit refuses to guess
             audit[f"section_{harf}"] = {"ok": None, "skipped": str(e)}
-    dims = {}
+    dims: dict[str, dict[str, Any]] = {}
     for yon in ("on", "arka", "sag", "sol"):
         ev = out / f"20_elevation_{yon}.dxf"
         gorunus_dxf(bina, yon, stil, ev)

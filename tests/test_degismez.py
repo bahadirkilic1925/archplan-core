@@ -1,5 +1,5 @@
-from bina.sema import Nokta2, Cokgen, Prizma, Kolon, Bosluk, Bina, Meta
-from bina.degismez import kontrol, kabul
+from bina.degismez import kabul, kontrol
+from bina.sema import Bina, Bosluk, Cokgen, Kolon, Meta, Nokta2, Prizma
 from dogrula.sentetik.uretici import Parametre, uret
 
 M = Meta(kaynak="sentetik", guven="DOGRULANDI")

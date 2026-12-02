@@ -1,5 +1,4 @@
 # pytest kökü: pyproject.toml [tool.pytest.ini_options] pythonpath = ["."]
-import pytest
 
 
 def pytest_configure(config):
