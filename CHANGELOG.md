@@ -6,6 +6,15 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
 
 ## [Unreleased]
 
+### Added
+- Stairs from plan projection (G1): straight flights read from the plan's riser lines and step numbers (without
+  numbers the direction is a question); sections draw each riser where the cut crosses it in the plan, flights behind
+  the cut as their stepped outline; the section audit checks risers from both files (count, position, height,
+  direction) at 1 mm.
+- Section C-C along the stair flight when neither A-A nor B-B runs along it; A-A and B-B are unchanged.
+- The floor slab above a flight is open over its well.
+- The fictional house has a 16-riser flight in its stair room; section C-C in the example.
+
 ## [0.1.0] - 2026-12-02
 
 First tagged release. Not published to PyPI; install from source (`pip install -e .`).

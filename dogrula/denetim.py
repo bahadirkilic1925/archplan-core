@@ -13,6 +13,19 @@ Both are reduced to solid intervals along the cut line and compared offset-invar
 horizontal origin is a drawing convention, so relative positions and lengths are compared). Every plan
 interval must have a section interval with both ends within the tolerance, and vice versa.
 
+Stairs (G1), same files, same offset:
+  plan channel     loose LINEs of the raw plan crossed by the cut line that form a flight by the audit's own rule
+                   (>= 3 crossings of equal-length lines at an equal going of 150-400 mm); the bottom end is the one
+                   next to the TEXT "1" (the drafter's step number)
+  section channel  vertical edges of open polylines on the stair layer = risers (u, z bottom, z top)
+  checks           same riser count per storey; every riser at the plan's position within the tolerance; the risers
+                   split the storey band evenly and run from its floor to the floor above; the bottom riser is at
+                   the plan's step 1 end (a flight drawn the wrong way round fails)
+  SHARED CONVENTION (not independent of the pipeline): one riser line per riser, the last line at the floor
+                   above, so riser height = storey band / line count. A drafting habit that omits the last riser
+                   line (the slab edge) would make reader and audit wrong the same way and still PASS. It is a
+                   declared convention, measured so far only on synthetic drafts that follow it.
+
 Conventions the audit shares with the pipeline, stated explicitly (they are declarations, not readings):
   * storey heights come from the project declaration;
   * storeys are aligned on column anchors (>= 3 columns stacked within 1 mm), else on the envelope centre.
@@ -26,6 +39,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import ezdxf
+from ezdxf.entities import LWPolyline
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
@@ -192,6 +206,115 @@ def section_intervals(section_path: Path, stil: dict, storey_bands_mm: list[tupl
     return out
 
 
+STAIR_GOING_MM = (150.0, 400.0)   # the audit's own flight rule (spacing of riser lines along the cut)
+STAIR_MATCH_MM = 2.0              # grouping crossings into one flight (matching only; positions are checked at tol)
+
+
+def plan_risers(plan_path: Path, hat_mm) -> list[tuple[list[float], float | None]]:
+    """Per storey: (riser positions in mm along the cut line, position of the bottom riser or None)."""
+    unit, _content, _doors, lines, _, _ = _storey_lines(plan_path, hat_mm)
+    msp = ezdxf.readfile(str(plan_path)).modelspace()
+    segs = [LineString([(e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)]) for e in msp.query("LINE")]
+    ones = [Point(e.dxf.insert.x, e.dxf.insert.y) for e in msp.query("TEXT") if (e.dxf.text or "").strip() == "1"]
+    out: list[tuple[list[float], float | None]] = []
+    for line in lines:
+        hits = []
+        for sg in segs:
+            p = line.intersection(sg)
+            if p.geom_type == "Point":
+                hits.append((line.project(p) * unit, sg.length * unit, p))
+        hits.sort(key=lambda h: h[0])
+        best: list = []
+        # longest run of equal-length lines at an equal going; other lines crossing in between (a grid line, a door
+        # leaf) are skipped, not allowed to split the flight
+        for i, h0 in enumerate(hits):
+            for h1 in hits[i + 1:]:
+                g = h1[0] - h0[0]
+                if g > STAIR_GOING_MM[1]:
+                    break
+                if g < STAIR_GOING_MM[0] or abs(h1[1] - h0[1]) > STAIR_MATCH_MM:
+                    continue
+                run = [h0, h1]
+                for h in hits:
+                    if h[0] <= run[-1][0]:
+                        continue
+                    if h[0] - run[-1][0] > g + STAIR_MATCH_MM:
+                        break
+                    if abs(h[0] - run[-1][0] - g) <= STAIR_MATCH_MM and abs(h[1] - h0[1]) <= STAIR_MATCH_MM:
+                        run.append(h)
+                if len(run) >= 3 and len(run) > len(best):
+                    best = run
+        if not best:
+            out.append(([], None))
+            continue
+        bottom = None
+        if ones:
+            one = min(ones, key=lambda q: min(q.distance(best[0][2]), q.distance(best[-1][2])))
+            bottom = best[0][0] if one.distance(best[0][2]) < one.distance(best[-1][2]) else best[-1][0]
+        out.append(([h[0] for h in best], bottom))
+    return out
+
+
+def section_risers(section_path: Path, stil: dict, storey_bands_mm) -> list[list[tuple[float, float, float]]]:
+    """Per storey band: risers (u, z bottom, z top) in mm = vertical edges of open polylines on the stair layer."""
+    doc = ezdxf.readfile(str(section_path))
+    unit = _UNITS_MM.get(int(doc.header.get("$INSUNITS", 0)), 10.0)
+    layer = katman(stil, "kesit", "merdiven")[0]
+    risers = []
+    for e in doc.modelspace().query("LWPOLYLINE"):
+        if not isinstance(e, LWPolyline) or e.dxf.layer != layer or e.closed:
+            continue
+        pts = [(float(x) * unit, float(y) * unit) for x, y in e.get_points("xy")]
+        for (u1, z1), (u2, z2) in zip(pts, pts[1:]):
+            if abs(u1 - u2) <= 0.01 and abs(z2 - z1) > 0.01:
+                risers.append((u1, min(z1, z2), max(z1, z2)))
+    return [sorted(r for r in risers if z0 <= (r[1] + r[2]) / 2 <= z1) for z0, z1 in storey_bands_mm]
+
+
+def _stair_checks(res: AuditResult, plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, stil, shift, tol_mm):
+    P = plan_risers(plan_path, hat_mm)
+    S = section_risers(section_path, stil, storey_bands_mm)
+    for i, ((ps, bottom), ss, (z0, z1)) in enumerate(zip(P, S, storey_bands_mm)):
+        band = res.bands[i] if i < len(res.bands) else {}
+        band["risers_plan"], band["risers_section"] = len(ps), len(ss)
+        if not ps and not ss:
+            continue
+        if len(ps) != len(ss):
+            res.ok = False
+            res.problems.append(f"storey {i}: plan has {len(ps)} risers along the cut, section {len(ss)}")
+            continue
+        dev = 0.0
+        su = [u + shift for u, _, _ in ss]
+        for a in ps:
+            d = min(abs(a - b) for b in su)
+            dev = max(dev, d)
+            if d > tol_mm:
+                res.ok = False
+                res.problems.append(f"storey {i}: plan riser at {a:.1f} mm has no section riser within {tol_mm} mm (off by {d:.1f})")
+        h = (z1 - z0) / len(ss)
+        for u, za, zb in ss:
+            d = abs((zb - za) - h)
+            dev = max(dev, d)
+            if d > tol_mm:
+                res.ok = False
+                res.problems.append(f"storey {i}: riser at {u + shift:.1f} mm is {zb - za:.1f} mm high, the band splits into {h:.1f}")
+        lo = min(ss, key=lambda r: r[1])
+        hi = max(ss, key=lambda r: r[2])
+        for name, d in (("bottom riser vs floor", abs(lo[1] - z0)), ("top riser vs floor above", abs(hi[2] - z1))):
+            dev = max(dev, d)
+            if d > tol_mm:
+                res.ok = False
+                res.problems.append(f"storey {i}: {name} off by {d:.1f} mm")
+        if bottom is not None:
+            d = abs(lo[0] + shift - bottom)
+            dev = max(dev, d)
+            if d > tol_mm:
+                res.ok = False
+                res.problems.append(f"storey {i}: the flight rises the wrong way (bottom riser {d:.1f} mm from the plan's step 1 end)")
+        band["max_dev_mm"] = max(band.get("max_dev_mm", 0.0), round(dev, 3))
+        res.max_dev_mm = max(res.max_dev_mm, round(dev, 3))
+
+
 def kesit_denetle(plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, stil: dict, tol_mm: float = 1.0) -> AuditResult:
     P = plan_intervals(plan_path, hat_mm)
     S = section_intervals(section_path, stil, storey_bands_mm)
@@ -228,6 +351,7 @@ def kesit_denetle(plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, 
                     res.problems.append(f"storey {i}: {name} interval {a:.1f}–{b:.1f} mm has no counterpart within {tol_mm} mm (off by {d:.1f})")
         res.max_dev_mm = max(res.max_dev_mm, band["max_dev_mm"])
         res.bands.append(band)
+    _stair_checks(res, plan_path, section_path, hat_mm, storey_bands_mm, stil, shift, tol_mm)
     return res
 
 

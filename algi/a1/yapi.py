@@ -5,11 +5,12 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from shapely.ops import unary_union
 
 from bina.birim import HASSASIYET_MM
 from bina.geometri.cokgen import shapely_den, shapely_e
 from bina.geometri.iskelet import cati_yuzeyleri
-from bina.sema import Cati, CatiYuzeyi, Doseme, Guven, Kat, Kiris, Meta, Nokta3, Prizma, Soru
+from bina.sema import Cati, CatiYuzeyi, Cokgen, Doseme, Guven, Kat, Kiris, Meta, Nokta3, Prizma, Soru
 
 KOK = Path(__file__).resolve().parents[2]
 
@@ -50,11 +51,19 @@ def cati_parametreleri(proje: dict | None, kr: dict | None = None) -> tuple[floa
     return egim, sacak * 1000.0, tip, meta, sorular
 
 
-def doseme_kiris(kat: Kat, doseme_mm: float, kiris_mm: float, en_ust: bool) -> tuple[list[Doseme], list[Kiris]]:
+def doseme_kiris(kat: Kat, doseme_mm: float, kiris_mm: float, en_ust: bool,
+                 merdiven_bosluklari: list[Cokgen] | None = None) -> tuple[list[Doseme], list[Kiris]]:
     """Döşeme: [kot−d, kot] (kat kotu = döşeme üstü) + en üst katta tavan döşemesi [üst−d, üst].
-    Kiriş: her duvarın kaba tabanı × [üst−d−h, üst−d] (kiriş döşemeyi taşır; B/D projeleri bitmiş: kiriş altı = taban − 0,50)."""
+    Kiriş: her duvarın kaba tabanı × [üst−d−h, üst−d] (kiriş döşemeyi taşır; B/D projeleri bitmiş: kiriş altı = taban − 0,50).
+    `merdiven_bosluklari`: wells of the flights arriving from the storey below (G1); the floor slab is open over them."""
     meta = Meta(kaynak="turetildi", guven="TAHMIN", yuzey="kaba_yapi", kanit=["kurallar/yapi.yaml"])
-    dosemeler = [Doseme(id=f"kat{kat.no}-doseme", prizma=Prizma(taban=kat.dis_hat, z0=kat.kot - doseme_mm, yukseklik=doseme_mm), meta=meta)]
+    taban = kat.dis_hat
+    if merdiven_bosluklari:
+        dis = shapely_e(kat.dis_hat)
+        delik = [shapely_e(c) for c in merdiven_bosluklari if dis.contains(shapely_e(c))]
+        if delik:
+            taban = shapely_den(dis.difference(unary_union(delik)))
+    dosemeler = [Doseme(id=f"kat{kat.no}-doseme", prizma=Prizma(taban=taban, z0=kat.kot - doseme_mm, yukseklik=doseme_mm), meta=meta)]
     ust = kat.kot + kat.yukseklik
     if en_ust:
         dosemeler.append(Doseme(id=f"kat{kat.no}-tavan-doseme", prizma=Prizma(taban=kat.dis_hat, z0=ust - doseme_mm, yukseklik=doseme_mm), meta=meta))

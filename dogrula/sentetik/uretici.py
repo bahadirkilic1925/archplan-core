@@ -10,7 +10,7 @@ from typing import Literal
 from shapely.geometry import MultiPolygon
 
 from bina.geometri.cokgen import ofset, shapely_den, shapely_e
-from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Mahal, Meta, Nokta2, Prizma
+from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Mahal, Merdiven, Meta, Nokta2, Prizma, Riht
 
 META = Meta(kaynak="sentetik", guven="DOGRULANDI", yuzey="kaba_yapi")
 
@@ -28,6 +28,7 @@ class Parametre:
     kapi: tuple[float, float] = (900.0, 2100.0)              # (genişlik, yükseklik)
     pencere: tuple[float, float, float] = (1200.0, 1400.0, 900.0)  # (genişlik, yükseklik, denizlik)
     mahal_sayisi: int = 2                                     # iç hat x ekseninde eşit şeritlere bölünür
+    merdiven: tuple[int, float, float] | None = None          # (rıht sayısı, basamak genişliği, kol eni) mm; G1
 
 
 def _C(*xy) -> Cokgen:
@@ -128,6 +129,26 @@ def _mahaller(dis: Cokgen, p: Parametre, kat_i: int) -> list[Mahal]:
     return out
 
 
+MERDIVEN_PAY_MM = (600.0, 300.0)   # flight start from the inner face of the first room: along x, along y
+
+
+def _merdiven(dis: Cokgen, p: Parametre, kat_i: int, kot: float) -> list[Merdiven]:
+    """One straight flight (G1) in the first room, rising along +x to the storey above. The riser lines are the
+    truth: riser j at x0 + j * going, from y0 to y0 + width; riser height = storey height / riser count."""
+    if p.merdiven is None or kat_i >= p.kat_sayisi - 1:
+        return []
+    n, going, en = p.merdiven
+    ic = ofset(dis, -p.duvar_kalinlik)
+    x0 = min(q.x for q in ic.dis) + MERDIVEN_PAY_MM[0]
+    y0 = min(q.y for q in ic.dis) + MERDIVEN_PAY_MM[1]
+    rihtlar = [Riht(a=Nokta2(x=x0 + j * going, y=y0), b=Nokta2(x=x0 + j * going, y=y0 + en)) for j in range(n)]
+    kova = _C((x0, y0), (x0 + (n - 1) * going, y0), (x0 + (n - 1) * going, y0 + en), (x0, y0 + en))
+    if not shapely_e(ic).contains(shapely_e(kova)):
+        raise ValueError("merdiven ilk mahale sığmıyor")
+    return [Merdiven(id=f"kat{kat_i}-merdiven-0", meta=META, prizma=Prizma(taban=kova, z0=kot, yukseklik=p.kat_yukseklik),
+                     rihtlar=rihtlar, riht_yukseklik=p.kat_yukseklik / n)]
+
+
 def uret(p: Parametre, ad: str = "SENTETIK") -> Bina:
     taban0 = dis_hat(p)
     katlar = []
@@ -154,5 +175,5 @@ def uret(p: Parametre, ad: str = "SENTETIK") -> Bina:
                                                       z0=kot + denizlik, yukseklik=h)))
         katlar.append(Kat(no=i, ad="ZEMİN KAT" if i == 0 else f"{i}. KAT", kot=kot, yukseklik=p.kat_yukseklik,
                           dis_hat=dis, duvarlar=duvarlar, kolonlar=kolonlar, bosluklar=bosluklar,
-                          mahaller=_mahaller(dis, p, i), meta=META))
+                          mahaller=_mahaller(dis, p, i), merdivenler=_merdiven(dis, p, i, kot), meta=META))
     return Bina(ad=ad, katlar=katlar, meta=META)

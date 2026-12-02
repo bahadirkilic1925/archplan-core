@@ -31,6 +31,7 @@ does not state them, so they are declared, never read from a finished drawing.
 | Columns | 6 / 6 | 6 / 6 |
 | Doors + windows | 12 / 12 | 11 / 11 |
 | Rooms (by name) | ANTRE, SALON, MUTFAK, ÇALIŞMA, MERDİVEN ✓ | HOL, YATAK ODASI 1–3, BANYO ✓ |
+| Stair | one straight flight: **16 / 16** riser lines within 1 mm, step 1 at the north end (from the step numbers) | slab open over the flight |
 | Storey alignment | reference | from **6 columns** stacked within 1 mm (no question) |
 | Geometry | walls and columns within **1 mm** of the design | within **1 mm** |
 
@@ -47,15 +48,20 @@ These checks run in CI: `tests/test_kurgu_ev.py`.
 | ![section](png/10_section_A-A.png) | ![elevation](png/20_elevation_on.png) |
 | **Roof plan:** hipped roof, flat terrace over the entrance | **Section B-B** |
 | ![roof plan](png/30_roof_plan.png) | ![section B](png/10_section_B-B.png) |
+| **Section C-C, along the stair:** each riser where the cut crosses its line in the plan, 16 × 187.5 mm | |
+| ![section C](png/10_section_C-C.png) | |
 
 All four elevations, both sections, the roof plan (DXF), a door/window schedule and room area table (CSV + DXF) and
-an IFC 4.3 model are in `cikti/`. Sections and elevations carry storey, overall height and width dimensions; all 33
-are re-measured from the drawn geometry by the dimension audit (PASS, max 0.1 mm).
+an IFC 4.3 model are in `cikti/`. Sections and elevations carry storey, overall height and width dimensions; all 39
+are re-measured from the drawn geometry by the dimension audit (PASS, max 0.1 mm). Neither A-A nor B-B runs along
+the stair, so the pipeline adds C-C along the flight's centre line.
 
 ## Independent audit
 
-Both sections were compared with the **raw draft file**, never with the model: `section A PASS (max 0.16 mm)`, `section B PASS (max 0.19 mm)`
-(`cikti/AUDIT.json`). The openings on all four facades are checked the same way: front, rear, right and left
+The three sections were compared with the **raw draft file**, never with the model: `section A PASS (max 0.16 mm)`,
+`section B PASS (max 0.19 mm)`, `section C PASS (max 0.16 mm)`, the last one including the stair: 16 risers in the
+raw plan's lines along the cut, 16 in the section file, at the same positions, each 187.5 mm high, rising from the
+step-1 end (`cikti/AUDIT.json`). The openings on all four facades are checked the same way: front, rear, right and left
 **PASS** (max 0.22, 0.32, 0.42, 0.28 mm). The roof plan's eaves outline against the raw top storey offset by the
 declared 0.6 m eaves: **PASS** (max 0.33 mm).
 

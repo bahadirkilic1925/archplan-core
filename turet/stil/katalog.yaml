@@ -24,6 +24,7 @@ kesit:
   olcu_yazi_h_mm: 200
   pencere_kasa_mm: 40        # window frame depth drawn in section
   kapi_ustluk_mm: 100        # door head (lintel) square in section
+  merdiven_bel_mm: 150       # stair waist (slab under the steps), square to the pitch; drawn, not structural design
   kot_yazi_x_mm: -1500       # level-tag x position
   kot_yazi_h_mm: 250
   uzak_mm: 4000              # elements more than 4 m behind the cut -> far pen

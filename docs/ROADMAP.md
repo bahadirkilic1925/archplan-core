@@ -45,9 +45,20 @@ are still reported, not split.
 
 ## Generation (turet)
 
-**G1 · Stairs from plan projection.** Section through a stair: steps from the plan's tread lines.
-*Accept:* synthetic stairs. Riser count and tread positions match the plan projection at 1 mm and are audited
-by the independent channel.
+**G1 · Stairs from plan projection.** *Done.* A straight flight is read from the plan's riser lines (loose LINEs:
+parallel, equal length, aligned ends, equal spacing; found before line pairing, so risers never become walls) and
+its direction from the drafter's step numbers; without numbers the direction is a question and only the well is
+modelled. Riser height = declared storey height / riser count; the slab above is open over the flight. When neither
+A-A nor B-B runs along the flight, a section C-C is added along it (A-A and B-B never move). Each riser is drawn
+where the cut line crosses that riser line in the plan, with the waist under the steps; a flight behind the line is
+drawn as its stepped outline; a line across the flight cuts one tread. The section audit
+re-reads the risers from the raw plan's LINEs with its own rule and from the section FILE, and checks count,
+position, height and direction at 1 mm (7 mutations, each caught). Reading: 4 shapes x 9 perturbations within
+0.25 mm (`tests/test_merdiven.py`); the fictional house has a 16-riser flight read and audited
+(`tests/test_kurgu_ev.py`). Still open: landings and dog-leg or winding stairs, which need a landing
+level the plan does not give (a question). Not independent: reader and audit share the riser-count convention (one
+line per riser, the last at the floor above); measuring it on real drafts, and asking when the step numbers and the
+line count disagree, is the next step.
 
 **G2 · Dimension lines on sections and elevations.** *Done.* A storey chain, overall height and overall width as
 DXF DIMENSION entities (cm, one decimal), placed only on levels that are drawn: where the facade has no line at the

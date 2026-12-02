@@ -39,6 +39,8 @@ def noktalar_uzerinde(bina: Bina, f: F2) -> Bina:
                 oge_d["prizma"] = _prizma(oge.prizma, f).model_dump()
                 if getattr(oge, "kaba_prizma", None) is not None:
                     oge_d["kaba_prizma"] = _prizma(oge.kaba_prizma, f).model_dump()
+                if getattr(oge, "rihtlar", None):
+                    oge_d["rihtlar"] = [{"a": _n2(r.a, f).model_dump(), "b": _n2(r.b, f).model_dump()} for r in oge.rihtlar]
         for m, m_d in zip(kat.mahaller, kat_d["mahaller"]):
             m_d["sinir"] = _cokgen(m.sinir, f).model_dump()
     if bina.cati:

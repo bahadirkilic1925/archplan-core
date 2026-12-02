@@ -57,3 +57,25 @@ def test_pipeline_and_independent_audit(draft, tmp_path):
     s = run(draft, tmp_path / "out", proje=DECLARATION, denizlik_m=SILL_M)
     assert s["model"] and s["ifc_errors"] == 0
     assert all(v.startswith("PASS") for v in s["independent_audit"].values()), s["independent_audit"]
+
+
+def test_stair_read_from_risers_and_cut_along_its_flight(draft, tmp_path):
+    """G1 on a drafted house: 16 riser lines at 1 mm from the design, step 1 at the north end, the upper slab open over
+    the flight, and section C-C along it audited against the raw draft (risers 16 / 16)."""
+    import json
+    r = oku(draft, denizlik_m=SILL_M)
+    b, _ = cevir(r.sozluk, proje=DECLARATION, ad="ev")
+    design = DESIGN["ZEMİN KAT PLANI"]["stair"]
+    x0, y0, _, _ = rotate(unary_union([box(*w) for w in DESIGN["ZEMİN KAT PLANI"]["outer_walls"] +
+                                       DESIGN["ZEMİN KAT PLANI"]["inner_walls"]]), 0.4, origin=(0, 0)).bounds
+    md = b.katlar[0].merdivenler[0]
+    assert len(md.rihtlar) == len(design) and md.riht_yukseklik == 3000.0 / len(design)
+    for rt, (a, c, y) in zip(md.rihtlar, design):
+        ends = [translate(rotate(box(x, y, x, y), 0.4, origin=(0, 0)), -x0, -y0).centroid for x in (a, c)]
+        assert max(abs(p.x - q.x) + abs(p.y - q.y) for p, q in zip(ends, (rt.a, rt.b))) <= 1.0
+    slab = next(d for d in b.katlar[1].dosemeler if d.id.endswith("-doseme"))
+    assert len(slab.prizma.taban.delikler) == 1                       # open over the flight
+    s = run(draft, tmp_path / "out", proje=DECLARATION, denizlik_m=SILL_M)
+    assert s["independent_audit"]["section_C"].startswith("PASS")
+    c = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))["section_C"]
+    assert [(x["risers_plan"], x["risers_section"]) for x in c["bands"]] == [(16, 16), (0, 0)]

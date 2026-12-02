@@ -7,13 +7,17 @@
     "storey": 0,
     "plan": 1,
     "section": 1,
-    "max_dev_mm": 0.088
+    "max_dev_mm": 0.088,
+    "risers_plan": 0,
+    "risers_section": 0
    },
    {
     "storey": 1,
     "plan": 4,
     "section": 4,
-    "max_dev_mm": 0.156
+    "max_dev_mm": 0.156,
+    "risers_plan": 0,
+    "risers_section": 0
    }
   ],
   "problems": []
@@ -26,13 +30,40 @@
     "storey": 0,
     "plan": 3,
     "section": 3,
-    "max_dev_mm": 0.154
+    "max_dev_mm": 0.154,
+    "risers_plan": 0,
+    "risers_section": 0
    },
    {
     "storey": 1,
     "plan": 2,
     "section": 2,
-    "max_dev_mm": 0.19
+    "max_dev_mm": 0.19,
+    "risers_plan": 0,
+    "risers_section": 0
+   }
+  ],
+  "problems": []
+ },
+ "section_C": {
+  "ok": true,
+  "max_dev_mm": 0.156,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.131,
+    "risers_plan": 16,
+    "risers_section": 16
+   },
+   {
+    "storey": 1,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.156,
+    "risers_plan": 0,
+    "risers_section": 0
    }
   ],
   "problems": []
@@ -121,6 +152,12 @@
    "problems": []
   },
   "10_section_B-B": {
+   "ok": true,
+   "n": 6,
+   "max_dev_mm": 0.0,
+   "problems": []
+  },
+  "10_section_C-C": {
    "ok": true,
    "n": 6,
    "max_dev_mm": 0.0,

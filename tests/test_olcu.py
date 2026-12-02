@@ -30,7 +30,7 @@ def _audit(f):
 def test_every_drawing_has_dimensions_and_passes(out):
     import json
     a = json.loads((out / "AUDIT.json").read_text(encoding="utf-8"))["dimensions"]
-    assert set(a) == {"10_section_A-A", "10_section_B-B", "20_elevation_on", "20_elevation_arka",
+    assert set(a) == {"10_section_A-A", "10_section_B-B", "10_section_C-C", "20_elevation_on", "20_elevation_arka",
                       "20_elevation_sag", "20_elevation_sol"}
     for name, v in a.items():
         assert v["ok"] and v["n"] >= 4 and v["max_dev_mm"] <= 1.0, (name, v)

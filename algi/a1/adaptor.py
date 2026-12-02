@@ -10,7 +10,7 @@ from algi.a1.dis_hat import dis_hat, yaml_oku
 from algi.a1.geometri_cevir import Cerceve, bolge_mahal, bosluk_prizma, govde_prizma, kolon_prizma, kova_prizma
 from bina.geometri.birlesme import seat_wall_ends
 from bina.geometri.cokgen import birlesim, shapely_e
-from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Merdiven, Meta, Nokta2, Prizma, Soru
+from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Merdiven, Meta, Nokta2, Prizma, Riht, Soru
 
 
 def proje_oku(yaml_yolu) -> dict:
@@ -141,9 +141,15 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None
             bosluklar.append(Bosluk(id=f"kat{no}-bosluk-{b['kimlik']}", tur=tur, duvar_id=did, prizma=prz,
                                     meta=_meta("cizili", guven, None, [b["kimlik"]])))
         mahaller = [bolge_mahal(bo, c) for bo in (k.get("bolge") or []) if bo.get("sinir") and len(bo["sinir"]) >= 3]
-        merdivenler = [Merdiven(id=f"kat{no}-merdiven-{kv['kimlik']}", prizma=kova_prizma(kv, c, z0, yuk),
-                                meta=_meta(kanit=[kv["kimlik"]]))
-                       for kv in (k.get("merdiven_kova") or []) if kv.get("sinir") and len(kv["sinir"]) >= 3]
+        merdivenler = []
+        for kv in (k.get("merdiven_kova") or []):
+            if not kv.get("sinir") or len(kv["sinir"]) < 3:
+                continue
+            rs = [Riht(a=c.nokta(*r[0]), b=c.nokta(*r[1])) for r in kv.get("rihtlar") or []] or None
+            # riser height: the DECLARED storey height split over the drawn risers (the flight reaches the storey above)
+            merdivenler.append(Merdiven(id=f"kat{no}-merdiven-{kv['kimlik']}", prizma=kova_prizma(kv, c, z0, yuk),
+                                        rihtlar=rs, riht_yukseklik=yuk / len(rs) if rs else None,
+                                        meta=_meta(kanit=[kv["kimlik"]])))
         girdi = [dv.prizma.taban for dv in duvarlar] + [ko.prizma.taban for ko in kolonlar] + [m.sinir for m in mahaller]
         dh, rapor = dis_hat(girdi, kurallar["dis_hat"]["kapatma_mm"], kurallar["dis_hat"]["sadelestirme_mm"],
                             kurallar["dis_hat"].get("acma_mm", 0.0),
@@ -201,8 +207,11 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None
     d_mm = float(proje.get("doseme_kalinligi") or yk["doseme_kalinligi_m"]) * 1000.0
     h_mm = float(yk["kiris_yuksekligi_m"]) * 1000.0
     en_ust_no = max(k.no for k in katlar)
+    sirali = sorted(katlar, key=lambda k: k.kot)
     for kat in katlar:
-        dos, kir = doseme_kiris(kat, d_mm, h_mm, en_ust=(kat.no == en_ust_no))
+        alt = [k for k in sirali if k.kot < kat.kot]
+        kovalar = [md.prizma.taban for md in alt[-1].merdivenler if md.rihtlar] if alt else []
+        dos, kir = doseme_kiris(kat, d_mm, h_mm, en_ust=(kat.no == en_ust_no), merdiven_bosluklari=kovalar)
         kat.dosemeler.extend(dos)
         kat.kirisler.extend(kir)
     egim, sacak_mm, tip, cati_meta, c_sorular = cati_parametreleri(proje, yk)

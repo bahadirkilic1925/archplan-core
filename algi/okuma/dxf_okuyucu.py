@@ -79,6 +79,14 @@ class _Text:
     text: str
     x: float
     y: float
+    stair: bool = False                        # a step number taken by a stair run (not a room name)
+
+
+@dataclass
+class _StairRun:
+    """Riser lines of one straight flight, in drawing units, ordered across the run (G1)."""
+    lines: list[tuple[tuple[float, float], tuple[float, float]]]
+    up: bool | None = None                     # True: the order above runs bottom -> top; None: not settled
 
 
 @dataclass
@@ -161,7 +169,100 @@ def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float],
     return out
 
 
-def _collect(doc) -> tuple[list[_Poly], list[_Text]]:
+STAIR_MIN_RISERS = 4                       # fewer parallel lines are not taken as a flight
+STAIR_REL_TOL = 0.02                       # equal length, equal spacing, aligned ends: relative to length / spacing
+STAIR_GOING_PER_WIDTH = (0.1, 0.6)         # spacing / line length of a flight (e.g. 280 / 1000); unit-free
+_STEP_NO = re.compile(r"^\s*(\d{1,2})\s*$")
+
+
+def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]],
+                texts: list[_Text]) -> tuple[list[_StairRun], list[tuple[tuple[float, float], tuple[float, float], str]]]:
+    """Riser lines of straight flights (G1), by geometry only: >= STAIR_MIN_RISERS loose lines that are parallel, of
+    equal length, with aligned ends and equal spacing, the spacing a step's going for that length. Wall faces drawn
+    as lines come in pairs with unequal gaps and do not form such a run. The step numbers next to the lines give the
+    direction (1 = bottom step); without them the flight's direction is not settled.
+    Returns (runs, the segments that are not risers)."""
+    L = []
+    for i, (a, b, _) in enumerate(segs):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy)
+        if n > 0:
+            L.append((i, a, b, n, math.degrees(math.atan2(dy, dx)) % 180.0))
+    used: set[int] = set()
+    runs: list[_StairRun] = []
+    for i, a, b, n, g in sorted(L, key=lambda t: -t[3]):
+        if i in used:
+            continue
+        tx, ty = (b[0] - a[0]) / n, (b[1] - a[1]) / n
+        grp = []
+        for j, a2, b2, n2, g2 in L:
+            d = abs(g - g2); d = min(d, 180.0 - d)
+            if j in used or d > LINE_PARALLEL_DEG or abs(n2 - n) > STAIR_REL_TOL * n:
+                continue
+            s0 = sorted(((a2[0] - a[0]) * tx + (a2[1] - a[1]) * ty, (b2[0] - a[0]) * tx + (b2[1] - a[1]) * ty))[0]
+            if abs(s0) > STAIR_REL_TOL * n:
+                continue
+            m = ((a2[0] + b2[0]) / 2 - a[0]) * -ty + ((a2[1] + b2[1]) / 2 - a[1]) * tx
+            grp.append((m, j, a2, b2))
+        grp.sort()
+        # the longest chain of equal steps that contains line i
+        k = next(q for q, t in enumerate(grp) if t[1] == i)
+        best: list = [grp[k]]
+        for lo in range(max(0, k - 1), k + 1):
+            if lo + 1 >= len(grp):
+                continue
+            step = grp[lo + 1][0] - grp[lo][0]
+            if not (STAIR_GOING_PER_WIDTH[0] * n <= step <= STAIR_GOING_PER_WIDTH[1] * n):
+                continue
+            chain = [grp[lo], grp[lo + 1]]
+            for t in grp[lo + 2:]:
+                if abs(t[0] - chain[-1][0] - step) <= STAIR_REL_TOL * step:
+                    chain.append(t)
+                elif t[0] - chain[-1][0] > step * (1 + STAIR_REL_TOL):
+                    break
+            q = lo
+            while q - 1 >= 0 and abs(chain[0][0] - grp[q - 1][0] - step) <= STAIR_REL_TOL * step:
+                chain.insert(0, grp[q - 1]); q -= 1
+            if any(t[1] == i for t in chain) and len(chain) > len(best):
+                best = chain
+        if len(best) < STAIR_MIN_RISERS:
+            continue
+        used.update(t[1] for t in best)
+        lines = [(t[2], t[3]) for t in best]
+        runs.append(_StairRun(lines, _step_order(lines, texts)))
+    return runs, [sg for i, sg in enumerate(segs) if i not in used]
+
+
+def _step_order(lines, texts: list[_Text]) -> bool | None:
+    """Step numbers stand on the tread above their riser: number j+1 between riser j and riser j+1 (the last one past
+    the last riser). The order of the lines in which numbers 1..N read that way is bottom -> top: True if it is the
+    order given, False if reversed, None if neither (numbers missing or out of order: not settled)."""
+    nums = [t for t in texts if _STEP_NO.match(t.text) and not t.stair]
+
+    def read(ls) -> list[_Text] | None:
+        mids = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in ls]
+        step = math.dist(mids[0], mids[1])
+        got: list[_Text] = []
+        for j, (mx, my) in enumerate(mids):
+            o = mids[j + 1] if j + 1 < len(mids) else (2 * mx - mids[j - 1][0], 2 * my - mids[j - 1][1])
+            cx, cy = (mx + o[0]) / 2, (my + o[1]) / 2
+            near = min(nums, key=lambda t: math.hypot(t.x - cx, t.y - cy), default=None)
+            m = _STEP_NO.match(near.text) if near is not None and math.hypot(near.x - cx, near.y - cy) <= step / 2 else None
+            if near is None or m is None or int(m.group(1)) != j + 1:
+                return None
+            got.append(near)
+        return got
+
+    for order, ls in ((True, lines), (False, lines[::-1])):
+        got = read(ls)
+        if got is not None:
+            for t in got:
+                t.stair = True
+            return order
+    return None
+
+
+def _collect(doc) -> tuple[list[_Poly], list[_Text], list[_StairRun]]:
     polys, texts = [], []
     segs = []
     for e in doc.modelspace():
@@ -193,9 +294,12 @@ def _collect(doc) -> tuple[list[_Poly], list[_Text]]:
             if g.is_valid and g.area > 0:
                 sides, ang = _rect_metrics(g)
                 polys.append(_Poly(pts, g, sides=sides, angle=ang, layer=str(e.dxf.layer)))
+    runs: list[_StairRun] = []
+    if segs:
+        runs, segs = _stair_runs(segs, texts)   # before line pairing: risers 280 mm apart would pair into "walls"
     if segs:
         polys += _rects_from_lines(segs)
-    return polys, texts
+    return polys, texts, runs
 
 
 def _infer_unit(elongated: list[_Poly], insunits: int, sorular: list[Soru]) -> float | None:
@@ -426,13 +530,11 @@ def oku(yol: str | Path, denizlik_m: float | None = None, siniflama: str = "geom
     `siniflama`: "geometri" (the product) or "katman" (name-based baseline, used only to measure the difference)."""
     doc = ezdxf.readfile(str(yol))
     sorular: list[Soru] = []
-    polys, texts = _collect(doc)
-    if siniflama == "katman":
-        return _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name=True)
-    return _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name=False)
+    polys, texts, runs = _collect(doc)
+    return _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name=siniflama == "katman", runs=runs)
 
 
-def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> ReadResult:
+def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool, runs=()) -> ReadResult:
     yol = getattr(doc, "filename", None) or "plan"
     if by_name:
         _classify_by_name(polys)
@@ -443,7 +545,7 @@ def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> R
             return ReadResult({"birim_metre": None, "kat": [], "pafta": []}, sorular)
         rest = [p for p in polys if p.kind != "frame"]
         unknown = [p for p in rest if not p.kind]
-        return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)
+        return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs)
 
     # 0) line pairs whose separation is not a wall thickness (two grid lines 4 m apart) are not walls. Done before
     #    frame detection, which they would otherwise fool, with a provisional unit (median of elongated polygons;
@@ -506,10 +608,10 @@ def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> R
         else:
             p.kind = "column"
     unknown = [p for p in rest if not p.kind]
-    return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)
+    return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs)
 
 
-def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> ReadResult:
+def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs=()) -> ReadResult:
     if not frames:
         sorular.append(Soru(nerede="çizim", ne="pafta", ayrinti="kat planı çerçevesi bulunamadı; tüm çizim tek kat sayıldı"))
         allg = unary_union([p.geom for p in polys]).envelope
@@ -599,7 +701,7 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> Re
         holes = [Polygon(h) for g in polys_in for h in g.interiors]
         for j, h in enumerate(holes):
             names = [t.text.strip() for t in ftexts
-                     if h.contains(Point(t.x, t.y)) and not _AREA.match(t.text) and not _TAG.match(t.text)
+                     if h.contains(Point(t.x, t.y)) and not t.stair and not _AREA.match(t.text) and not _TAG.match(t.text)
                      and not _TITLE.search(t.text) and t.text.strip()]
             ad = {"deger": names[0], "kaynak": "metin"} if len(names) == 1 else {"deger": None, "kaynak": "yer_tutucu"}
             if len(names) > 1:
@@ -609,9 +711,23 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> Re
             bolge.append({"kimlik": f"{kid}.B{j:02d}", "sinir": [list(c) for c in h.exterior.coords][:-1],
                           "delikler": None, "ad": ad})
 
+        # stairs (G1): the well is the rectangle of the riser lines; the flight's order comes from the step numbers
+        merdiven = []
+        for j, run in enumerate(r for r in runs if fr.geom.contains(Point(*r.lines[0][0]))):
+            (a0, b0), (a1, b1) = run.lines[0], run.lines[-1]
+            kv = {"kimlik": f"{kid}.MR{j:02d}", "sinir": [list(a0), list(b0), list(b1), list(a1)], "rihtlar": None}
+            if run.up is None:
+                sorular.append(Soru(nerede=f"{kid}:{kv['kimlik']}", ne="merdiven yönü",
+                                    ayrinti=f"{len(run.lines)} rıht çizgisi okundu, basamak numaraları sırayı vermiyor; "
+                                            "yalnız merdiven kovası modellendi"))
+            else:
+                ls = run.lines if run.up else run.lines[::-1]
+                kv["rihtlar"] = [[list(a), list(b)] for a, b in ls]
+            merdiven.append(kv)
+
         katlar.append({"kat_no": no, "kimlik_on": kid, "pafta_adi": title, "kot_m": {"deger": None},
                        "yukseklik_m": {"deger": None}, "oteleme": {"deger": None, "_bbox": (bx0, by0, bx1, by1)},
-                       "duvar_govde": duvar, "kolon": kolon, "bosluk": bosluk, "bolge": bolge, "merdiven_kova": []})
+                       "duvar_govde": duvar, "kolon": kolon, "bosluk": bosluk, "bolge": bolge, "merdiven_kova": merdiven})
         x0, y0, x1, y1 = fr.geom.bounds
         paftalar.append({"ad": {"deger": title}, "kat_no": {"deger": no}, "kutu": [x0, y0, x1, y1]})
 

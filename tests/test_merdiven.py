@@ -1,0 +1,292 @@
+"""G1: stairs from plan projection. The plan's riser lines are read by geometry, their order by the drafter's step
+numbers; the section draws each riser where the cut line crosses that riser line in the plan; the independent audit
+re-reads both FILES and must fail when a riser is off, missing, too high, or the flight rises the wrong way."""
+import json
+import math
+import random
+
+import ezdxf
+import pytest
+from shapely.affinity import rotate
+from shapely.geometry import Point
+from shapely.ops import unary_union
+
+import pipeline
+from algi.a1.adaptor import cevir
+from algi.okuma.dxf_okuyucu import oku
+from bina.geometri.cokgen import shapely_e
+from bina.geometri.prizma import Hat
+from bina.sema import Nokta2
+from dogrula.benchmark import _perturb
+from dogrula.denetim import kesit_denetle
+from dogrula.metamorfik import dondur
+from dogrula.sentetik.dxf_yaz import dxf_yaz
+from dogrula.sentetik.uretici import Parametre, uret
+from turet.kesit import kesit_dxf, kesit_ogeleri
+from turet.stil import katman, yukle
+
+S = yukle()
+SHAPES = [Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=3, merdiven=(16, 280.0, 1000.0)),
+          Parametre(sekil="L", govde=(14000, 9000), kanat=(5000, 4000), kat_sayisi=2, kat_yukseklik=3000,
+                    duvar_kalinlik=250, merdiven=(17, 270.0, 1100.0)),
+          Parametre(sekil="U", govde=(18000, 10000), kanat=(5000, 4000), kat_sayisi=2, kat_yukseklik=3200,
+                    merdiven=(18, 290.0, 1200.0)),
+          Parametre(sekil="T", govde=(16000, 9000), kanat=(6000, 4000), kat_sayisi=4, merdiven=(16, 280.0, 1000.0))]
+REC = SHAPES[0]
+
+
+def _proje(p):
+    return {**pipeline.DEFAULT_DECLARATION, "kat_yuksekligi": p.kat_yukseklik / 1000.0}
+
+
+def _read(path, p):
+    r = oku(path, denizlik_m=0.9)
+    b, q = cevir(r.sozluk, proje=_proje(p), ad="t")
+    return b, r.sorular + q
+
+
+def _riser_error(truth, got, deg):
+    """Max distance between true and read riser end points, truth rotated like the drawing and moved by the
+    floor-0 body bbox offset (the model's origin convention); None if counts or order differ."""
+    rot = (lambda g: rotate(g, deg, origin=(0, 0))) if deg else (lambda g: g)
+
+    def body(k):
+        return unary_union([shapely_e(e.prizma.taban) for e in k.duvarlar + k.kolonlar])
+    tb, gb = rot(body(truth.katlar[0])), body(got.katlar[0])
+    ox, oy = gb.bounds[0] - tb.bounds[0], gb.bounds[1] - tb.bounds[1]
+    err = 0.0
+    for kt, kg in zip(truth.katlar, got.katlar):
+        if len(kt.merdivenler) != len(kg.merdivenler):
+            return None
+        for a, b in zip(kt.merdivenler, kg.merdivenler):
+            if not b.rihtlar or len(a.rihtlar) != len(b.rihtlar) or abs(a.riht_yukseklik - b.riht_yukseklik) > 1e-6:
+                return None
+            for x, y in zip(a.rihtlar, b.rihtlar):
+                for pa, pb in ((x.a, y.a), (x.b, y.b)):
+                    q = rot(Point(pa.x, pa.y))
+                    err = max(err, math.hypot(q.x + ox - pb.x, q.y + oy - pb.y))
+    return err
+
+
+@pytest.mark.parametrize("kind", ["none", "units_mm", "no_layers", "rot_30", "jitter_0.5", "line_pairs",
+                                  "broken_walls", "clutter", "messy"])
+@pytest.mark.parametrize("p", SHAPES, ids=lambda p: p.sekil)
+def test_reader_reads_every_riser_at_1mm(tmp_path, p, kind):
+    truth = uret(p)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "plan.dxf"
+    dxf_yaz(truth, raw, birim_metre=1000.0 if kind == "units_mm" else 100.0)
+    deg = _perturb(raw, f, kind, random.Random(100))
+    got, q = _read(f, p)
+    assert not [s for s in q if s.ne == "merdiven yönü"]
+    err = _riser_error(truth, got, deg)
+    assert err is not None and err <= 1.0, err
+    # riser lines are not wall faces: line pairing would turn risers 280 mm apart into "walls" inside the well
+    for k in got.katlar:
+        for md in k.merdivenler:
+            well = shapely_e(md.prizma.taban).buffer(-1.0)
+            assert not [d.id for d in k.duvarlar if shapely_e(d.prizma.taban).intersects(well)]
+
+
+def test_direction_comes_from_the_step_numbers(tmp_path):
+    truth = uret(REC)
+    for k in truth.katlar:                     # the same flight rising the other way (-x)
+        for md in k.merdivenler:
+            md.rihtlar = md.rihtlar[::-1]
+    dxf_yaz(truth, tmp_path / "plan.dxf")
+    got, _ = _read(tmp_path / "plan.dxf", REC)
+    assert _riser_error(truth, got, 0.0) == 0.0
+    assert got.katlar[0].merdivenler[0].rihtlar[0].a.x > got.katlar[0].merdivenler[0].rihtlar[-1].a.x
+
+
+def test_without_step_numbers_the_direction_is_a_question(tmp_path):
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    doc = ezdxf.readfile(str(tmp_path / "raw.dxf"))
+    for e in list(doc.modelspace().query("TEXT")):
+        if e.dxf.layer == "MERDIVEN":
+            doc.modelspace().delete_entity(e)
+    doc.saveas(str(tmp_path / "plan.dxf"))
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert sum(s.ne == "merdiven yönü" for s in q) == 2            # storeys 0 and 1 have a flight
+    md = got.katlar[0].merdivenler[0]
+    assert md.rihtlar is None and md.riht_yukseklik is None        # no silent choice: only the well is modelled
+
+
+def test_step_numbers_are_not_room_names(tmp_path):
+    p = Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=2, mahal_sayisi=1, merdiven=(16, 280.0, 1000.0))
+    dxf_yaz(uret(p), tmp_path / "plan.dxf")
+    got, q = _read(tmp_path / "plan.dxf", p)
+    assert [m.ad for m in got.katlar[0].mahaller] == ["SALON"]
+    assert not [s for s in q if s.ne == "mahal sınırı"]
+
+
+# --- section + independent audit ---------------------------------------------------------------------------------
+
+def _run(tmp_path, p=REC):
+    plan = tmp_path / "plan.dxf"
+    dxf_yaz(uret(p), plan)
+    pipeline.run(plan, tmp_path / "out", proje=_proje(p), denizlik_m=0.9)
+    model = json.loads((tmp_path / "out" / "model.json").read_text(encoding="utf-8"))
+    return plan, tmp_path / "out" / "10_section_C-C.dxf", model
+
+
+def _audit(plan, sec, p=REC):
+    from bina.sema import Bina
+    b, _ = _read(plan, p)
+    hat = pipeline._section_lines(b)["C"]
+    bands = [(k.kot, k.kot + k.yukseklik) for k in b.katlar]
+    return kesit_denetle(plan, sec, ((hat.a.x, hat.a.y), (hat.b.x, hat.b.y)), bands, S), b, Bina
+
+
+@pytest.mark.parametrize("p", SHAPES, ids=lambda p: p.sekil)
+def test_section_along_the_flight_passes_the_audit(tmp_path, p):
+    plan, sec, _ = _run(tmp_path, p)
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))["section_C"]
+    assert a["ok"], a["problems"]
+    n = p.merdiven[0]
+    flights = [b for b in a["bands"] if b["risers_plan"]]
+    assert len(flights) == p.kat_sayisi - 1                         # not vacuous: every flight was cut and counted
+    assert all(b["risers_plan"] == b["risers_section"] == n for b in flights)
+
+
+def _stair_lines(doc):
+    lay = katman(S, "kesit", "merdiven")[0]
+    return [e for e in doc.modelspace().query("LWPOLYLINE") if e.dxf.layer == lay and not e.closed and len(e) > 2]
+
+
+def _mutate_section(sec, fn):
+    doc = ezdxf.readfile(str(sec))
+    fn(doc, _stair_lines(doc))
+    doc.saveas(str(sec))
+
+
+def test_audit_catches_a_riser_moved_by_5_mm(tmp_path):
+    plan, sec, _ = _run(tmp_path)
+
+    def move(doc, lines):
+        pts = list(lines[0].get_points("xy"))
+        pts[2] = (pts[2][0] + 0.5, pts[2][1]); pts[3] = (pts[3][0] + 0.5, pts[3][1])   # riser 1, 0.5 cm = 5 mm
+        lines[0].set_points(pts, format="xy")
+    _mutate_section(sec, move)
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok and any("has no section riser" in s for s in r.problems)
+
+
+def test_audit_catches_a_missing_flight(tmp_path):
+    plan, sec, _ = _run(tmp_path)
+    _mutate_section(sec, lambda doc, lines: doc.modelspace().delete_entity(lines[0]))
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok and any("risers along the cut" in s for s in r.problems)
+
+
+def test_audit_catches_a_riser_missing_from_the_plan(tmp_path):
+    plan, sec, _ = _run(tmp_path)
+    doc = ezdxf.readfile(str(plan))
+    risers = sorted((e for e in doc.modelspace().query("LINE") if e.dxf.layer == "MERDIVEN"), key=lambda e: e.dxf.start.x)
+    doc.modelspace().delete_entity(risers[-1])                     # last riser of the first sheet's flight
+    doc.saveas(str(plan))
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok
+
+
+def test_audit_catches_wrong_riser_heights(tmp_path):
+    plan, sec, model = _run(tmp_path)
+    from bina.sema import Bina
+    b = Bina.model_validate(model)
+    for k in b.katlar:
+        for md in k.merdivenler:
+            md.riht_yukseklik = md.riht_yukseklik * 0.97           # 16 x 169.75 mm: short of the floor above
+    hat = pipeline._section_lines(b)["C"]
+    kesit_dxf(b, hat, "C", S, sec)
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok and any("high" in s or "floor above" in s for s in r.problems)
+
+
+def test_audit_catches_a_flight_rising_the_wrong_way(tmp_path):
+    plan, sec, model = _run(tmp_path)
+    from bina.sema import Bina
+    b = Bina.model_validate(model)
+    for k in b.katlar:
+        for md in k.merdivenler:
+            md.rihtlar = md.rihtlar[::-1]                          # same riser lines, numbers read the other way
+    kesit_dxf(b, pipeline._section_lines(b)["C"], "C", S, sec)
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok and any("wrong way" in s for s in r.problems)
+
+
+# --- section geometry ---------------------------------------------------------------------------------------------
+
+def test_profile_steps_follow_the_plan(tmp_path):
+    b = uret(REC)
+    md = b.katlar[0].merdivenler[0]
+    y = (md.rihtlar[0].a.y + md.rihtlar[0].b.y) / 2
+    hat = Hat(a=Nokta2(x=-2000, y=y), b=Nokta2(x=14000, y=y))
+    ogeler, bilgi = kesit_ogeleri(b, hat, S)
+    step = next(o for o in ogeler if o.katman == "merdiven" and o.kat_no == 0 and len(o.cokgen) > 2)
+    risers = [(p[0], q[1] - p[1]) for p, q in zip(step.cokgen, step.cokgen[1:]) if p[0] == q[0]]
+    u0 = bilgi["u_kaydirma_mm"]
+    assert [u for u, _ in risers] == [hat.u(r.a) - u0 for r in md.rihtlar]
+    assert all(abs(h - REC.kat_yukseklik / REC.merdiven[0]) < 0.05 for _, h in risers)
+    assert step.cokgen[-1][1] == pytest.approx(REC.kat_yukseklik)
+
+
+def test_cut_across_the_flight_shows_one_tread(tmp_path):
+    b = uret(REC)
+    md = b.katlar[0].merdivenler[0]
+    x = (md.rihtlar[5].a.x + md.rihtlar[6].a.x) / 2                 # between riser 5 and 6: on tread 6
+    hat = Hat(a=Nokta2(x=x, y=-2000), b=Nokta2(x=x, y=11000))
+    ogeler, _ = kesit_ogeleri(b, hat, S)
+    cut = [o for o in ogeler if o.katman == "merdiven" and o.kat_no == 0]
+    assert len(cut) == 1 and cut[0].kapali
+    h = REC.kat_yukseklik / REC.merdiven[0]
+    assert max(z for _, z in cut[0].cokgen) == pytest.approx(6 * h)
+
+
+def test_rotating_the_building_keeps_the_profile():
+    b = uret(REC)
+    md = b.katlar[0].merdivenler[0]
+    y = (md.rihtlar[0].a.y + md.rihtlar[0].b.y) / 2
+    hat = Hat(a=Nokta2(x=-2000, y=y), b=Nokta2(x=14000, y=y))
+    r = math.radians(30)
+
+    def rot(x, y):
+        return Nokta2(x=x * math.cos(r) - y * math.sin(r), y=x * math.sin(r) + y * math.cos(r))
+    b2 = dondur(b, 30)
+    hat2 = Hat(a=rot(hat.a.x, hat.a.y), b=rot(hat.b.x, hat.b.y))
+    prof = [o.cokgen for o in kesit_ogeleri(b, hat, S)[0] if o.katman == "merdiven"]
+    prof2 = [o.cokgen for o in kesit_ogeleri(b2, hat2, S)[0] if o.katman == "merdiven"]
+    assert len(prof) == len(prof2) == 4                             # step line + soffit, storeys 0 and 1
+    for p1, p2 in zip(prof, prof2):
+        assert max(abs(a - c) + abs(bz - d) for (a, bz), (c, d) in zip(p1, p2)) <= 0.2
+
+
+@pytest.mark.parametrize("kind", ["clutter", "broken_walls"])
+def test_audit_counts_risers_through_other_lines(tmp_path, kind):
+    """Grid lines and door leaves cross the cut between risers; the audit must skip them, not split the flight."""
+    p = SHAPES[1]
+    dxf_yaz(uret(p), tmp_path / "raw.dxf")
+    _perturb(tmp_path / "raw.dxf", tmp_path / "plan.dxf", kind, random.Random(101))
+    pipeline.run(tmp_path / "plan.dxf", tmp_path / "out", proje=_proje(p), denizlik_m=0.9)
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))["section_C"]
+    flights = [b for b in a["bands"] if b["risers_plan"] or b["risers_section"]]
+    assert flights and all(b["risers_plan"] == b["risers_section"] == p.merdiven[0] for b in flights), flights
+
+
+def test_flight_behind_the_line_is_seen_as_its_profile():
+    b = uret(REC)
+    hat = Hat(a=Nokta2(x=-2000, y=300), b=Nokta2(x=14000, y=300))   # parallel, beside the flight; it lies to the left
+    ogeler, _ = kesit_ogeleri(b, hat, S)
+    seen = [o for o in ogeler if o.eleman_id == b.katlar[0].merdivenler[0].id]
+    assert seen and all(o.katman in ("arkada", "uzak") for o in seen)
+    assert max(len(o.cokgen) for o in seen) >= 2 * REC.merdiven[0]   # stepped outline, not the well's box
+
+
+def test_sections_A_and_B_do_not_move_for_a_stair():
+    """C-C is added along the flight; A-A and B-B stay where they are without the stair (examples keep their cuts)."""
+    with_stair = uret(REC)
+    without = uret(Parametre(**{**REC.__dict__, "merdiven": None}))
+    h1, h0 = pipeline._section_lines(with_stair), pipeline._section_lines(without)
+    assert set(h1) == {"A", "B", "C"} and set(h0) == {"A", "B"}
+    assert h1["A"] == h0["A"] and h1["B"] == h0["B"]
+    md = with_stair.katlar[0].merdivenler[0]
+    yc = sum((r.a.y + r.b.y) / 2 for r in md.rihtlar) / len(md.rihtlar)
+    assert h1["C"].a.y == pytest.approx(yc) and h1["C"].b.y == pytest.approx(yc)

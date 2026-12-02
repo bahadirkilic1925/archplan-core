@@ -16,7 +16,7 @@ from shapely.ops import unary_union
 from bina.birim import HASSASIYET_MM
 from bina.geometri.cokgen import shapely_e
 from bina.geometri.prizma import Dikdortgen2, Hat, kesit_bina
-from bina.sema import Bina, Cokgen, Nokta2
+from bina.sema import Bina, Cokgen, Merdiven, Nokta2
 from turet.dxf_cikti import Cizim
 from turet.olcu import ciz as olcu_ciz
 from turet.olcu import olculer
@@ -36,6 +36,84 @@ class KesitOge:
 SLIVER_MM = 1.0   # an opening narrower than its wall by < 1 mm (drawing noise) must not leave a wall strip
 COPLANAR_MM = 1.0   # beyond elements whose depths differ by less than this are in one plane
 _ONCELIK = {"duvar": 0, "kolon": 0, "merdiven": 1, "kiris": 2, "doseme": 2}   # drawing order inside one plane
+
+
+PARALEL_SIN = 0.02   # a flight within ~1.1 deg of the line is cut along (profile) or across (one tread)
+
+
+@dataclass(frozen=True)
+class MerdivenProfil:
+    """A straight flight in the section plane (G1), u along the line (hat.u, not shifted), z absolute."""
+    basamak: tuple[tuple[float, float], ...]   # step line: (u_0, z0) up riser 0, along tread 1, ... to the top
+    alt: tuple[tuple[float, float], tuple[float, float]]   # soffit of the waist, parallel to the pitch, from z0 up
+    govde: Polygon                             # the flight's solid (for hiding what lies behind it)
+
+
+def _kol_ekseni(md: Merdiven) -> tuple[tuple[float, float], list[float], tuple[float, float]] | None:
+    """(unit up direction, riser positions along it from the first riser, first riser midpoint)."""
+    rs = md.rihtlar or []
+    if len(rs) < 2 or not md.riht_yukseklik:
+        return None
+    mids = [((r.a.x + r.b.x) / 2, (r.a.y + r.b.y) / 2) for r in rs]
+    dx, dy = mids[-1][0] - mids[0][0], mids[-1][1] - mids[0][1]
+    L = (dx * dx + dy * dy) ** 0.5
+    d = (dx / L, dy / L)
+    return d, [(m[0] - mids[0][0]) * d[0] + (m[1] - mids[0][1]) * d[1] for m in mids], mids[0]
+
+
+def merdiven_profili(md: Merdiven, hat: Hat, bel_mm: float) -> MerdivenProfil | None:
+    """Profile of a flight the line runs ALONG (plan projection, no template). A riser line the cut line crosses sits
+    at the crossing point; a flight behind the line is seen square to it, each riser at its midpoint's projection.
+    None if the line is not along the flight."""
+    ek = _kol_ekseni(md)
+    if ek is None:
+        return None
+    d, _, _ = ek
+    tx, ty = hat._birim()
+    if abs(tx * d[1] - ty * d[0]) > PARALEL_SIN:
+        return None
+    us = []
+    for r in md.rihtlar or []:
+        ex, ey = r.b.x - r.a.x, r.b.y - r.a.y
+        den = tx * ey - ty * ex
+        if abs(den) < 1e-12:
+            return None
+        # hat.a + s*t = r.a + q*e  ->  q in [0, 1] (the line crosses this riser)
+        q = (ty * (hat.a.x - r.a.x) - tx * (hat.a.y - r.a.y)) / -den
+        q = q if -1e-9 <= q <= 1 + 1e-9 else 0.5
+        us.append(hat.u(Nokta2(x=r.a.x + q * ex, y=r.a.y + q * ey)))
+    h, z0, n = float(md.riht_yukseklik or 0.0), md.prizma.z0, len(us)
+    pts = [(us[0], z0)]
+    for i, u in enumerate(us):
+        pts.append((u, z0 + (i + 1) * h))
+        if i + 1 < n:
+            pts.append((us[i + 1], z0 + (i + 1) * h))
+    g = (us[-1] - us[0]) / (n - 1)                       # signed going along the line
+    v = bel_mm * (g * g + h * h) ** 0.5 / abs(g)          # waist measured square to the pitch, as a vertical offset
+    alt_ust = (us[-1], z0 + (n - 1) * h - v)
+    alt_alt = (us[0] + v * g / h, z0)                    # where the soffit meets the floor
+    govde = Polygon(pts + [alt_ust, alt_alt]).buffer(0)
+    return MerdivenProfil(tuple((round(u, 1), round(z, 1)) for u, z in pts),
+                          ((round(alt_alt[0], 1), round(alt_alt[1], 1)), (round(alt_ust[0], 1), round(alt_ust[1], 1))), govde)
+
+
+def merdiven_kesigi(md: Merdiven, hat: Hat, bel_mm: float) -> tuple[float, float] | None:
+    """A line ACROSS a flight cuts one tread and the waist under it: (z bottom, z top). None if the line is not
+    across the flight or lies before the first riser."""
+    ek = _kol_ekseni(md)
+    if ek is None:
+        return None
+    d, ss, m0 = ek
+    tx, ty = hat._birim()
+    if abs(tx * d[0] + ty * d[1]) > PARALEL_SIN:
+        return None
+    s = (hat.a.x - m0[0]) * d[0] + (hat.a.y - m0[1]) * d[1]
+    k = sum(1 for q in ss if q <= s)
+    if k == 0 or k >= len(ss):
+        return None
+    h, z0, g = float(md.riht_yukseklik or 0.0), md.prizma.z0, (ss[-1] - ss[0]) / (len(ss) - 1)
+    v = bel_mm * (g * g + h * h) ** 0.5 / g
+    return max(z0, z0 + s * h / g - v), z0 + k * h
 
 
 def _ac(geom):
@@ -123,6 +201,21 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
     bosluk_birlesim = unary_union(bosluk_polys) if bosluk_polys else None
     kasa = float(stil["kesit"]["pencere_kasa_mm"])
     uzak_mm = float(stil["kesit"]["uzak_mm"])
+    bel = float(stil["kesit"]["merdiven_bel_mm"])
+    profil: dict[str, MerdivenProfil] = {}
+    for kat in bina.katlar:
+        for md in kat.merdivenler:
+            pr = merdiven_profili(md, hat, bel)
+            if pr is not None:
+                profil[md.id] = pr
+
+    def sekil(p) -> Polygon:
+        """The element's outline in the section: a flight along the line is its stepped solid, not its well box."""
+        pr = profil.get(p.eleman_id) if p.tur == "merdiven" else None
+        if pr is None:
+            return sh(p.dik)
+        from shapely.affinity import translate
+        return translate(pr.govde, xoff=-u0)
 
     for p in kesilen:
         if p.tur == "duvar":
@@ -147,7 +240,23 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
         elif p.tur == "kiris":
             ogeler.append(KesitOge("kesilen_kiris", _kose(sh(p.dik)), True, p.kat_no, p.eleman_id, 0.0))
         elif p.tur == "merdiven":
-            ogeler.append(KesitOge("merdiven", _kose(sh(p.dik)), False, p.kat_no, p.eleman_id, 0.0))
+            mdv = idx.get(p.eleman_id)
+            pr = profil.get(p.eleman_id)
+            if pr is not None:      # G1: cut along the flight -> step line + soffit, risers where the plan draws them
+                ogeler.append(KesitOge("merdiven", tuple((round(u - u0, 1), z) for u, z in pr.basamak), False,
+                                       p.kat_no, p.eleman_id, 0.0))
+                ogeler.append(KesitOge("merdiven", tuple((round(u - u0, 1), z) for u, z in pr.alt), False,
+                                       p.kat_no, p.eleman_id, 0.0))
+                bilgi["merdiven_rihti"] = bilgi.get("merdiven_rihti", 0) + len((mdv.rihtlar or []) if mdv else [])
+                continue
+            kz = merdiven_kesigi(mdv, hat, bel) if mdv is not None else None
+            if kz is not None:      # cut across the flight -> the one tread and waist the line passes through
+                ogeler.append(KesitOge("merdiven", _kose(box(p.dik.u0 - u0, kz[0], p.dik.u1 - u0, kz[1])), True,
+                                       p.kat_no, p.eleman_id, 0.0))
+            else:                   # no flight in the model, or a line oblique to it: the well, stated in the notes
+                if mdv is not None and mdv.rihtlar:
+                    bilgi["notlar"].append(f"{mdv.id}: hat merdiven koluna eğik ya da kol dışında; kova çizildi (basamak yok)")
+                ogeler.append(KesitOge("merdiven", _kose(sh(p.dik)), False, p.kat_no, p.eleman_id, 0.0))
         elif p.tur == "bosluk":
             bilgi["kesilen_bosluk"] += 1
             b = idx.get(p.eleman_id)
@@ -179,9 +288,9 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
     if cur:
         planes.append(cur)
     gorunen = [t for pl in planes for t in sorted(pl, key=lambda t: (_ONCELIK.get(t[1].tur, 9), t[0]))]
-    ortucu = unary_union([sh(p.dik) for p in kesilen if p.tur in ("duvar", "kolon", "merdiven")]) if kesilen else None
+    ortucu = unary_union([sekil(p) for p in kesilen if p.tur in ("duvar", "kolon", "merdiven")]) if kesilen else None
     for derinlik, p in gorunen:
-        poly = sh(p.dik)
+        poly = sekil(p)
         gorunur = _ac(poly.difference(ortucu)) if ortucu is not None else poly   # no strips thinner than SLIVER_MM
         for q in _parcalar(gorunur):
             if q.area < HASSASIYET_MM * HASSASIYET_MM:

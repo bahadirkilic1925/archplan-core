@@ -6,8 +6,11 @@ import math
 from pathlib import Path
 from typing import Any
 
+from shapely.geometry import LineString
+
 from algi.a1.adaptor import cevir
 from algi.okuma.dxf_okuyucu import oku
+from bina.geometri.cokgen import shapely_e
 from bina.geometri.prizma import Hat
 from bina.ifc_disa import dogrula as ifc_dogrula
 from bina.ifc_disa import ifc_yaz
@@ -39,7 +42,9 @@ def _building_axis(bina) -> float:
 def _section_lines(bina) -> dict:
     """A-A perpendicular to the building's dominant axis, B-B along it,
     both through the centre offset by 350 mm. Drawn in the building's own axes, as an architect draws them: a line
-    in the sheet's x/y axes would cross the walls of a rotated drawing at a grazing angle."""
+    in the sheet's x/y axes would cross the walls of a rotated drawing at a grazing angle.
+    Stairs (G1): when neither line runs along the lowest straight flight, a third line C-C runs along that flight's
+    centre line in the same axes, so the steps are shown as architects draw them. A-A and B-B never move."""
     t = _building_axis(bina)
     ux, uy = math.cos(t), math.sin(t)          # building axis
     vx, vy = -uy, ux                           # perpendicular
@@ -48,8 +53,29 @@ def _section_lines(bina) -> dict:
     vs = [x * vx + y * vy for x, y in pts]
     um, vm = (min(us) + max(us)) / 2, (min(vs) + max(vs)) / 2
     w = lambda u, v: Nokta2(x=u * ux + v * vx, y=u * uy + v * vy)
-    return {"A": Hat(a=w(um + 350, min(vs) - 2000), b=w(um + 350, max(vs) + 2000)),
-            "B": Hat(a=w(min(us) - 2000, vm + 350), b=w(max(us) + 2000, vm + 350))}
+    hatlar = {"A": Hat(a=w(um + 350, min(vs) - 2000), b=w(um + 350, max(vs) + 2000)),
+              "B": Hat(a=w(min(us) - 2000, vm + 350), b=w(max(us) + 2000, vm + 350))}
+    kollar = [md for k in sorted(bina.katlar, key=lambda k: k.kot) for md in k.merdivenler if md.rihtlar and len(md.rihtlar) >= 2]
+    if kollar:
+        md = kollar[0]
+        rs = md.rihtlar or []
+        mx = sum((r.a.x + r.b.x) / 2 for r in rs) / len(rs)
+        my = sum((r.a.y + r.b.y) / 2 for r in rs) / len(rs)
+        dx, dy = rs[-1].a.x - rs[0].a.x, rs[-1].a.y - rs[0].a.y
+        L = math.hypot(dx, dy)
+        kova = shapely_e(md.prizma.taban)
+
+        def boyuna(h: Hat) -> bool:      # the line runs along the flight and through its well
+            tx, ty = h.b.x - h.a.x, h.b.y - h.a.y
+            return abs(tx * dy - ty * dx) <= 0.02 * math.hypot(tx, ty) * L and                 LineString([(h.a.x, h.a.y), (h.b.x, h.b.y)]).intersects(kova)
+        if not any(boyuna(h) for h in hatlar.values()):
+            if abs(dx * ux + dy * uy) >= abs(dx * vx + dy * vy):
+                v = mx * vx + my * vy
+                hatlar["C"] = Hat(a=w(min(us) - 2000, v), b=w(max(us) + 2000, v))
+            else:
+                u = mx * ux + my * uy
+                hatlar["C"] = Hat(a=w(u, min(vs) - 2000), b=w(u, max(vs) + 2000))
+    return hatlar
 
 
 def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | None = None, ad: str | None = None) -> dict:

@@ -10,7 +10,7 @@ from bina.sema import Bina, Cokgen, Nokta2
 
 KATMANLAR_VARSAYILAN: dict[str, str] = {"duvar": "DUVAR", "kolon": "KOLON", "kapi": "KAPI",
                                         "pencere": "PENCERE", "yazi": "YAZI", "cerceve": "CERCEVE",
-                                        "mahal": "MAHAL"}  # katman konvansiyonu: mahal adı MAHAL katmanında (plan_bolgeleri)
+                                        "mahal": "MAHAL", "merdiven": "MERDIVEN"}  # mahal adı MAHAL katmanında (plan_bolgeleri)
 
 
 def _noktalar(c: Cokgen, dx: float, olcek: float):
@@ -67,6 +67,18 @@ def dxf_yaz(bina: Bina, yol: Path, katmanlar: dict[str, str] = KATMANLAR_VARSAYI
             mk = katmanlar.get("mahal", katmanlar["yazi"])
             yazi(m.ad or "", c.x + dx, c.y + 200.0, 350.0, katman=mk)
             yazi(f"{shapely_e(m.sinir).area / 1e6:.2f} m²", c.x + dx, c.y - 300.0, 250.0, katman=mk)
+        for md in kat.merdivenler:
+            # G1: riser lines as loose LINEs and the drafter's step numbers (1 = bottom step), as offices draw them
+            mk = katmanlar.get("merdiven", katmanlar["yazi"])
+            rs = md.rihtlar or []
+            for j, r in enumerate(rs):
+                msp.add_line(((r.a.x + dx) * olcek, r.a.y * olcek), ((r.b.x + dx) * olcek, r.b.y * olcek),
+                             dxfattribs={"layer": mk})
+                sayim[mk] = sayim.get(mk, 0) + 1
+                nxt = rs[j + 1] if j + 1 < len(rs) else None
+                g = ((nxt.a.x - r.a.x, nxt.a.y - r.a.y) if nxt else (r.a.x - rs[j - 1].a.x, r.a.y - rs[j - 1].a.y))
+                mx, my = (r.a.x + r.b.x) / 2 + g[0] / 2, (r.a.y + r.b.y) / 2 + g[1] / 2
+                yazi(str(j + 1), mx + dx, my, 120.0, katman=mk)
         pay = 3000.0
         cerceve = Cokgen(dis=[Nokta2(x=min(xs) - pay, y=min(ys) - pay),
                               Nokta2(x=max(xs) + pay, y=min(ys) - pay),

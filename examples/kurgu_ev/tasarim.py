@@ -3,7 +3,8 @@
     python -m examples.kurgu_ev.tasarim            -> examples/kurgu_ev/taslak.dxf (draft plan, drafted "like an office")
 
 Ground floor: entrance (ANTRE, a one-storey projection), living room, kitchen, study, stair. Upper floor:
-three bedrooms, bathroom, stair hall. Outer walls 250 mm, partitions 150 mm, 300x300 columns that continue
+three bedrooms, bathroom, stair hall. The stair is one straight flight along the east wall, rising from the north
+end to the upper hall: 16 risers drawn as lines with the drafter's step numbers, 210 mm going, 1000 mm wide. Outer walls 250 mm, partitions 150 mm, 300x300 columns that continue
 between storeys. Doors/windows carry Turkish drafting tags "K<n> width/height" and "P<n> width/height" in cm.
 
 The draft is written with realistic drafting defects ON by default: the whole sheet rotated 0.4 deg, millimetre
@@ -40,6 +41,8 @@ DESIGN = {
                      ((11750, 1800, 12000, 3000), "P7 120/120", (11300, 2400))],
         "rooms": [("SALON", (3600, 3200)), ("MUTFAK", (9400, 3200)), ("ÇALIŞMA", (8300, 6400)),
                   ("MERDİVEN", (9900, 6400)), ("ANTRE", (6000, -500))],
+        # riser lines, bottom step first: (x0, x1, y); the flight rises towards -y (south) to the upper hall
+        "stair": [(10650, 11650, 8550 - j * 210) for j in range(16)],
     },
     "1. KAT PLANI": {
         "outer_walls": [(0, 0, 12000, 250), (0, 8750, 12000, 9000), (0, 0, 250, 9000), (11750, 0, 12000, 9000)],
@@ -63,7 +66,7 @@ DESIGN = {
 }
 COLUMN = 300
 LAYERS = {"outer": "Duv_dis", "inner": "Duv_ic", "column": "betonarme", "opening": "Doğrama",
-          "text": "yazı", "frame": "pafta"}
+          "text": "yazı", "frame": "pafta", "stair": "merdiven"}
 SHEET_GAP = 25000          # storeys drawn side by side
 DECLARATION = {"kat_yuksekligi": 3.0, "subasman": 0.45, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
 SILL_M = 0.9
@@ -110,6 +113,13 @@ def yaz(path: Path, rotation_deg: float = 0.4, sigma_mm: float = 0.1, seed: int 
             text(name, x, y, 300, dx)
         poly(_rect(-3000, -4500, 15000, 12500), LAYERS["frame"], dx)
         text(title, -2500, 11500, 500, dx)
+    for i, st in enumerate(DESIGN.values()):     # stairs last: the walls keep the noise they had before (G1)
+        dx = i * SHEET_GAP
+        risers = st.get("stair", [])
+        for j, (x0, x1, y) in enumerate(risers):  # riser lines and step numbers, as offices draw a flight
+            msp.add_line(tr(x0 + dx, y), tr(x1 + dx, y), dxfattribs={"layer": LAYERS["stair"]})
+            going = (risers[j + 1][2] - y) if j + 1 < len(risers) else (y - risers[j - 1][2])
+            text(str(j + 1), (x0 + x1) / 2 - 60, y + going / 2 - 60, 120, dx)
     path.parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(str(path))
     return path

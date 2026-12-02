@@ -124,8 +124,21 @@ class Doseme(_Oge):
     pass
 
 
+class Riht(BaseModel):
+    """One riser line as drawn in the plan (the nosing of a step), in building coordinates."""
+    a: Nokta2
+    b: Nokta2
+
+
 class Merdiven(_Oge):
-    pass
+    """Stair well (`prizma`) and, when the plan draws it, one straight flight (G1).
+
+    `rihtlar`: the plan's riser lines ordered from the bottom step up (order from the drafter's step numbers).
+    Riser i (0-based) rises from z0 + i*h to z0 + (i+1)*h with h = `riht_yukseklik`; the last riser reaches the
+    storey above. None = the plan does not settle the flight (no riser lines, or no order): only the well is
+    modelled and a question is raised."""
+    rihtlar: list[Riht] | None = None
+    riht_yukseklik: float | None = Field(default=None, gt=0)
 
 
 class Bosluk(_Oge):

@@ -1,7 +1,7 @@
 # archplan-core
 
 [![tests](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml/badge.svg)](https://github.com/bahadirkilic1925/archplan-core/actions/workflows/tests.yml)
-[![coverage 91%](https://img.shields.io/badge/coverage-91%25-2e9d5b.svg)](.github/workflows/tests.yml)
+[![coverage 92%](https://img.shields.io/badge/coverage-92%25-2e9d5b.svg)](.github/workflows/tests.yml)
 [![typed: mypy](https://img.shields.io/badge/typed-mypy-2a6db2.svg)](pyproject.toml)
 [![lint: ruff](https://img.shields.io/badge/lint-ruff-d7ff64.svg)](pyproject.toml)
 [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
@@ -19,7 +19,8 @@ drawing set from that model only. When the drawing does not say something, the p
 
 Drafted the way office drafts arrive: rotated 0.4°, millimetre units, office layer names, vertex noise.
 The draft is read with **no questions**, matches the design at 1 mm, and the generated sections pass the
-independent audit. [Full walkthrough →](examples/kurgu_ev/)
+independent audit, including a section along the stair whose risers are checked against the plan's riser lines.
+[Full walkthrough →](examples/kurgu_ev/)
 
 | Draft plan (input) | Section A-A (output) |
 |---|---|
@@ -62,7 +63,7 @@ pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
 archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
-pytest --cov                                      # 256 tests; CI fails under 85 % coverage
+pytest --cov                                      # 312 tests; CI fails under 85 % coverage
 ruff check . && mypy                              # both run in CI and must be clean
 ```
 
@@ -141,6 +142,7 @@ reader or the generators.
 | Door/window schedule of the read model equals the truth's, type by type and storey by storey (8 buildings × 3 perturbations; the adapted house against its design); net room areas within perimeter × 1 mm of the truth's clear space | `tests/test_liste.py`, `tests/test_turev_ev.py` |
 | Wall and column union: one body per storey, exactly one hole per room (examples) | `tests/test_birlesme.py` |
 | Independent audit: section vs raw plan at 1 mm, through doors too; fails on a 5 mm shift, a deleted wall, a plan without units | `tests/test_denetim.py` |
+| Stairs (G1): riser lines read at 1 mm (4 shapes × 9 perturbations, max 0.25 mm), direction from step numbers or a question; the section draws each riser where the cut crosses it in the plan; the section audit re-reads risers from both FILES and fails on a riser 5 mm off, a riser missing in the plan, a missing flight, risers 3 % too low, and a flight rising the wrong way | `tests/test_merdiven.py` |
 | Elevation audit: openings on each facade FILE vs the raw plan at 1 mm, with the audit's own visibility rule (ray casting from the viewer, the style's declared hiding ratios); passes on every demo shape incl. a setback; fails on a window 5 mm off, a deleted window, and hidden windows that are drawn | `tests/test_gorunus_denetim.py` |
 | Roof-plan audit: the eaves outline in the roof-plan FILE vs the raw plan's top storey offset by the declared eaves, 1 mm; fails on eaves 5 mm off, 5 mm too wide, or a roof on the wrong storey's outline (setback) | `tests/test_cati_denetim.py` |
 | Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider; passes with and without a plinth (ground slab below ±0.00) | `tests/test_olcu.py` |
@@ -259,17 +261,24 @@ projects, metamorphic tests and the measure-first rules above.
 
 ## Known limitations of this release
 
-- The reader handles walls as closed polygons or as their own line pairs, columns, openings and TEXT/MTEXT. A merged
-  wall outline (faces split at T-junctions), blocks, hatches and dimension entities are not read yet.
-- Storey alignment uses the centre of the wall envelope and asks a question. Column-anchored alignment is next.
+- The reader handles walls as closed polygons, as their own line pairs or cut at openings, columns, openings,
+  straight stair flights and TEXT/MTEXT. A merged wall outline (faces split at T-junctions), blocks, hatches and
+  dimension entities are not read yet.
+- Stairs: straight single flights only. Landings, dog-leg and winding stairs are not modelled. Reader and audit
+  share one convention, one drawn line per riser with the last at the floor above, so the audit cannot catch a
+  draft that omits the last line. It is tested on synthetic drafts only, which follow it.
+- Storey alignment uses column anchors; without three stacked columns it falls back to the wall envelope's centre
+  and asks a question.
 - Interior rooms come only from enclosed regions. A region holding two room names is reported, not split.
-- No stairs, foundations, dimensions or sheet packaging in this release.
+- The audits read walls drawn as closed polygons. On drafts with walls as loose lines or cut at openings they report
+  failures that belong to the instrument, not to the drawing; the reader handles those drafts, the audits do not yet.
+- No foundations or sheet packaging in this release.
 
 ## Roadmap
 
 Written as [issues](https://github.com/bahadirkilic1925/archplan-core/issues) with measurable acceptance criteria (also in [docs/ROADMAP.md](docs/ROADMAP.md)). The next items are
-line-pair walls, walls broken at openings, door and window blocks, column-anchored storey alignment,
-noise-robust classification (the failing `jitter_0.5` row), an elevation audit, stairs and a public-dataset benchmark.
+merged wall outlines, door and window blocks, room splits, foundations, noise-robust classification (the failing
+`jitter_0.5` row) and a public-dataset benchmark.
 
 ## Documentation
 
