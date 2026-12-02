@@ -14,6 +14,7 @@ from dogrula.denetim import kesit_denetle
 from turet.cati_plani import cati_plani_dxf
 from turet.gorunus import bina_zarf, gorunus_dxf
 from turet.kesit import kesit_dxf
+from turet import liste
 from turet.stil import yukle
 
 DEFAULT_DECLARATION = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
@@ -78,6 +79,8 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
     for yon in ("on", "arka", "sag", "sol"):
         gorunus_dxf(bina, yon, stil, out / f"20_elevation_{yon}.dxf")
     cati_plani_dxf(bina, stil, out / "30_roof_plan.dxf", hatlar=hatlar)
+    schedules = liste.write_csv(bina, out)
+    liste.write_dxf(bina, out / "50_schedules.dxf")
     ifc = out / "40_model.ifc"
     ifc_yaz(bina, ifc)
     ifc_v = ifc_dogrula(ifc)
@@ -86,6 +89,7 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
     (out / "model.json").write_text(bina.model_dump_json(indent=1), encoding="utf-8")
     summary = {"model": True, "reader": r.rapor, "floors": len(bina.katlar), "questions": len(sorular),
                "roof_planes": len(bina.cati.yuzeyler) if bina.cati else 0, "ifc_errors": ifc_v.get("hata"),
+               "schedules": schedules,
                "independent_audit": {k: ("SKIPPED" if v.get("ok") is None else f"{'PASS' if v['ok'] else 'FAIL'} (max {v['max_dev_mm']} mm)")
                                      for k, v in audit.items()}}
     (out / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False, default=str), encoding="utf-8")

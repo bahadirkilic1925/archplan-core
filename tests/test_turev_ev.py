@@ -44,3 +44,27 @@ def test_pipeline_sections_pass_the_independent_audit(draft, tmp_path):
     assert s["independent_audit"]["section_A"].startswith("PASS")
     assert s["independent_audit"]["section_B"].startswith("PASS")
     assert s["questions"] == 0 and s["ifc_errors"] == 0
+
+
+def test_opening_schedule_equals_the_design(draft, tmp_path):
+    """P7: the door/window schedule of the read model, type by type and storey by storey, equals design.json
+    (width = the design rectangle's long side: every opening is wider than its 200 mm wall)."""
+    import collections
+    from bina.sema import Bina
+    from turet.liste import opening_schedule
+    s = run(draft, tmp_path / "out", proje=tasarim.DECLARATION, denizlik_m=tasarim.SILL_M)
+    b = Bina.model_validate(json.loads((tmp_path / "out" / "model.json").read_text(encoding="utf-8")))
+    sill = round(tasarim.SILL_M * 1000)
+    want = collections.Counter()
+    for n, st in enumerate(tasarim.DESIGN["storeys"]):
+        for o in st["openings"]:
+            x0, y0, x1, y1 = o["rect"]
+            kind = {"kapi": "door", "pencere": "window"}[o["kind"]]
+            want[(kind, max(x1 - x0, y1 - y0), o["height"], 0 if kind == "door" else sill, n)] += 1
+    got = collections.Counter()
+    for t in opening_schedule(b):
+        for n, c in t.per_storey.items():
+            got[(t.kind, t.width_mm, t.height_mm, t.sill_mm, n)] += c
+    assert got == want
+    assert s["schedules"]["openings"] == sum(want.values())
+    assert (tmp_path / "out" / "50_opening_schedule.csv").exists() and (tmp_path / "out" / "50_schedules.dxf").exists()

@@ -14,6 +14,13 @@
  "questions": 1,
  "roof_planes": 5,
  "ifc_errors": 0,
+ "schedules": {
+  "opening_types": 9,
+  "openings": 23,
+  "rooms": 10,
+  "net_m2": 191.34,
+  "gross_m2": 220.5
+ },
  "independent_audit": {
   "section_A": "PASS (max 0.156 mm)",
   "section_B": "PASS (max 0.19 mm)"

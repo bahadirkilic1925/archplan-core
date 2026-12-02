@@ -100,3 +100,9 @@ sections.
 
 **P3 · Packaging.** Wheels on PyPI, `archplan run` documented with a real-world-style example (synthetic).
 *Accept:* `pip install archplan-core && archplan demo` works on a clean machine (CI job).
+
+**P4 · Schedules.** *Done.* A door/window schedule (types by kind, width along the wall, height, sill; counts per
+storey) and a room area table (net room areas, gross storey outline), as CSV and one DXF sheet, from the model only
+(`turet/liste.py`). Checked against the generator's truth on 8 buildings × 3 perturbations and against the adapted
+house's design. Still open: keeping the drafter's own tag text (K1, P3) in the model so the schedule can list it,
+and jurisdiction-specific area rules (left to the user on purpose).
