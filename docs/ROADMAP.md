@@ -14,6 +14,11 @@ merged outline instead, so a wall face is split into pieces at every T-junction 
 inner segments. That needs pairing *by interval*, not one partner per line.
 *Accept:* perturbation `merged_outline` ≥ 299/300 (body at 1 mm). The fictional house can then be drafted that way.
 
+**R1c · Furniture drawn as loose polylines; duplicate storey sheets.** The `clutter` row puts furniture in blocks,
+as most offices do. Exploded furniture (a 45×45 cm chair as a closed polyline) would read as a column, and a sheet
+drawn twice would read as an extra storey. *Accept:* rows `furniture_exploded` and `duplicate_sheet` ≥ 299/300,
+with the duplicate raised as a question rather than silently dropped.
+
 **R2 · Walls broken at openings.** Real plans interrupt the wall at a door and close it with jamb lines.
 *Accept:* perturbation `broken_walls` ≥ 299/300. Door width read from the gap matches the tag at 1 mm.
 

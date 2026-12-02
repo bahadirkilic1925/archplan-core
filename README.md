@@ -43,7 +43,7 @@ green on the first run; [what it found →](examples/turev_ev/)
 
 **Highlights**
 
-- **Measured, not claimed:** **3,208 of 3,300 randomised buildings round-trip at 1 mm** across 11 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, and deleted door/window tags. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails.
+- **Measured, not claimed:** **3,808 of 3,900 randomised buildings round-trip at 1 mm** across 13 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, deleted door/window tags, and a *messy* row that composes them with grid lines, dimensions, hatches and furniture. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails.
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
@@ -125,17 +125,19 @@ cases attempted, so crashes and missing models count as failures. Per-case data:
 
 | perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |
 |---|---|---|---|---|---|---|
-| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.219 |
-| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.202 |
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.233 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.221 |
 | `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.208 |
-| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.206 |
-| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 3.0 | 0.225 |
-| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 3.0 | 0.226 |
-| `jitter_0.1` | **300 / 300** | — | 0.2 | 0.3606 | 3.0 | 0.212 |
-| `jitter_0.5` | **209 / 300** | over_1mm 91 | 0.8978 | 1.7464 | 3.0 | 0.219 |
-| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.189 |
-| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.237 |
-| `broken_walls` | **299 / 300** | element_count 1 | 0.0 | 0.0 | 3.0 | 0.255 |
+| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.22 |
+| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 3.0 | 0.252 |
+| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 3.0 | 0.269 |
+| `jitter_0.1` | **300 / 300** | — | 0.2 | 0.3606 | 3.0 | 0.239 |
+| `jitter_0.5` | **209 / 300** | over_1mm 91 | 0.8978 | 1.7464 | 3.0 | 0.249 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.209 |
+| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.255 |
+| `broken_walls` | **299 / 300** | element_count 1 | 0.0 | 0.0 | 3.0 | 0.278 |
+| `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.264 |
+| `messy` | **300 / 300** | — | 0.2003 | 0.4161 | 3.0 | 0.294 |
 
 How to read it:
 
@@ -148,6 +150,11 @@ How to read it:
   an empty gap with a leaf line and a swing arc. Pieces are re-joined only where the gap agrees with the written
   width of a nearby tag within 5 mm, so geometry and text must both say so. Before: 0 / 20 on the development seed.
   One case of 300 still fails ([#2](https://github.com/bahadirkilic1925/archplan-core/issues/2)).
+- `clutter` adds what real drafts carry and the reader must ignore: a structural grid through every column, dimensions,
+  column hatches, furniture blocks, area labels and notes. `messy` draws one wall style per case (polygons, loose
+  line pairs, or cut at openings) and composes it with clutter, office layer names, 0.5° rotation and 0.1 mm noise.
+  Before the fixes on the development seed: `clutter` 7 / 30, `messy` 0 / 30. Grid lines were being paired into
+  4 m thick "walls". Not covered: furniture drawn as loose polylines, duplicate storey sheets.
 - `jitter_0.5` is the row that still fails. 91 of 300 buildings miss 1 mm when every vertex carries σ = 0.5 mm noise.
   The threshold was **not** relaxed. Issue [#5](https://github.com/bahadirkilic1925/archplan-core/issues/5) tracks the rest.
 

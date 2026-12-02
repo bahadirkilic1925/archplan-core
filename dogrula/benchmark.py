@@ -19,6 +19,9 @@ Perturbations
   line_pairs  walls drawn as loose LINEs up to the column faces, the way office drafts draw them (issue R1).
               Wall segmentation is then a modelling choice, so this row compares the load-bearing BODY
               (walls + columns) at 1 mm instead of wall counts.
+  clutter     structural grid, dimensions, column hatches, furniture blocks, area labels, notes: all to be IGNORED
+  messy       per case one wall style (polygons / line pairs / cut at openings) + clutter + office layer names +
+              0.5 deg rotation + 0.1 mm noise, composed in one file
   broken_walls  walls cut at every opening (issue R2): a window keeps its glazing rectangle in the gap, a door
               leaves an empty gap with a leaf LINE and a swing ARC, as office drafts draw them
 """
@@ -48,7 +51,7 @@ from dogrula.sentetik.uretici import Parametre, uret
 
 TOL_MM = 1.0
 PERTURBATIONS = ["none", "units_mm", "no_layers", "renamed_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags",
-                 "line_pairs", "broken_walls"]
+                 "line_pairs", "broken_walls", "clutter", "messy"]
 # One consistent alias per role and drawing, from naming styles seen across offices. The pool is OUR choice
 # (illustrative), not a measured distribution.
 LAYER_ALIASES = {"DUVAR": ["DUVAR", "WALL", "A-WALL", "Duv_dis", "TUĞLA", "BİMS", "perde", "0"],
@@ -78,12 +81,34 @@ def random_parametre(rng: random.Random) -> Parametre:
                      kademe=kademe, mahal_sayisi=1)
 
 
+def _steps(kind: str, rng: random.Random) -> list[str]:
+    """A perturbation is one step or a composite. `messy` draws its wall drafting style per case (polygons, loose
+    line pairs, or cut at openings), then adds clutter, office layer names, 0.5 deg rotation and 0.1 mm noise.
+    Order matters: wall styles and clutter find elements by the generator's layer names, so renaming comes after."""
+    if kind == "messy":
+        style = rng.choice(["", "line_pairs", "broken_walls"])
+        return [s for s in (style, "clutter", "renamed_layers", "jitter_0.1", "rot_0.5") if s]
+    return kind.split("+")   # ad-hoc composites for diagnosis, e.g. line_pairs+rot_0.5
+
+
 def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
     """Apply a perturbation to the DXF file. Returns the rotation in degrees (0 if none)."""
     doc = ezdxf.readfile(str(src))
+    deg = 0.0
+    for step in _steps(kind, rng):
+        deg += _apply(doc, step, rng)
+    doc.saveas(str(dst))
+    return deg
+
+
+def _apply(doc, kind: str, rng: random.Random) -> float:
     msp = doc.modelspace()
     deg = 0.0
-    if kind == "no_layers":
+    if kind == "clutter":
+        from dogrula.sentetik.daginik import add_clutter
+        unit_mm = 10.0 if doc.header.get("$INSUNITS", 0) == 5 else 1.0
+        add_clutter(doc, rng, unit_mm)
+    elif kind == "no_layers":
         for e in msp:
             e.dxf.layer = "0"
     elif kind == "renamed_layers":
@@ -146,7 +171,6 @@ def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
         for e in list(msp.query("TEXT")):
             if _TAG.match(e.dxf.text or ""):
                 msp.delete_entity(e)
-    doc.saveas(str(dst))
     return deg
 
 
@@ -190,16 +214,24 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str
     # truth in the reader's frame: rotate like the drawing, then move floor-0 wall-bbox min to the origin
     def rot(g):
         return s_rotate(g, deg, origin=(0, 0)) if deg else g
+    body_mode = kind == "messy" or "line_pairs" in kind.split("+")   # wall segmentation is a modelling choice there: compare the body
     x0, y0, _, _ = rot(_walls(truth.kat(0))).bounds
+    if body_mode:
+        # the model's origin is ITS walls' bbox; with walls stopping at column faces, a rotated drawing's wall bbox
+        # is smaller than the truth's (corners are columns). Compare like with like: floor-0 BODY bbox on both sides.
+        # One translation for all storeys, so storey alignment is still checked. (Instrument defect, line_pairs+rot_0.5.)
+        bx, by, _, _ = rot(_body(truth.kat(0))).bounds
+        gx, gy, _, _ = _body(got.katlar[0]).bounds
+        x0, y0 = bx - gx, by - gy
 
     def T(g):
         return s_translate(rot(g), -x0, -y0)
 
     err = 0.0
     for kt, kg in zip(truth.katlar, got.katlar):
-        if (kind != "line_pairs" and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
+        if (not body_mode and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
             return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0)
-        if kind == "line_pairs":
+        if body_mode:
             err = max(err, T(_body(kt)).hausdorff_distance(_body(kg)))
         else:
             err = max(err, T(_walls(kt)).hausdorff_distance(_walls(kg)))

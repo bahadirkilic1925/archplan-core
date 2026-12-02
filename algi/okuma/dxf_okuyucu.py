@@ -70,6 +70,7 @@ class _Poly:
     sides: tuple[float, float] = (0.0, 0.0)   # (short, long) of the minimum rotated rectangle
     angle: float = 0.0                         # direction of the long side, degrees [0, 180)
     layer: str = ""
+    from_lines: bool = False                   # rebuilt from a pair of loose LINEs (issue R1)
 
 
 @dataclass
@@ -98,7 +99,8 @@ def _rect_metrics(g: Polygon) -> tuple[tuple[float, float], float]:
 
 
 LINE_PARALLEL_DEG = 0.5                    # two lines closer than this in direction are parallel
-LINE_MIN_OVERLAP = 0.5                     # projected overlap / shorter line, for a wall-face pair
+LINE_MIN_OVERLAP = 0.5                     # projected overlap / LONGER line, for a wall-face pair
+LINE_PAIR_THICKNESS_MM = (50.0, 600.0)     # a line pair is a wall only if its separation is a wall thickness
 
 
 def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float], str]]) -> list[_Poly]:
@@ -128,7 +130,9 @@ def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float],
             u1 = (0.0, n1)
             u2 = sorted(((a2[0] - a1[0]) * tx + (a2[1] - a1[1]) * ty, (b2[0] - a1[0]) * tx + (b2[1] - a1[1]) * ty))
             lo, hi = max(u1[0], u2[0]), min(u1[1], u2[1])
-            if hi - lo < LINE_MIN_OVERLAP * min(n1, n2):
+            # relative to the LONGER line: a structural grid line runs past the building and must not pair with a
+            # short wall face it happens to lie next to (benchmark `clutter`: grid lines through column centres)
+            if hi - lo < LINE_MIN_OVERLAP * max(n1, n2):
                 continue
             sep = ((a2[0] - a1[0]) * -ty + (a2[1] - a1[1]) * tx)
             if abs(sep) <= 0:
@@ -152,7 +156,7 @@ def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float],
             continue
         used.update((i, j))
         sides, ang = _rect_metrics(g)
-        out.append(_Poly(pts, g, sides=sides, angle=ang, layer=L[i][4]))
+        out.append(_Poly(pts, g, sides=sides, angle=ang, layer=L[i][4], from_lines=True))
     return out
 
 
@@ -291,21 +295,44 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
     el = [p for p in polys if not p.kind and len(p.pts) == 4 and p.sides[0] > 0
           and p.sides[1] / p.sides[0] >= COLUMN_SQUARE_ASPECT]
     groups: list[tuple[tuple[float, float], list]] = []
+    if not el:
+        return 0
+    # grouping frame: the drawing's dominant axis (length^2-weighted, mod 90 deg) — NOT the first piece's own noisy
+    # angle, which tilts the test for a long piece by mm (benchmark messy: opening_type failures at dev seed)
+    c4 = sum(math.cos(math.radians(4 * p.angle)) * p.sides[1] ** 2 for p in el)
+    s4 = sum(math.sin(math.radians(4 * p.angle)) * p.sides[1] ** 2 for p in el)
+    base = math.degrees(math.atan2(s4, c4)) / 4.0
     for p in el:
-        tx, ty = math.cos(math.radians(p.angle)), math.sin(math.radians(p.angle))
-        placed = False
-        for (gx, gy), items in groups:
-            if abs(tx * gy - ty * gx) > math.sin(math.radians(AXIS_SNAP_DEG)):
-                continue
-            us = [x * gx + y * gy for x, y in p.pts]; vs = [-x * gy + y * gx for x, y in p.pts]
-            v0, v1 = min(vs), max(vs)
-            if any(abs(v0 - it[2]) <= tol and abs(v1 - it[3]) <= tol for it in items):
-                items.append((p, (min(us), max(us)), v0, v1)); placed = True; break
-        if not placed:
-            us = [x * tx + y * ty for x, y in p.pts]; vs = [-x * ty + y * tx for x, y in p.pts]
-            groups.append(((tx, ty), [(p, (min(us), max(us)), min(vs), max(vs))]))
+        d = (p.angle - base) % 180.0
+        if min(abs(d), abs(d - 90.0), abs(d - 180.0)) > AXIS_SNAP_DEG:
+            continue
+        a_ = math.radians(base if min(abs(d), abs(d - 180.0)) <= AXIS_SNAP_DEG else base + 90.0)
+        gx, gy = math.cos(a_), math.sin(a_)
+        us = sorted(x * gx + y * gy for x, y in p.pts)
+        vs = sorted(-x * gy + y * gx for x, y in p.pts)
+        item = (p, ((us[0] + us[1]) / 2, (us[2] + us[3]) / 2), (vs[0] + vs[1]) / 2, (vs[2] + vs[3]) / 2)
+        for (hx, hy), items in groups:
+            if abs(hx - gx) < 1e-9 and abs(hy - gy) < 1e-9 and                     any(abs(item[2] - it[2]) <= tol and abs(item[3] - it[3]) <= tol for it in items):
+                items.append(item)
+                break
+        else:
+            groups.append(((gx, gy), [item]))
     merged = 0
-    for (gx, gy), items in groups:
+    for g_i, ((gx, gy), items) in enumerate(groups):
+        # the axis of a chain from ALL its pieces (length^2-weighted, mod 180 deg), and each piece's faces as the
+        # mean of the two vertices on that face. Taking the first piece's angle and extreme vertices let a short
+        # noisy stub tilt a 10 m chain by mm (benchmark broken_walls+jitter_0.1: 12/30 at dev seed).
+        c2 = sum(math.cos(math.radians(2 * it[0].angle)) * it[0].sides[1] ** 2 for it in items)
+        s2 = sum(math.sin(math.radians(2 * it[0].angle)) * it[0].sides[1] ** 2 for it in items)
+        th = math.atan2(s2, c2) / 2.0
+        gx, gy = math.cos(th), math.sin(th)
+        new_items = []
+        for it in items:
+            us = sorted(x * gx + y * gy for x, y in it[0].pts)
+            vs = sorted(-x * gy + y * gx for x, y in it[0].pts)
+            new_items.append((it[0], ((us[0] + us[1]) / 2, (us[2] + us[3]) / 2), (vs[0] + vs[1]) / 2, (vs[2] + vs[3]) / 2))
+        items = new_items
+        groups[g_i] = ((gx, gy), items)
         items.sort(key=lambda it: it[1][0])
         i = 0
         while i < len(items):
@@ -408,6 +435,17 @@ def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> R
         rest = [p for p in polys if p.kind != "frame"]
         unknown = [p for p in rest if not p.kind]
         return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)
+
+    # 0) line pairs whose separation is not a wall thickness (two grid lines 4 m apart) are not walls. Done before
+    #    frame detection, which they would otherwise fool, with a provisional unit (median of elongated polygons;
+    #    the real inference below raises any question).
+    if any(p.from_lines for p in polys):
+        mm0 = _infer_unit([p for p in polys if p.sides[0] > 0 and p.sides[1] / p.sides[0] >= WALL_MIN_ASPECT],
+                          int(doc.header.get("$INSUNITS", 0)), [])
+        if mm0 is not None:
+            lo_t, hi_t = LINE_PAIR_THICKNESS_MM
+            keep = [p for p in polys if not p.from_lines or lo_t <= p.sides[0] * mm0 <= hi_t]
+            polys[:] = keep
 
     # 1) frames: polygons that fully contain >= 3 polygons, among them elongated ones running in at least two
     #    directions. (A wall also contains polygons — its openings — but those are all parallel to it.)

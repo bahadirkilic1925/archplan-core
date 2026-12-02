@@ -148,6 +148,12 @@ def iskelet(P: Polygon) -> tuple[list[tuple], list[_Kenar], list[str]]:
       temizlik: çakışan komşu köşeler birleşir (köşe-köşe olayı kendiliğinden); anti-paralel çift (hız yok) → örtüşen
       parça MAHYA, kısa kol silinir (T gövdesi kanat açıklığı kalır); 2 köşeli cephe → mahya; <3 → atılır."""
     pts = list(P.exterior.coords)[:-1]
+    # consecutive duplicate vertices give a zero-length edge (division by zero; benchmark messy, dev case 20):
+    # drop them, and drop a vertex lying on the straight line through its neighbours (no new direction)
+    pts = [q for k, q in enumerate(pts) if math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1]) > 1e-6]
+    pts = [q for k, q in enumerate(pts)
+           if abs((q[0] - pts[k - 1][0]) * (pts[(k + 1) % len(pts)][1] - q[1])
+                  - (q[1] - pts[k - 1][1]) * (pts[(k + 1) % len(pts)][0] - q[0])) > 1e-6]
     n = len(pts)
     kenarlar = [_Kenar(k, pts[k], pts[(k + 1) % n]) for k in range(n)]
     notlar: list[str] = []
