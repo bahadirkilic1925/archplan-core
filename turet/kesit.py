@@ -28,6 +28,8 @@ class KesitOge:
 
 
 SLIVER_MM = 1.0   # an opening narrower than its wall by < 1 mm (drawing noise) must not leave a wall strip
+COPLANAR_MM = 1.0   # beyond elements whose depths differ by less than this are in one plane
+_ONCELIK = {"duvar": 0, "kolon": 0, "merdiven": 1, "kiris": 2, "doseme": 2}   # drawing order inside one plane
 
 
 def _ac(geom):
@@ -158,11 +160,22 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
         c = shapely_e(o.prizma.taban).centroid
         derinlik = abs(hat.taraf(Nokta2(x=c.x, y=c.y)))
         gorunen.append((derinlik, p))
+    # Depth order with ties: elements within COPLANAR_MM of each other are one plane, and in that plane walls and
+    # columns come first (a beam under a slab is in its wall's plane). Ordering by raw centroid depth let 0.05 mm of
+    # drafting noise decide whether a beyond wall was drawn whole or cut in three by its own beam (found with V6).
     gorunen.sort(key=lambda t: t[0])
+    planes, cur = [], []
+    for t in gorunen:
+        if cur and t[0] - cur[0][0] > COPLANAR_MM:
+            planes.append(cur); cur = []
+        cur.append(t)
+    if cur:
+        planes.append(cur)
+    gorunen = [t for pl in planes for t in sorted(pl, key=lambda t: (_ONCELIK.get(t[1].tur, 9), t[0]))]
     ortucu = unary_union([sh(p.dik) for p in kesilen if p.tur in ("duvar", "kolon", "merdiven")]) if kesilen else None
     for derinlik, p in gorunen:
         poly = sh(p.dik)
-        gorunur = poly.difference(ortucu) if ortucu is not None else poly
+        gorunur = _ac(poly.difference(ortucu)) if ortucu is not None else poly   # no strips thinner than SLIVER_MM
         for q in _parcalar(gorunur):
             if q.area < HASSASIYET_MM * HASSASIYET_MM:
                 continue

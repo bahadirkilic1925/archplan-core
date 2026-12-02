@@ -81,10 +81,13 @@ run and fails on any row regression.
 smoke that way with `--strict`, so a reappearance fails the build with the case that caused it.
 
 
-**V6 · Zero-width slits at wall junctions.** On noisy drafts the model's wall union keeps floating-point slits
-(~1e-9 mm) at T-junctions: no area, but they change the union's topology and fool vertex-based Hausdorff checks.
-*Accept:* wall bodies that touch within 1e-6 mm are snapped to a shared edge, and the wall union of the fictional
-house has exactly one hole per room.
+**V6 · Zero-width slits at wall junctions.** *Done.* Measured cause: a wall is a rectangle in its own axis, its end
+face is a few hundredths of a degree off the face it stops at, and model coordinates are quantised to 0.1 mm. That
+left wedge slits of 0.0001–0.07 mm; the examples' wall-and-column unions had 1–11 parts and 0–3 holes for 5–6 rooms.
+A shared edge is impossible on slanted lines after quantisation, so the original acceptance (snap to a shared edge)
+was replaced: an end corner within 0.5 mm of a neighbour along the wall's axis is moved onto it and 0.1 mm in
+(`bina/geometri/birlesme.py`); corners already on the face are not moved. Now every storey of both examples is one
+body with exactly one hole per room (`tests/test_birlesme.py`, which fails with the step disabled).
 
 ## Product surface
 

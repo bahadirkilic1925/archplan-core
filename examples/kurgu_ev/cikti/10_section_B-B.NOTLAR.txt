@@ -1,4 +1,4 @@
 KESİT B-B — modelden (Bina v3), DXF okunmadı
 u kaydırma: 2000.0 mm (hat başlangıcı → en sol kesilen dış yüz)
-kesilen duvar parçası 5 · kolon 0 · boşluk 1 · arkada 9
+kesilen duvar parçası 5 · kolon 0 · boşluk 1 · arkada 7
 çatı: kesilen yüzey 3 · arkada görünen 1 · mahya 8.13 m · saçak kotu = en üst kat tavanı

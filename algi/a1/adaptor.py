@@ -3,8 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 import yaml
-from bina.sema import (Bina, Kat, Duvar, Kolon, Bosluk, Merdiven, Meta, Soru, Cokgen, Nokta2)
-from bina.geometri.cokgen import birlesim
+from bina.sema import (Bina, Kat, Duvar, Kolon, Bosluk, Merdiven, Meta, Soru, Cokgen, Nokta2, Prizma)
+from bina.geometri.cokgen import birlesim, shapely_e
+from bina.geometri.birlesme import seat_wall_ends
 from algi.a1.geometri_cevir import Cerceve, govde_prizma, kolon_prizma, bosluk_prizma, bolge_mahal, kova_prizma
 from algi.a1.dis_hat import dis_hat, yaml_oku
 
@@ -112,6 +113,14 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Optional[Bi
                           meta=_meta(ko.get("kaynak") or "cizili", "TAHMIN" if ko.get("supheli") else "DOGRULANDI",
                                      "kaba_yapi", ko.get("kanit") or []))
                    for ko in (k.get("kolon") or [])]
+        # V6: wall ends seated on the column / wall they stop at, so the wall union closes every room
+        oturan, _ = seat_wall_ends([shapely_e(dv.prizma.taban) for dv in duvarlar],
+                                   [shapely_e(ko.prizma.taban) for ko in kolonlar])
+        for i, (dv, g) in enumerate(zip(duvarlar, oturan)):
+            if not g.equals_exact(shapely_e(dv.prizma.taban), 0.0):
+                dv.prizma = Prizma(taban=Cokgen(dis=[Nokta2(x=x, y=y) for x, y in list(g.exterior.coords)[:-1]]),
+                                   z0=dv.prizma.z0, yukseklik=dv.prizma.yukseklik)
+                govde_prizmalar[i] = (dv.id, dv.prizma)
         bosluklar = []
         for b in k.get("bosluk") or []:
             prz, did = bosluk_prizma(b, govde_prizmalar, c, z0, float(kurallar.get("bosluk_duvar_uzaklik_mm", 300.0)))
