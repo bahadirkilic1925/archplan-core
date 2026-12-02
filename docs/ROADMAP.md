@@ -9,6 +9,11 @@ measure-first rules, "done" means the benchmark or the audit says so, not that t
 *Accept:* new benchmark perturbation `line_pairs` (synthetic walls exploded to lines) reaches ≥ 299/300 at 1 mm.
 The existing rows do not regress.
 
+**R1b · Walls drawn as one merged outline.** R1 reads walls drawn as their own line pairs. Many drafts draw the
+merged outline instead, so a wall face is split into pieces at every T-junction and one long outer line faces several
+inner segments. That needs pairing *by interval*, not one partner per line.
+*Accept:* perturbation `merged_outline` ≥ 299/300 (body at 1 mm). The fictional house can then be drafted that way.
+
 **R2 · Walls broken at openings.** Real plans interrupt the wall at a door and close it with jamb lines.
 *Accept:* perturbation `broken_walls` ≥ 299/300. Door width read from the gap matches the tag at 1 mm.
 

@@ -16,6 +16,9 @@ Perturbations
   jitter_0.1  every polygon vertex displaced by N(0, 0.1 mm)
   jitter_0.5  every polygon vertex displaced by N(0, 0.5 mm)
   no_tags     door/window tags deleted (expected: openings NOT modelled, one question each — never invented)
+  line_pairs  walls drawn as loose LINEs up to the column faces, the way office drafts draw them (issue R1).
+              Wall segmentation is then a modelling choice, so this row compares the load-bearing BODY
+              (walls + columns) at 1 mm instead of wall counts.
 """
 from __future__ import annotations
 
@@ -42,7 +45,8 @@ from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import Parametre, uret
 
 TOL_MM = 1.0
-PERTURBATIONS = ["none", "units_mm", "no_layers", "renamed_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags"]
+PERTURBATIONS = ["none", "units_mm", "no_layers", "renamed_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags",
+                 "line_pairs"]
 # One consistent alias per role and drawing, from naming styles seen across offices. The pool is OUR choice
 # (illustrative), not a measured distribution.
 LAYER_ALIASES = {"DUVAR": ["DUVAR", "WALL", "A-WALL", "Duv_dis", "TUĞLA", "BİMS", "perde", "0"],
@@ -95,6 +99,19 @@ def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
         for e in msp.query("LWPOLYLINE"):
             pts = [(x + rng.gauss(0, sigma_mm) / unit_mm, y + rng.gauss(0, sigma_mm) / unit_mm) for x, y in e.get_points("xy")]
             e.set_points(pts, format="xy")
+    elif kind == "line_pairs":
+        from shapely.geometry import Polygon as _P
+        cols = unary_union([_P([(x, y) for x, y in e.get_points("xy")]) for e in msp.query("LWPOLYLINE")
+                            if e.dxf.layer == "KOLON"])
+        for e in list(msp.query("LWPOLYLINE")):
+            if e.dxf.layer != "DUVAR":
+                continue
+            body = _P([(x, y) for x, y in e.get_points("xy")]).difference(cols)
+            for g in getattr(body, "geoms", [body]):
+                c = list(g.exterior.coords)
+                for a, b in zip(c[:-1], c[1:]):
+                    msp.add_line(a, b, dxfattribs={"layer": "DUVAR"})
+            msp.delete_entity(e)
     elif kind == "no_tags":
         for e in list(msp.query("TEXT")):
             if _TAG.match(e.dxf.text or ""):
@@ -115,6 +132,10 @@ class Result:
 
 def _walls(kat):
     return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar])
+
+
+def _body(kat):
+    return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar] + [shapely_e(c.prizma.taban) for c in kat.kolonlar])
 
 
 def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str = "geometri") -> Result:
@@ -146,9 +167,12 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str
 
     err = 0.0
     for kt, kg in zip(truth.katlar, got.katlar):
-        if len(kg.duvarlar) != len(kt.duvarlar) or len(kg.kolonlar) != len(kt.kolonlar):
+        if (kind != "line_pairs" and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
             return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0)
-        err = max(err, T(_walls(kt)).hausdorff_distance(_walls(kg)))
+        if kind == "line_pairs":
+            err = max(err, T(_body(kt)).hausdorff_distance(_body(kg)))
+        else:
+            err = max(err, T(_walls(kt)).hausdorff_distance(_walls(kg)))
         for e in kt.kolonlar:
             gt = T(shapely_e(e.prizma.taban))
             best = min(kg.kolonlar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))

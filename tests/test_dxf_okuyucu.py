@@ -161,3 +161,21 @@ def test_ablation_name_based_baseline_breaks_when_names_change(tmp_path):
     assert base_ok is not None and len(base_ok.katlar) == len(truth.katlar)
     assert base_bad is None
     assert geo is not None and len(geo.katlar) == len(truth.katlar)
+
+
+@pytest.mark.parametrize("p", CASES[:4], ids=lambda p: p.sekil)
+def test_walls_drawn_as_loose_lines(tmp_path, p):
+    """Issue R1: walls drawn as LINEs up to the column faces. The load-bearing body (walls + columns) and every
+    opening must still be read at 1 mm."""
+    import random
+    from dogrula.benchmark import _perturb, _body
+    truth = uret(p)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "lines.dxf"
+    dxf_yaz(truth, raw)
+    _perturb(raw, f, "line_pairs", random.Random(0))
+    assert not any(e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "DUVAR" for e in ezdxf.readfile(str(f)).modelspace())
+    r, got = _read(f)
+    T = _aligned(truth, got)
+    for kt, kg in zip(truth.katlar, got.katlar):
+        assert T(_body(kt)).hausdorff_distance(_body(kg)) <= TOL_MM
+        assert len(kg.kolonlar) == len(kt.kolonlar) and len(kg.bosluklar) == len(kt.bosluklar)

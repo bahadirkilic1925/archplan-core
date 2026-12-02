@@ -96,10 +96,78 @@ def _rect_metrics(g: Polygon) -> tuple[tuple[float, float], float]:
     return (min(l1, l2), max(l1, l2)), ang
 
 
+LINE_PARALLEL_DEG = 0.5                    # two lines closer than this in direction are parallel
+LINE_MIN_OVERLAP = 0.5                     # projected overlap / shorter line, for a wall-face pair
+
+
+def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float], str]]) -> list[_Poly]:
+    """Wall bodies from loose LINEs (issue R1). Unit-free and name-free.
+
+    Candidate pairs: parallel lines whose projections overlap by >= LINE_MIN_OVERLAP of the shorter one. Pairs are
+    accepted greedily from the smallest separation up, each line used once; the body is the overlap interval times
+    the separation. End-closing lines pair with each other and rebuild a body that already exists: those duplicates
+    (>= 95 % area overlap) are dropped."""
+    L = []
+    for a, b, layer in segs:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy)
+        if n <= 0:
+            continue
+        ang = math.degrees(math.atan2(dy, dx)) % 180.0
+        L.append((a, b, n, ang, layer))
+    cands = []
+    for i in range(len(L)):
+        a1, b1, n1, g1, _ = L[i]
+        tx, ty = (b1[0] - a1[0]) / n1, (b1[1] - a1[1]) / n1
+        for j in range(i + 1, len(L)):
+            a2, b2, n2, g2, _ = L[j]
+            d = abs(g1 - g2); d = min(d, 180.0 - d)
+            if d > LINE_PARALLEL_DEG:
+                continue
+            u1 = (0.0, n1)
+            u2 = sorted(((a2[0] - a1[0]) * tx + (a2[1] - a1[1]) * ty, (b2[0] - a1[0]) * tx + (b2[1] - a1[1]) * ty))
+            lo, hi = max(u1[0], u2[0]), min(u1[1], u2[1])
+            if hi - lo < LINE_MIN_OVERLAP * min(n1, n2):
+                continue
+            sep = ((a2[0] - a1[0]) * -ty + (a2[1] - a1[1]) * tx)
+            if abs(sep) <= 0:
+                continue
+            cands.append((abs(sep), i, j, lo, hi, sep, tx, ty))
+    cands.sort(key=lambda c: c[0])
+    used: set[int] = set()
+    out: list[_Poly] = []
+    for _, i, j, lo, hi, sep, tx, ty in cands:
+        if i in used or j in used:
+            continue
+        a = L[i][0]
+        nx, ny = -ty, tx
+        pts = [(a[0] + tx * lo, a[1] + ty * lo), (a[0] + tx * hi, a[1] + ty * hi),
+               (a[0] + tx * hi + nx * sep, a[1] + ty * hi + ny * sep), (a[0] + tx * lo + nx * sep, a[1] + ty * lo + ny * sep)]
+        g = Polygon(pts)
+        if not g.is_valid or g.area <= 0:
+            continue
+        if any(o.geom.intersection(g).area >= 0.95 * min(o.geom.area, g.area) for o in out):
+            used.update((i, j))
+            continue
+        used.update((i, j))
+        sides, ang = _rect_metrics(g)
+        out.append(_Poly(pts, g, sides=sides, angle=ang, layer=L[i][4]))
+    return out
+
+
 def _collect(doc) -> tuple[list[_Poly], list[_Text]]:
     polys, texts = [], []
+    segs = []
     for e in doc.modelspace():
         t = e.dxftype()
+        if t == "LINE":
+            s0, s1 = e.dxf.start, e.dxf.end
+            segs.append(((float(s0.x), float(s0.y)), (float(s1.x), float(s1.y)), str(e.dxf.layer)))
+            continue
+        if t == "LWPOLYLINE" and not e.closed:
+            q = [(float(p[0]), float(p[1])) for p in e.get_points("xy")]
+            segs += [(a, b, str(e.dxf.layer)) for a, b in zip(q[:-1], q[1:])]
+            continue
         if t == "LWPOLYLINE" and e.closed:
             pts = [(float(p[0]), float(p[1])) for p in e.get_points("xy")]
         elif t == "POLYLINE" and e.is_closed:
@@ -119,6 +187,8 @@ def _collect(doc) -> tuple[list[_Poly], list[_Text]]:
             if g.is_valid and g.area > 0:
                 sides, ang = _rect_metrics(g)
                 polys.append(_Poly(pts, g, sides=sides, angle=ang, layer=str(e.dxf.layer)))
+    if segs:
+        polys += _rects_from_lines(segs)
     return polys, texts
 
 

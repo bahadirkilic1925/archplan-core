@@ -32,7 +32,7 @@ independent audit. [Full walkthrough →](examples/kurgu_ev/)
 
 **Highlights**
 
-- **Measured, not claimed:** **2,609 of 2,700 randomised buildings round-trip at 1 mm** across 9 perturbations, including a 30° rotated drawing, erased or renamed layer names and deleted door/window tags. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails.
+- **Measured, not claimed:** **2,909 of 3,000 randomised buildings round-trip at 1 mm** across 10 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines and deleted door/window tags. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails.
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
@@ -114,20 +114,24 @@ cases attempted, so crashes and missing models count as failures. Per-case data:
 
 | perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |
 |---|---|---|---|---|---|---|
-| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.21 |
-| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.224 |
-| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.193 |
-| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.194 |
-| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 3.0 | 0.204 |
-| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 3.0 | 0.232 |
-| `jitter_0.1` | **300 / 300** | — | 0.2 | 0.3606 | 3.0 | 0.2 |
-| `jitter_0.5` | **209 / 300** | over_1mm 91 | 0.8978 | 1.7464 | 3.0 | 0.201 |
-| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.173 |
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.227 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.22 |
+| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.222 |
+| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.218 |
+| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 3.0 | 0.228 |
+| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 3.0 | 0.234 |
+| `jitter_0.1` | **300 / 300** | — | 0.2 | 0.3606 | 3.0 | 0.226 |
+| `jitter_0.5` | **209 / 300** | over_1mm 91 | 0.8978 | 1.7464 | 3.0 | 0.224 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.194 |
+| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.241 |
 
 How to read it:
 
 - `no_tags` passes because the pipeline **refuses** to model openings whose size is not written. It raises one question each
   (median 20 questions) instead of inventing heights.
+- `line_pairs`: walls arrive as loose LINEs up to the column faces, as office drafts draw them. Parallel lines are
+  paired into wall bodies, unit-free and name-free. Wall segmentation is a modelling choice there, so the row
+  compares the load-bearing body (walls + columns) at 1 mm. Before this reader: 0 / 20 on the development seed.
 - `jitter_0.5` is the row that still fails. 91 of 300 buildings miss 1 mm when every vertex carries σ = 0.5 mm noise.
   The threshold was **not** relaxed. Issue [#5](https://github.com/bahadirkilic1925/archplan-core/issues/5) tracks the rest.
 
@@ -142,7 +146,7 @@ How to read it:
 
 The changes were developed on a different seed (11, n = 30). The table above is the untouched seed 7, as in
 [measure-first development](docs/methodology/measure-first-development.md) (panel for development, held-out data for the claim).
-The run before the change is archived in [docs/benchmark/history](docs/benchmark/history/).
+Earlier runs are archived in [docs/benchmark/history](docs/benchmark/history/).
 
 ### Why geometry first: a name-based baseline on the same benchmark
 
@@ -193,8 +197,8 @@ projects, metamorphic tests and the measure-first rules above.
 
 ## Known limitations of this release
 
-- The reader handles closed-polygon walls, columns and openings, plus TEXT/MTEXT. Line-pair walls, blocks,
-  hatches and dimension entities are not read yet.
+- The reader handles walls as closed polygons or as their own line pairs, columns, openings and TEXT/MTEXT. A merged
+  wall outline (faces split at T-junctions), blocks, hatches and dimension entities are not read yet.
 - Storey alignment uses the centre of the wall envelope and asks a question. Column-anchored alignment is next.
 - Interior rooms come only from enclosed regions. A region holding two room names is reported, not split.
 - No stairs, foundations, dimensions or sheet packaging in this release.
