@@ -10,9 +10,9 @@ from algi.okuma.dxf_okuyucu import oku
 from bina.geometri.prizma import Hat
 from bina.ifc_disa import dogrula as ifc_dogrula, ifc_yaz
 from bina.sema import Nokta2
-from dogrula.denetim import kesit_denetle
+from dogrula.denetim import gorunus_denetle, kesit_denetle
 from turet.cati_plani import cati_plani_dxf
-from turet.gorunus import bina_zarf, gorunus_dxf
+from turet.gorunus import bina_zarf, gorunus_dxf, gorunus_hat
 from turet.kesit import kesit_dxf
 from turet import liste
 from turet.stil import katman
@@ -80,7 +80,14 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
             audit[f"section_{harf}"] = {"ok": None, "skipped": str(e)}
     dims = {}
     for yon in ("on", "arka", "sag", "sol"):
-        gorunus_dxf(bina, yon, stil, out / f"20_elevation_{yon}.dxf")
+        ev = out / f"20_elevation_{yon}.dxf"
+        gorunus_dxf(bina, yon, stil, ev)
+        h = gorunus_hat(bina, yon)
+        try:   # V1: openings on the facade FILE vs the raw plan, 1 mm (never the model)
+            a = gorunus_denetle(Path(plan), ev, ((h.a.x, h.a.y), (h.b.x, h.b.y)), bands, stil)
+            audit[f"elevation_{yon}"] = {"ok": a.ok, "max_dev_mm": a.max_dev_mm, "bands": a.bands, "problems": a.problems}
+        except ValueError as e:
+            audit[f"elevation_{yon}"] = {"ok": None, "skipped": str(e)}
     # G2 dimension audit: every DIMENSION re-measured from the geometry drawn in the same file (never the model)
     for f in sorted(out.glob("10_section_*.dxf")) + sorted(out.glob("20_elevation_*.dxf")):
         g = "kesit" if f.name.startswith("10_") else "gorunus"

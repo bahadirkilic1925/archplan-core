@@ -61,10 +61,12 @@ thicknesses on sections.
 
 ## Verification (dogrula)
 
-**V1 · Elevation audit.** Extend the independent audit to elevations: opening positions on each façade
-against the raw plan projected onto that façade's axis.
-*Accept:* passes on all demo shapes, and mutation tests fail on a 5 mm shifted window and on a hidden window
-that is drawn.
+**V1 · Elevation audit.** *Done.* `gorunus_denetle` (dogrula/denetim.py) reads the raw plan and each facade file.
+Plan openings by the audit's own rule (a polygon inside another with a door/window tag nearby), visibility by ray
+casting from the viewer's line with the style's declared hiding and edge-on ratios, one shift per facade from the
+wall envelope. Passes on all demo shapes (incl. a setback) and both examples; fails on a window 5 mm off, a deleted
+window and hidden windows that are drawn (`tests/test_gorunus_denetim.py`). Not covered: opening heights (the plan
+has no z; they come from tags), drafts whose walls are cut at openings (no enclosing polygon).
 
 **V2 · Roof-plan audit.** Eaves outline in the roof plan against the raw plan outline offset by the
 declared eaves.

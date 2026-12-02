@@ -55,7 +55,8 @@ are re-measured from the drawn geometry by the dimension audit (PASS, max 0.1 mm
 ## Independent audit
 
 Both sections were compared with the **raw draft file**, never with the model: `section A PASS (max 0.16 mm)`, `section B PASS (max 0.19 mm)`
-(`cikti/AUDIT.json`).
+(`cikti/AUDIT.json`). The openings on all four facades are checked the same way: front, rear, right and left
+**PASS** (max 0.22, 0.32, 0.42, 0.28 mm).
 
 This example also exposed a weakness in the audit itself. Section A crosses the entrance doors. Cutting a noisy door
 rectangle out of its wall left 0.1 mm slivers, the audit counted them as walls and anchored its offset on one of

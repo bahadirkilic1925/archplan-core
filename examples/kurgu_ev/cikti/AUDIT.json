@@ -37,6 +37,82 @@
   ],
   "problems": []
  },
+ "elevation_on": {
+  "ok": true,
+  "max_dev_mm": 0.219,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 3,
+    "elevation": 3,
+    "max_dev_mm": 0.146
+   },
+   {
+    "storey": 1,
+    "plan": 2,
+    "elevation": 2,
+    "max_dev_mm": 0.219
+   }
+  ],
+  "problems": []
+ },
+ "elevation_arka": {
+  "ok": true,
+  "max_dev_mm": 0.32,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 3,
+    "elevation": 3,
+    "max_dev_mm": 0.307
+   },
+   {
+    "storey": 1,
+    "plan": 3,
+    "elevation": 3,
+    "max_dev_mm": 0.32
+   }
+  ],
+  "problems": []
+ },
+ "elevation_sag": {
+  "ok": true,
+  "max_dev_mm": 0.421,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 1,
+    "elevation": 1,
+    "max_dev_mm": 0.421
+   },
+   {
+    "storey": 1,
+    "plan": 1,
+    "elevation": 1,
+    "max_dev_mm": 0.322
+   }
+  ],
+  "problems": []
+ },
+ "elevation_sol": {
+  "ok": true,
+  "max_dev_mm": 0.283,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 1,
+    "elevation": 1,
+    "max_dev_mm": 0.145
+   },
+   {
+    "storey": 1,
+    "plan": 1,
+    "elevation": 1,
+    "max_dev_mm": 0.283
+   }
+  ],
+  "problems": []
+ },
  "dimensions": {
   "10_section_A-A": {
    "ok": true,

@@ -23,7 +23,11 @@
  },
  "independent_audit": {
   "section_A": "PASS (max 0.156 mm)",
-  "section_B": "PASS (max 0.19 mm)"
+  "section_B": "PASS (max 0.19 mm)",
+  "elevation_on": "PASS (max 0.219 mm)",
+  "elevation_arka": "PASS (max 0.32 mm)",
+  "elevation_sag": "PASS (max 0.421 mm)",
+  "elevation_sol": "PASS (max 0.283 mm)"
  },
  "dimension_audit": "PASS (33 dimensions in 6 drawings, max 0.1 mm)"
 }

@@ -95,8 +95,9 @@ def _plan_frames(plan_path: Path):
     return unit, frames, content, doors
 
 
-def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[float, float]]) -> list[list[tuple[float, float]]]:
-    """Solid intervals (mm along the line) per storey, line given in model coordinates (mm)."""
+def _storey_lines(plan_path: Path, hat_mm):
+    """-> (unit, content per storey, doors per storey, the line in each storey's drawing coordinates, walls per storey).
+    The model-to-drawing frame per storey: floor-0 wall-bbox origin, storeys aligned on columns (audit's own rules)."""
     unit, frames, content, doors = _plan_frames(plan_path)
     if unit is None:
         raise ValueError("plan has no $INSUNITS; the audit does not guess units")
@@ -137,8 +138,8 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
 
     ref_cols = columns(content[0])
     (ax, ay), (bx, by) = hat_mm
-    out = []
-    for (x0, y0, x1, y1), polys, drs in zip(envs, content, doors):
+    lines = []
+    for (x0, y0, x1, y1), polys in zip(envs, content):
         anchor = kolon_capasi(ref_cols, columns(polys), tol=1.0 / unit) if polys is not content[0] else ((0.0, 0.0), 0)
         if anchor is not None:
             t = anchor[0]
@@ -147,7 +148,15 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
         # model (mm) -> this floor's drawing coordinates: floor-0 bbox-min origin, then floor k = floor 0 - t
         def to_dwg(px, py, t=t):
             return (px / unit + rx0 - t[0], py / unit + ry0 - t[1])
-        line = LineString([to_dwg(ax, ay), to_dwg(bx, by)])
+        lines.append(LineString([to_dwg(ax, ay), to_dwg(bx, by)]))
+    return unit, content, doors, lines, [elongated(c) for c in content]
+
+
+def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[float, float]]) -> list[list[tuple[float, float]]]:
+    """Solid intervals (mm along the line) per storey, line given in model coordinates (mm)."""
+    unit, content, doors, lines, _ = _storey_lines(plan_path, hat_mm)
+    out = []
+    for line, polys, drs in zip(lines, content, doors):
         iv = []
         solid = unary_union(polys).difference(unary_union(drs)) if drs else unary_union(polys)
         for g in getattr(solid, "geoms", [solid]):
@@ -216,6 +225,140 @@ def kesit_denetle(plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, 
                 if d > tol_mm:
                     res.ok = False
                     res.problems.append(f"storey {i}: {name} interval {a:.1f}–{b:.1f} mm has no counterpart within {tol_mm} mm (off by {d:.1f})")
+        res.max_dev_mm = max(res.max_dev_mm, band["max_dev_mm"])
+        res.bands.append(band)
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# V1 · Elevation audit: openings on each FACADE file against the raw plan, at 1 mm.
+#
+#   plan channel       openings = polygons lying inside another polygon (>= 95 % of their area) with a door/window
+#                      tag nearby (the audit's own rule, as for doors in sections). Visibility from the viewer's line
+#                      by ray casting in each storey: a ray from the line into the building sees an opening when the
+#                      first solid it meets is that opening's wall face. An opening is drawn when at least
+#                      (1 - ortulme_orani) of its rays see it, and not when it is seen edge-on (projected width below
+#                      kenar_gorunum_orani of its width). Both ratios are declarations of the style catalog.
+#   elevation channel  closed polygons on the elevation's opening layers (front / beyond / far), assigned to a storey
+#                      by their mid height.
+#   frame              the line is the elevation's own projection line (model mm), as for sections; one shift for the
+#                      whole facade from the WALL envelope (audit's elongated rule: corner columns are not facade).
+# ---------------------------------------------------------------------------------------------------------------
+TAG_NEAR_MM = 2000.0
+RAYS = 21
+
+
+def _plan_openings(plan_path: Path, content, unit):
+    doc = ezdxf.readfile(str(plan_path))
+    tags = [Point(e.dxf.insert.x, e.dxf.insert.y) for e in doc.modelspace().query("TEXT") if _TAG.match(e.dxf.text or "")]
+    out = []
+    for polys in content:
+        ops = []
+        for h in polys:
+            inside = any(o is not h and o.area > h.area and o.intersection(h).area >= 0.95 * h.area for o in polys)
+            if inside and tags and min(t.distance(h.centroid) for t in tags) * unit <= TAG_NEAR_MM:
+                ops.append(h)
+        out.append(ops)
+    return out
+
+
+def plan_facade_openings(plan_path: Path, hat_mm, stil: dict) -> tuple[list[list[tuple[float, float]]], float]:
+    """-> (visible opening intervals per storey, mm along the line; the wall envelope's min u over all storeys)."""
+    import math
+    unit, content, _, lines, walls = _storey_lines(plan_path, hat_mm)
+    openings = _plan_openings(plan_path, content, unit)
+    hide = float(stil["gorunus"]["ortulme_orani"])
+    edge = float(stil["gorunus"]["kenar_gorunum_orani"])
+    out, emin = [], math.inf
+    for line, polys, ops, ws in zip(lines, content, openings, walls):
+        (ax, ay), (bx, by) = line.coords[0], line.coords[-1]
+        L = math.hypot(bx - ax, by - ay)
+        tx, ty = (bx - ax) / L, (by - ay) / L
+        solid = unary_union(polys)
+        c = solid.centroid
+        nx, ny = -ty, tx
+        if (c.x - ax) * nx + (c.y - ay) * ny < 0:     # ray direction: from the line into the building
+            nx, ny = -nx, -ny
+        far = 10 * L + 1e6
+        for w in ws:
+            emin = min(emin, min(line.project(Point(q)) for q in w.exterior.coords) * unit)
+        iv = []
+        for o in ops:
+            us = [line.project(Point(q)) for q in o.exterior.coords]
+            u0, u1 = min(us), max(us)
+            r = o.minimum_rotated_rectangle
+            xs, ys = r.exterior.xy
+            width = max(math.hypot(xs[1] - xs[0], ys[1] - ys[0]), math.hypot(xs[2] - xs[1], ys[2] - ys[1]))
+            if (u1 - u0) < edge * width:
+                continue                                  # seen edge-on
+            seen = hit = 0
+            for i in range(RAYS):
+                u = u0 + (u1 - u0) * (i + 0.5) / RAYS
+                px, py = ax + tx * u, ay + ty * u
+                ray = LineString([(px, py), (px + nx * far, py + ny * far)])
+                ho = ray.intersection(o)
+                if ho.is_empty:
+                    continue
+                hit += 1
+                d_o = min(Point(q).distance(Point(px, py)) for g in getattr(ho, "geoms", [ho]) for q in g.coords)
+                hs = ray.intersection(solid)
+                d_s = min(Point(q).distance(Point(px, py)) for g in getattr(hs, "geoms", [hs]) for q in g.coords)
+                if (d_o - d_s) * unit <= 1.0:
+                    seen += 1
+            if hit and seen >= (1.0 - hide) * hit:
+                iv.append((u0 * unit, u1 * unit))
+        out.append(sorted(iv))
+    return out, emin
+
+
+def elevation_openings(elev_path: Path, stil: dict, storey_bands_mm) -> tuple[list[list[tuple[float, float]]], float]:
+    """-> (opening intervals per storey band, mm; the facade outline's min u)."""
+    doc = ezdxf.readfile(str(elev_path))
+    unit = _UNITS_MM.get(int(doc.header.get("$INSUNITS", 0)), 10.0)
+    op_layers = {katman(stil, "gorunus", k)[0] for k in ("dograma", "arkada", "uzak")}
+    outline = katman(stil, "gorunus", "kutle")[0]
+    out = [[] for _ in storey_bands_mm]
+    umin = None
+    for layer, g in _closed_polys(doc.modelspace()):
+        x0, y0, x1, y1 = (v * unit for v in g.bounds)
+        if layer == outline:
+            umin = x0 if umin is None else min(umin, x0)
+        if layer not in op_layers:
+            continue
+        zm = (y0 + y1) / 2
+        for i, (z0, z1) in enumerate(storey_bands_mm):
+            if z0 <= zm < z1:
+                out[i].append((x0, x1))
+    return [sorted(o) for o in out], (umin if umin is not None else 0.0)
+
+
+def gorunus_denetle(plan_path: Path, elev_path: Path, hat_mm, storey_bands_mm, stil: dict, tol_mm: float = 1.0) -> AuditResult:
+    P, pmin = plan_facade_openings(plan_path, hat_mm, stil)
+    E, emin = elevation_openings(elev_path, stil, storey_bands_mm)
+    res = AuditResult(ok=True, max_dev_mm=0.0)
+    if len(P) != len(E):
+        res.ok = False
+        res.problems.append(f"storeys: plan {len(P)} vs elevation bands {len(E)}")
+        return res
+    shift = pmin - emin
+    for i, (p, e) in enumerate(zip(P, E)):
+        band = {"storey": i, "plan": len(p), "elevation": len(e), "max_dev_mm": 0.0}
+        e2 = [(a + shift, b + shift) for a, b in e]
+        for name, A, B in (("plan", p, e2), ("elevation", e2, p)):
+            for a, b in A:
+                if not B:
+                    res.ok = False
+                    res.problems.append(f"storey {i}: {name} opening {a:.1f}–{b:.1f} mm has no counterpart")
+                    continue
+                best = min(B, key=lambda q: abs(q[0] - a) + abs(q[1] - b))
+                d = max(abs(best[0] - a), abs(best[1] - b))
+                band["max_dev_mm"] = max(band["max_dev_mm"], round(d, 3))
+                if d > tol_mm:
+                    res.ok = False
+                    res.problems.append(f"storey {i}: {name} opening {a:.1f}–{b:.1f} mm has no counterpart within {tol_mm} mm (off by {d:.1f})")
+        if len(p) != len(e):
+            res.ok = False
+            res.problems.append(f"storey {i}: plan {len(p)} visible openings, elevation {len(e)}")
         res.max_dev_mm = max(res.max_dev_mm, band["max_dev_mm"])
         res.bands.append(band)
     return res
