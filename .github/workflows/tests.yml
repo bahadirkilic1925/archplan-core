@@ -11,11 +11,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: pip install -e .[dev]
       - run: pytest
       - name: end-to-end demo with independent audit
         run: |
           archplan demo --shape U --storeys 3 --out out
           python -c "import json,sys; s=json.load(open('out/summary.json')); a=s['independent_audit']; print(a); sys.exit(0 if all(v.startswith('PASS') for v in a.values()) else 1)"
-      - name: benchmark smoke (20 cases per perturbation)
-        run: archplan bench --n 20 --out bench-smoke
+      - name: benchmark smoke (20 cases per perturbation; any crash or numeric warning fails the build)
+        run: python -W error::RuntimeWarning -m dogrula.benchmark --n 20 --out bench-smoke --strict

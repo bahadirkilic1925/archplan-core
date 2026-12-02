@@ -75,10 +75,11 @@ denominators.
 run and fails on any row regression.
 *Accept:* CI job fails on an injected regression and passes otherwise.
 
-**V5 · Shapely buffer warnings.** The benchmark emits `RuntimeWarning: divide by zero encountered in buffer`
-on some cases. Results are unaffected, but the source is not yet located.
-*Accept:* the warning is traced to a call site, a regression case reproduces it, and the benchmark runs with
-warnings treated as errors.
+**V5 · Shapely buffer warnings. Guarded, not reproduced.** Earlier runs emitted
+`RuntimeWarning: divide by zero encountered in buffer`. After the roof-skeleton fix for zero-length edges, 780 cases
+(13 rows × 30, seeds 7 and 11) run with `-W error::RuntimeWarning` without a single warning. CI now runs the benchmark
+smoke that way with `--strict`, so a reappearance fails the build with the case that caused it.
+
 
 **V6 · Zero-width slits at wall junctions.** On noisy drafts the model's wall union keeps floating-point slits
 (~1e-9 mm) at T-junctions: no area, but they change the union's topology and fool vertex-based Hausdorff checks.

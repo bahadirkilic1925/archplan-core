@@ -264,6 +264,9 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=300, help="cases per perturbation")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", type=Path, default=Path("docs/benchmark"))
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 if any case CRASHED (wrong answers are results, crashes are defects); CI runs it "
+                         "with -W error::RuntimeWarning so a numeric warning surfaces as a crash")
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--reader", choices=["geometri", "katman"], default="geometri",
                     help="katman = name-based BASELINE (ablation only)")
@@ -300,6 +303,10 @@ def main() -> int:
                      f"{r['max_err_mm']} | {r['median_questions']} | {r['seconds_per_case']} |")
     (a.out / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+    crashes = sum(n for r in rows for f, n in r["failures"].items() if f.startswith("crash"))
+    if a.strict and crashes:
+        print(f"STRICT: {crashes} crashed case(s)")
+        return 1
     return 0
 
 

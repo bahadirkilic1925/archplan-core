@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--n", type=int, default=300)
     b.add_argument("--seed", type=int, default=7)
     b.add_argument("--out", type=Path, default=Path("docs/benchmark"))
+    b.add_argument("--strict", action="store_true", help="exit 1 if any case crashed")
 
     a = ap.parse_args(argv)
     if a.cmd == "run":
@@ -56,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "bench":
         from dogrula.benchmark import main as bench_main
         sys.argv = ["archplan bench", "--n", str(a.n), "--seed", str(a.seed), "--out", str(a.out)]
+        if a.strict:
+            sys.argv.append("--strict")
         return bench_main()
     return 1
 

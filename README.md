@@ -58,8 +58,8 @@ green on the first run; [what it found →](examples/turev_ev/)
 pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
-archplan bench --n 300                            # randomised benchmark (≈15 min)
-pytest                                            # 147 tests
+archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
+pytest                                            # 169 tests
 ```
 
 `out/` then holds the draft plan, two sections, four elevations, the roof plan, an IFC 4.3 model,
