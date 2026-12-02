@@ -70,6 +70,11 @@ on some cases. Results are unaffected, but the source is not yet located.
 *Accept:* the warning is traced to a call site, a regression case reproduces it, and the benchmark runs with
 warnings treated as errors.
 
+**V6 · Zero-width slits at wall junctions.** On noisy drafts the model's wall union keeps floating-point slits
+(~1e-9 mm) at T-junctions: no area, but they change the union's topology and fool vertex-based Hausdorff checks.
+*Accept:* wall bodies that touch within 1e-6 mm are snapped to a shared edge, and the wall union of the fictional
+house has exactly one hole per room.
+
 ## Product surface
 
 **P1 · Viewer: section planes.** An interactive cutting plane in the 3D viewer that matches the generated

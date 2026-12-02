@@ -93,15 +93,31 @@ def test_layer_names_are_not_used(tmp_path):
 
 
 def test_unknowns_become_questions_not_values(tmp_path):
-    """Window sill and storey alignment are not in the drawing: they must come back as questions."""
+    """Window sill is not in the drawing: a question, closed by a declaration. Storeys align on columns (no question)."""
     truth = uret(CASES[0])
     f = tmp_path / "plan.dxf"
     dxf_yaz(truth, f)
     r = oku(f)
     ne = {s.ne for s in r.sorular}
-    assert "denizlik" in ne and "kat hizalaması" in ne
+    assert "denizlik" in ne and "kat hizalaması" not in ne
+    assert r.sozluk["kat"][1]["oteleme"]["kaynak"].startswith("kolon izi")
     assert "denizlik" not in {s.ne for s in oku(f, denizlik_m=0.9).sorular}   # declared -> no question
     assert "birim" not in ne   # generator writes $INSUNITS; header and geometry agree
+
+
+def test_without_columns_alignment_is_a_question(tmp_path):
+    """No column anchor -> envelope-centre fallback, and it is ASKED, not silently assumed."""
+    truth = uret(CASES[0])
+    f, g = tmp_path / "plan.dxf", tmp_path / "nocol.dxf"
+    dxf_yaz(truth, f)
+    doc = ezdxf.readfile(str(f))
+    for e in list(doc.modelspace().query("LWPOLYLINE")):
+        xs = [q[0] for q in e.get_points("xy")]; ys = [q[1] for q in e.get_points("xy")]
+        if abs((max(xs) - min(xs)) - (max(ys) - min(ys))) < 1e-6 and max(xs) - min(xs) <= 50:   # 300 mm squares (cm)
+            doc.modelspace().delete_entity(e)
+    doc.saveas(str(g))
+    r = oku(g, denizlik_m=0.9)
+    assert r.rapor["kolon"] == 0 and any(s.ne == "kat hizalaması" for s in r.sorular)
 
 
 def test_unlabelled_room_split_is_reported(tmp_path):
@@ -127,3 +143,21 @@ def test_regression_rotated_drawing_opening_as_deep_as_wall(tmp_path):
     _perturb(raw, f, "rot_30", random.Random(0))
     r = oku(f, denizlik_m=0.9)
     assert r.rapor["duvar"] == 8 and r.rapor["bosluk"] == 7
+
+
+def test_ablation_name_based_baseline_breaks_when_names_change(tmp_path):
+    """Why geometry first: the name-based baseline is perfect while names match its dictionary and loses the
+    model as soon as they do not. The geometry-first reader gives the same model either way."""
+    truth = uret(CASES[0])
+    f, g = tmp_path / "a.dxf", tmp_path / "b.dxf"
+    dxf_yaz(truth, f)
+    doc = ezdxf.readfile(str(f))
+    for e in doc.modelspace():
+        e.dxf.layer = "0"
+    doc.saveas(str(g))
+    base_ok, _ = cevir(oku(f, denizlik_m=0.9, siniflama="katman").sozluk, proje=PROJE, ad="x")
+    base_bad, _ = cevir(oku(g, denizlik_m=0.9, siniflama="katman").sozluk, proje=PROJE, ad="x")
+    geo, _ = cevir(oku(g, denizlik_m=0.9).sozluk, proje=PROJE, ad="x")
+    assert base_ok is not None and len(base_ok.katlar) == len(truth.katlar)
+    assert base_bad is None
+    assert geo is not None and len(geo.katlar) == len(truth.katlar)

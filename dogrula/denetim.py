@@ -15,7 +15,8 @@ interval must have a section interval with both ends within the tolerance, and v
 
 Conventions the audit shares with the pipeline, stated explicitly (they are declarations, not readings):
   * storey heights come from the project declaration;
-  * storeys are aligned by the centre of their envelope (the reader asks a question about this);
+  * storeys are aligned on column anchors (>= 3 columns stacked within 1 mm), else on the envelope centre.
+    The audit finds columns in the raw plan with its OWN rule (near-square quadrilaterals of 200-1200 mm);
   * the plan's unit comes from $INSUNITS of the plan file (the reader infers it from geometry instead).
 """
 from __future__ import annotations
@@ -28,10 +29,13 @@ import ezdxf
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
+from bina.geometri.hizalama import kolon_capasi
 from turet.stil import katman
 
 _UNITS_MM = {4: 1.0, 5: 10.0, 6: 1000.0}
 SAMPLE_ABOVE_FLOOR_MM = 10.0
+MIN_SOLID_MM = 10.0   # narrower solid intervals are drafting slivers (e.g. a door rectangle 0.1 mm off its wall);
+                      # the thinnest real body is a partition of ~80 mm
 _TAG = re.compile(r"^\s*[KP]\d*\s+\d+(?:[.,]\d+)?\s*/\s*\d", re.I)
 
 
@@ -99,13 +103,33 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
     envs = [unary_union(c).bounds for c in content]
     rx0, ry0, rx1, ry1 = envs[0]
     rc = ((rx0 + rx1) / 2, (ry0 + ry1) / 2)
+
+    def columns(polys):   # the audit's own column rule, independent of the reader
+        out_c = []
+        for g in polys:
+            pts = list(g.exterior.coords)[:-1]
+            if len(pts) != 4:
+                continue
+            r = g.minimum_rotated_rectangle
+            xs, ys = r.exterior.xy
+            e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5 * unit
+            e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5 * unit
+            if 200.0 <= min(e1, e2) and max(e1, e2) <= 1200.0 and max(e1, e2) <= 1.2 * min(e1, e2):
+                out_c.append((g.centroid.x, g.centroid.y))
+        return out_c
+
+    ref_cols = columns(content[0])
     (ax, ay), (bx, by) = hat_mm
     out = []
     for (x0, y0, x1, y1), polys, drs in zip(envs, content, doors):
-        c = ((x0 + x1) / 2, (y0 + y1) / 2)
-        # model (mm) -> this floor's drawing coordinates: inverse of "floor-0 bbox-min origin + centre alignment"
-        def to_dwg(px, py):
-            return (px / unit + rx0 + (c[0] - rc[0]), py / unit + ry0 + (c[1] - rc[1]))
+        anchor = kolon_capasi(ref_cols, columns(polys), tol=1.0 / unit) if polys is not content[0] else ((0.0, 0.0), 0)
+        if anchor is not None:
+            t = anchor[0]
+        else:
+            t = (rc[0] - (x0 + x1) / 2, rc[1] - (y0 + y1) / 2)
+        # model (mm) -> this floor's drawing coordinates: floor-0 bbox-min origin, then floor k = floor 0 - t
+        def to_dwg(px, py, t=t):
+            return (px / unit + rx0 - t[0], py / unit + ry0 - t[1])
         line = LineString([to_dwg(ax, ay), to_dwg(bx, by)])
         iv = []
         solid = unary_union(polys).difference(unary_union(drs)) if drs else unary_union(polys)
@@ -116,7 +140,7 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
                     continue
                 s = [line.project(Point(q)) for q in part.coords]
                 iv.append((min(s) * unit, max(s) * unit))
-        out.append(_merge(iv, gap=0.5))
+        out.append([q for q in _merge(iv, gap=0.5) if q[1] - q[0] >= MIN_SOLID_MM])
     return out
 
 
@@ -137,7 +161,7 @@ def section_intervals(section_path: Path, stil: dict, storey_bands_mm: list[tupl
     for z0, z1 in storey_bands_mm:
         z = z0 + SAMPLE_ABOVE_FLOOR_MM   # a plan is a horizontal cut just above the floor: beams / door heads are not there
         iv = [(x0, x1) for x0, y0, x1, y1 in solids if y0 <= z <= y1]
-        out.append(_merge(iv, gap=0.5))
+        out.append([q for q in _merge(iv, gap=0.5) if q[1] - q[0] >= MIN_SOLID_MM])
     return out
 
 
@@ -149,7 +173,13 @@ def kesit_denetle(plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, 
         res.ok = False
         res.problems.append(f"storeys: plan {len(P)} vs section bands {len(S)}")
         return res
-    shift = None
+    # one global offset for the whole section: the candidate that matches the most interval ends over ALL storeys
+    # (anchoring on a single interval was fragile — measured on the fictional house, cut through a door)
+    cands = {round(p[0] - s[0], 3) for ps, ss in zip(P, S) for p in ps for s in ss}
+    def score(sh):
+        return sum(1 for ps, ss in zip(P, S) for a, b in ps
+                   if any(abs(a - (c + sh)) <= tol_mm and abs(b - (d + sh)) <= tol_mm for c, d in ss))
+    shift = max(cands, key=score) if cands else 0.0
     for i, (p, s) in enumerate(zip(P, S)):
         band = {"storey": i, "plan": len(p), "section": len(s), "max_dev_mm": 0.0}
         if not p and not s:
@@ -160,8 +190,6 @@ def kesit_denetle(plan_path: Path, section_path: Path, hat_mm, storey_bands_mm, 
             res.problems.append(f"storey {i}: plan {len(p)} intervals, section {len(s)}")
             res.bands.append(band)
             continue
-        if shift is None:   # one global offset for the whole section (fixed on storey 0)
-            shift = p[0][0] - s[0][0]
         s2 = [(a + shift, b + shift) for a, b in s]
         for name, A, B in (("plan", p, s2), ("section", s2, p)):
             for a, b in A:

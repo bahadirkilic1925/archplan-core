@@ -10,19 +10,29 @@ A geometry-first pipeline for architectural drawing production. It reads an arch
 builds a 3D building model in which every field carries its *source* and *confidence*, and derives the
 drawing set from that model only. When the drawing does not say something, the pipeline asks instead of guessing.
 
+![From a draft plan DXF to sections, elevations, roof plan and a 3D model coloured by confidence](docs/img/demo.gif)
+
+### Worked example: a fictional two-storey house
+
+Drafted the way office drafts arrive: rotated 0.4°, millimetre units, office layer names, vertex noise.
+The draft is read with **no questions**, matches the design at 1 mm, and the generated sections pass the
+independent audit. [Full walkthrough →](examples/kurgu_ev/)
+
 | Draft plan (input) | Section A-A (output) |
 |---|---|
-| ![plan](docs/img/plan.png) | ![section](docs/img/section.png) |
+| ![plan](examples/kurgu_ev/png/taslak.png) | ![section](examples/kurgu_ev/png/10_section_A-A.png) |
 | **Front elevation (output)** | **Roof plan (output)** |
-| ![elevation](docs/img/elevation.png) | ![roof plan](docs/img/roof_plan.png) |
+| ![elevation](examples/kurgu_ev/png/20_elevation_on.png) | ![roof plan](examples/kurgu_ev/png/30_roof_plan.png) |
+| **3D model** | **Ground floor from above** |
+| ![house 3D](docs/img/house_3d.jpg) | ![ground floor](docs/img/house_ground_floor_3d.jpg) |
 
-*All images are produced by `archplan demo` from a synthetic plan. No real project data ships with this repository.*
+*The house is fictional and was designed for this repository. All images are produced by the pipeline. No real project data ships with this repository.*
 
 ![3D viewer coloured by confidence: walls, windows and roof verified (green); slab and beam thickness are rule defaults, so they are estimates (amber)](docs/img/viewer.jpg)
 
 **Highlights**
 
-- **Measured, not claimed:** **2,100 of 2,400 randomised buildings round-trip at 1 mm** across 8 perturbations, including a 30° rotated drawing, erased layer names and deleted door/window tags. Vertex noise of σ = 0.5 mm fails all 300. See the [benchmark](#benchmark), including the row that fails.
+- **Measured, not claimed:** **2,609 of 2,700 randomised buildings round-trip at 1 mm** across 9 perturbations, including a 30° rotated drawing, erased or renamed layer names and deleted door/window tags. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails.
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
@@ -100,29 +110,54 @@ reader or the generators.
 Each case is a random building with known truth: shape T / L / U / rectangle, 1–4 storeys, setbacks, wall
 150–300 mm and column 300–500 mm. It is written to DXF, the file is perturbed independently of the reader, and the result is read back and compared
 element by element. Command: `archplan bench --n 300 --seed 7`. Threshold: **1 mm, fixed before the run.** Denominator:
-cases attempted, so crashes and missing models count as failures.
+cases attempted, so crashes and missing models count as failures. Per-case data: [docs/benchmark](docs/benchmark/).
 
 | perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |
 |---|---|---|---|---|---|---|
-| `none` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.287 |
-| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.264 |
-| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 5.0 | 0.214 |
-| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 5.0 | 0.26 |
-| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 5.0 | 0.215 |
-| `jitter_0.1` | **300 / 300** | — | 0.5099 | 0.8062 | 5.0 | 0.205 |
-| `jitter_0.5` | **0 / 300** | over_1mm 300 | 2.5268 | 3.8275 | 5.0 | 0.204 |
-| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 21.0 | 0.163 |
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.21 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.224 |
+| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.193 |
+| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.194 |
+| `rot_0.5` | **300 / 300** | — | 0.0917 | 0.132 | 3.0 | 0.204 |
+| `rot_30` | **300 / 300** | — | 0.0676 | 0.1303 | 3.0 | 0.232 |
+| `jitter_0.1` | **300 / 300** | — | 0.2 | 0.3606 | 3.0 | 0.2 |
+| `jitter_0.5` | **209 / 300** | over_1mm 91 | 0.8978 | 1.7464 | 3.0 | 0.201 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.173 |
 
 How to read it:
 
 - `no_tags` passes because the pipeline **refuses** to model openings whose size is not written. It raises one question each
-  (median 21 questions) instead of inventing heights.
-- `jitter_*` rows measure what happens when vertices are noisy. The reader does not denoise yet, so input noise
-  passes through amplified roughly 5×: σ = 0.1 mm → max 0.81 mm (pass), σ = 0.5 mm → median 2.5 mm (fail). The
-  1 mm threshold was **not** relaxed after seeing this. Fixing it is roadmap item R5.
-- The first run of this benchmark had one failure in `rot_30` (a real numerical bug, described below) and one
-  crash in `jitter_0.5` (a file lock in the benchmark harness itself, i.e. an instrument defect). Both were fixed
-  and the table above is the re-run.
+  (median 20 questions) instead of inventing heights.
+- `jitter_0.5` is the row that still fails. 91 of 300 buildings miss 1 mm when every vertex carries σ = 0.5 mm noise.
+  The threshold was **not** relaxed. Issue [#5](https://github.com/bahadirkilic1925/archplan-core/issues/5) tracks the rest.
+
+### Before / after: issues R4 and R5, same seed, same denominator
+
+| row | before | after | what changed |
+|---|---|---|---|
+| `jitter_0.5` | **0 / 300**, median 2.53 mm | **209 / 300**, median 0.90 mm | faces of all elements in a storey clustered onto shared lines; a door/window's written width is used when it agrees with the drawn width within 5 mm (otherwise CONFLICT); dominant axis weighted by length² |
+| `jitter_0.1` | 300 / 300, max 0.81 mm | 300 / 300, max **0.36 mm** | same |
+| median questions | 5 | **3** | storeys now align on ≥ 3 stacked columns instead of asking ([R4](https://github.com/bahadirkilic1925/archplan-core/issues/4)) |
+| all other rows | 300 / 300 | 300 / 300 | no regression |
+
+The changes were developed on a different seed (11, n = 30). The table above is the untouched seed 7, as in
+[measure-first development](docs/methodology/measure-first-development.md) (panel for development, held-out data for the claim).
+The run before the change is archived in [docs/benchmark/history](docs/benchmark/history/).
+
+### Why geometry first: a name-based baseline on the same benchmark
+
+The same pipeline with only the classification step swapped for a layer-name dictionary (`DUVAR`, `WALL`, `A-WALL`,
+`KOLON`, `KAPI`, `PENCERE`, …):
+
+| perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |
+|---|---|---|---|---|---|---|
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.14 |
+| `no_layers` | **0 / 300** | no_model 300 | None | None | 2.0 | 0.073 |
+| `renamed_layers` | **9 / 300** | element_count 38, floor_count 52, no_model 139, opening_type 62 | 0.0 | 0.0 | 4.0 | 0.094 |
+
+The baseline is perfect while drawings use its names, and loses the building when they do not. `renamed_layers` draws
+one alias per role from a pool of naming styles (`TUĞLA`, `perde`, `BETONARME`, `Doğrama`, `0`, …). The pool is
+our illustrative choice, not a measured distribution.
 
 Defects this suite found while the repository was being assembled:
 

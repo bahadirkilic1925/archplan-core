@@ -1,0 +1,40 @@
+{
+ "section_A": {
+  "ok": true,
+  "max_dev_mm": 0.243,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 1,
+    "section": 1,
+    "max_dev_mm": 0.095
+   },
+   {
+    "storey": 1,
+    "plan": 4,
+    "section": 4,
+    "max_dev_mm": 0.243
+   }
+  ],
+  "problems": []
+ },
+ "section_B": {
+  "ok": true,
+  "max_dev_mm": 0.207,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.203
+   },
+   {
+    "storey": 1,
+    "plan": 2,
+    "section": 2,
+    "max_dev_mm": 0.207
+   }
+  ],
+  "problems": []
+ }
+}

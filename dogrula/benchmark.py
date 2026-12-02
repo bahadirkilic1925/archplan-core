@@ -10,6 +10,7 @@ Perturbations
   none        clean drawing (cm units)
   units_mm    same drawing in millimetre units
   no_layers   every entity moved to layer "0" (name-independent detection)
+  renamed_layers  every role renamed to one alias drawn from LAYER_ALIASES (office-to-office naming variety)
   rot_0.5     whole drawing rotated 0.5 deg (typical hand-drafted skew)
   rot_30      whole drawing rotated 30 deg
   jitter_0.1  every polygon vertex displaced by N(0, 0.1 mm)
@@ -41,7 +42,14 @@ from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import Parametre, uret
 
 TOL_MM = 1.0
-PERTURBATIONS = ["none", "units_mm", "no_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags"]
+PERTURBATIONS = ["none", "units_mm", "no_layers", "renamed_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags"]
+# One consistent alias per role and drawing, from naming styles seen across offices. The pool is OUR choice
+# (illustrative), not a measured distribution.
+LAYER_ALIASES = {"DUVAR": ["DUVAR", "WALL", "A-WALL", "Duv_dis", "TUĞLA", "BİMS", "perde", "0"],
+                 "KOLON": ["KOLON", "S-COLS", "Kolonlar", "BETONARME", "0"],
+                 "KAPI": ["KAPI", "A-DOOR", "Doğrama", "DOGRAMA", "0"],
+                 "PENCERE": ["PENCERE", "A-GLAZ", "Doğrama", "DOGRAMA", "0"],
+                 "CERCEVE": ["CERCEVE", "PAFTA", "Defpoints", "0"]}
 _TAG = re.compile(r"^\s*[KP]\d*\s+\d")
 
 
@@ -72,6 +80,10 @@ def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
     if kind == "no_layers":
         for e in msp:
             e.dxf.layer = "0"
+    elif kind == "renamed_layers":
+        pick = {k: rng.choice(v) for k, v in LAYER_ALIASES.items()}
+        for e in msp:
+            e.dxf.layer = pick.get(e.dxf.layer, e.dxf.layer)
     elif kind.startswith("rot_"):
         deg = float(kind.split("_")[1])
         m = Matrix44.z_rotate(math.radians(deg))
@@ -105,7 +117,7 @@ def _walls(kat):
     return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar])
 
 
-def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path) -> Result:
+def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str = "geometri") -> Result:
     t0 = time.perf_counter()
     truth = uret(p)
     # unique names per case: reusing one file name hit a Windows file lock (instrument defect, jitter case 290)
@@ -114,7 +126,7 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path) -> Result:
     dxf_yaz(truth, raw, birim_metre=1000.0 if kind == "units_mm" else 100.0)
     deg = _perturb(raw, f, kind, rng)
     try:
-        r = oku(f, denizlik_m=p.pencere[2] / 1000.0)
+        r = oku(f, denizlik_m=p.pencere[2] / 1000.0, siniflama=reader)
         got, sorular = cevir(r.sozluk, proje={"kat_yuksekligi": p.kat_yukseklik / 1000.0, "subasman": 0.0}, ad="bench")
     except Exception as e:  # a crash is a failure class, not a skipped case
         return Result(False, f"crash:{type(e).__name__}", seconds=time.perf_counter() - t0)
@@ -167,6 +179,8 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", type=Path, default=Path("docs/benchmark"))
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--reader", choices=["geometri", "katman"], default="geometri",
+                    help="katman = name-based BASELINE (ablation only)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     rows, raw = [], {}
@@ -174,7 +188,7 @@ def main() -> int:
         tmp = Path(td)
         for kind in (a.only or PERTURBATIONS):
             rng = random.Random(f"{a.seed}-{kind}")
-            res = [run_case(random_parametre(rng), kind, rng, tmp) for _ in range(a.n)]
+            res = [run_case(random_parametre(rng), kind, rng, tmp, a.reader) for _ in range(a.n)]
             fails: dict[str, int] = {}
             for r in res:
                 if not r.ok:
@@ -187,7 +201,7 @@ def main() -> int:
                          "seconds_per_case": round(statistics.mean(r.seconds for r in res), 3)})
             raw[kind] = [r.__dict__ for r in res]
             print(f"{kind:12s} {rows[-1]['passed']}/{rows[-1]['cases']}  fails={fails}  max={rows[-1]['max_err_mm']} mm")
-    meta = {"seed": a.seed, "n_per_perturbation": a.n, "threshold_mm": TOL_MM,
+    meta = {"seed": a.seed, "n_per_perturbation": a.n, "threshold_mm": TOL_MM, "reader": a.reader,
             "threshold_source": "fixed before the run: 1 mm (architectural dimensions have no tolerance)",
             "label": "ACCURACY vs independently generated synthetic truth (not fidelity to own output)",
             "denominator": "cases attempted per perturbation; crashes and missing models count as failures"}

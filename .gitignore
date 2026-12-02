@@ -9,3 +9,5 @@ __pycache__/
 out/
 *.egg-info/
 bench-smoke/
+!examples/**/*.dxf
+!examples/**/*.ifc

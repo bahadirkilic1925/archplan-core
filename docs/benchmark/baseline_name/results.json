@@ -1,0 +1,7258 @@
+{
+ "meta": {
+  "seed": 7,
+  "n_per_perturbation": 300,
+  "threshold_mm": 1.0,
+  "reader": "katman",
+  "threshold_source": "fixed before the run: 1 mm (architectural dimensions have no tolerance)",
+  "label": "ACCURACY vs independently generated synthetic truth (not fidelity to own output)",
+  "denominator": "cases attempted per perturbation; crashes and missing models count as failures"
+ },
+ "rows": [
+  {
+   "perturbation": "none",
+   "passed": 300,
+   "cases": 300,
+   "failures": {},
+   "median_err_mm": 0.0,
+   "max_err_mm": 0.0,
+   "median_questions": 3.0,
+   "seconds_per_case": 0.14
+  },
+  {
+   "perturbation": "no_layers",
+   "passed": 0,
+   "cases": 300,
+   "failures": {
+    "no_model": 300
+   },
+   "median_err_mm": null,
+   "max_err_mm": null,
+   "median_questions": 2.0,
+   "seconds_per_case": 0.073
+  },
+  {
+   "perturbation": "renamed_layers",
+   "passed": 9,
+   "cases": 300,
+   "failures": {
+    "no_model": 139,
+    "floor_count": 52,
+    "opening_type": 62,
+    "element_count": 38
+   },
+   "median_err_mm": 0.0,
+   "max_err_mm": 0.0,
+   "median_questions": 4.0,
+   "seconds_per_case": 0.094
+  }
+ ],
+ "cases": {
+  "none": [
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.15095190005376935,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22570420010015368,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1471824999898672,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12126750010065734,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18479850003495812,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08709970000199974,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23896509991027415,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.20168310008011758,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09536779997870326,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2062603000085801,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08831789996474981,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18102699983865023,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14011240005493164,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22850839979946613,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08985590003430843,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23822049982845783,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2642516999039799,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1177085000090301,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06976039987057447,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08438459993340075,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18773639993742108,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10740660014562309,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.12119979993440211,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14424140006303787,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.3080974000040442,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.15872579999268055,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15939599997363985,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1455802998971194,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14016729989089072,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1365326999220997,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0922943998593837,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23873330000787973,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17218840005807579,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18083269987255335,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16415049997158349,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09198869997635484,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1474121999926865,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08885920001193881,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.25430660019628704,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13841550005599856,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18869380000978708,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23599439999088645,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18916919990442693,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1290152999572456,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1827169000171125,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10187790007330477,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10950530017726123,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21387120010331273,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07237090007402003,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.1404353000689298,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07408709987066686,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18422040017321706,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0821724000852555,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1274639000184834,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1751725000794977,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2235385999083519,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.11065150005742908,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09127700002864003,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07406789995729923,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13701330008916557,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10098510002717376,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06966080004349351,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.19596710009500384,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22821510001085699,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11326160002499819,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10264250007458031,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1180666999425739,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1763873000163585,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.136501100147143,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07829920016229153,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08416320011019707,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1594178001396358,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16421059984713793,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13310219999402761,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17027899995446205,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21792929992079735,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08359559997916222,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1664650000166148,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2105057998560369,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12388400011695921,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.060590900015085936,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21579759987071157,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11434399988502264,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10921250004321337,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12022319994866848,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0912397000938654,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.16465980000793934,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18569839978590608,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0865166001021862,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1369426001328975,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16812160005792975,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0819045000243932,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09792790003120899,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14176549995318055,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06942409998737276,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16591689991764724,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05950860003940761,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05862440005876124,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06634990009479225,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10017070011235774,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06782290013507009,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06548569980077446,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09231210011057556,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10184459993615746,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09972370020113885,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1022314999718219,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16250750003382564,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.19162509986199439,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.0790856999810785,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07944769994355738,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07842400018125772,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22719800006598234,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16738870018161833,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1681524000596255,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05763259995728731,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1260007000528276,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17337259999476373,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08323829993605614,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1546791000291705,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.12613300001248717,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.080493199871853,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21504639997147024,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.1356931000482291,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12346570007503033,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17892470001243055,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.1435574998613447,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17312629986554384,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08155629993416369,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1311655999161303,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05919739999808371,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07184839993715286,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05944149987772107,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0848284000530839,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2122353999875486,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23016800009645522,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12239850009791553,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17014770000241697,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13036319985985756,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17494920012541115,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16827759984880686,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17130040004849434,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12753070006147027,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15848389989696443,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13203089986927807,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10539450007490814,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.138705899938941,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08131360006518662,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08253400004468858,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11730049992911518,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12175349984318018,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08179119997657835,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15563519997522235,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08163299993611872,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12490280019119382,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.12755200010724366,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12601209990680218,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10805889987386763,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18209700006991625,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1669335002079606,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13571159983985126,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13679979997687042,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12931079999543726,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10515709989704192,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06006120005622506,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13362609990872443,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11706200009211898,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06233420013450086,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11952820001170039,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1253355999942869,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17801830009557307,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12452899990603328,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22964690020307899,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14810700016096234,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23942100000567734,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10901280003599823,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17809759988449514,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2300582998432219,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13788229995407164,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18241230002604425,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15715639991685748,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17748440010473132,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10748800006695092,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18387420009821653,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1591558000072837,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22113209986127913,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17121520009823143,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10951379989273846,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08416199986822903,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.19287869986146688,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18700490007176995,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08846660004928708,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08375740004703403,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1861978000961244,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23419420002028346,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0607359001878649,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1279186001047492,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1264221000019461,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1427868998143822,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17049010004848242,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22031089989468455,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13533389987424016,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10056109982542694,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1655518999323249,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13994460017420352,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.23415319994091988,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17148140002973378,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2377386000007391,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0829993998631835,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08093659998849034,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1765627001877874,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14102880004793406,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10481450008228421,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21383869997225702,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13424669997766614,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2271692999638617,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.13146659987978637,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.080335000064224,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08653809991665184,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10620929999276996,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15545880002900958,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08144660014659166,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.13435710011981428,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.19696640013717115,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0724222999997437,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06543880002573133,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.184936499921605,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08455499983392656,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08801999990828335,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1709135000128299,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1268894001841545,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.26483319979161024,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21848640008829534,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.170309399953112,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08720919978804886,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10110590001568198,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2179828998632729,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15645699994638562,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.138831099960953,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16386170010082424,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08098349999636412,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16507539991289377,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08714909991249442,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10780039988458157,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.17561219981871545,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16359579982236028,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.18011529999785125,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08124379999935627,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10310009983368218,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1648504000622779,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06631359993480146,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12178699998185039,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08128969999961555,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2273816999513656,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15453220019116998,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2999324998818338,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13824969995766878,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1694956999272108,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10391220008023083,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1278753001242876,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.24692840012721717,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22252199985086918,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12707350007258356,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07919499999843538,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0817799000069499,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08421360002830625,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.20914190006442368,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.19696240010671318,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10938519984483719,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08530010003596544,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13330470002256334,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0765609999652952,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13721760013140738,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07238579983823001,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08334759995341301,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.21114020003005862,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09146589995361865,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16616220003925264,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10123870009556413,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11468619992956519,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13493070006370544,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12228590017184615,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.11546180001460016,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.22637099982239306,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16678100009448826,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.10362070007249713,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06793390004895627,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0833298999350518,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1750099000055343,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07302449992857873,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.2568781999871135,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12451889994554222,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08901609992608428,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1418218999169767,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.16951530007645488,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10994370002299547,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13634680001996458,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13041010010056198,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14044789993204176,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.3280172999948263,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.14942859997972846,
+    "detail": {}
+   }
+  ],
+  "no_layers": [
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07822020002640784,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.060411900049075484,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05054460000246763,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09983470011502504,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06180580006912351,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05336620006710291,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06895059999078512,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0885032000951469,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08660009992308915,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.047419700073078275,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06605460005812347,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07322479994036257,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10360889998264611,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05850280006416142,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04687219997867942,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10011709993705153,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08240030007436872,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04571909992955625,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10033380007371306,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07475600019097328,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07662010006606579,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06583860004320741,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06736430013552308,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11032020021229982,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1088533999864012,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06717050005681813,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0984336999244988,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07196299987845123,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06448639999143779,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04653030005283654,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06659920001402497,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10210080002434552,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04976819991134107,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.058740400010719895,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04677079990506172,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08755080006085336,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11251519992947578,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08870520000346005,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11383310006931424,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1164469001814723,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04228079994209111,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07920429995283484,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0684285000897944,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07955290004611015,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08474320010282099,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04344720020890236,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07204529992304742,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04983900021761656,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0634647998958826,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.107787000015378,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.046481299912557006,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10513729997910559,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04732469981536269,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06079009990207851,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0513005000539124,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10412499983794987,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09698689985089004,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057064399821683764,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04620799981057644,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07827639998868108,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04590549995191395,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08046169998124242,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10007559997029603,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.048553899861872196,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0913293999619782,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0770386999938637,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10059649986214936,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07030460005626082,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08106499980203807,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.062465500086545944,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03730189986526966,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07743289996869862,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07011229987256229,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0909269000403583,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08864339999854565,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07208830001764,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06873260019347072,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0667464998550713,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10238349996507168,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04325489979237318,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0685189999639988,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08119930000975728,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0822630999609828,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04117820016108453,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04028369998559356,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10559729998931289,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06227559992112219,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05990709993056953,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11505100014619529,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06472109979949892,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0605101000983268,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05530559993349016,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04466739995405078,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04410659987479448,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03840210009366274,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06764440005645156,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.12588850012980402,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04500889987684786,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06477639987133443,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03672760003246367,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05373080004937947,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09981279983185232,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0535117001272738,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07099899998866022,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.047628199914470315,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04099270002916455,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1190673999954015,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05298790009692311,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07433620002120733,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11340439994819462,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10010190005414188,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.053466999903321266,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06581469997763634,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08709700009785593,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08730320003814995,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09273350005969405,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0388173998799175,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06868789996951818,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06788400001823902,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08433380001224577,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.056091400096192956,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05173150007613003,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07124199997633696,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10239789984188974,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0479566000867635,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04539939993992448,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08482169988565147,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08786530001088977,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09039769996888936,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09747929987497628,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04540989990346134,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06650339998304844,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09021139983087778,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09579129982739687,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057024799985811114,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.12981140008196235,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08500159997493029,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06315750000067055,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08718160004355013,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0538929000031203,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05017459997907281,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04912579990923405,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05519689992070198,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09278469998389482,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.041770000010728836,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06876810011453927,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07661319989711046,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.056691299891099334,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057498899986967444,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.037616999819874763,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05052309995517135,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0859454998280853,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0539170999545604,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07093319995328784,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09415529994294047,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08247189992107451,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057098899967968464,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.061537500005215406,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11321250000037253,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09962180000729859,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08146940008737147,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07560419989749789,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06370569998398423,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04026550007984042,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06173519999720156,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10115529992617667,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09387840004637837,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.13602639990858734,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0810753998812288,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07603539992123842,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08601279999129474,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.12709609977900982,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.045851900009438396,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10391910001635551,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.12795979995280504,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.041318400064483285,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07451010006479919,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04470010008662939,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09369000000879169,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07423110003583133,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.058515100041404366,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07647819980047643,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11253080004826188,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11183109995909035,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07247420004568994,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11701010004617274,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08264120016247034,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05861069983802736,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08864740002900362,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1398080000653863,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04078870010562241,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.049387099919840693,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04887709999457002,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08576599997468293,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0768049000762403,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05628899997100234,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06548310001380742,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06691090017557144,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07329050009138882,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11952029983513057,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1187177998945117,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08649849984794855,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07313139992766082,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06268529989756644,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07666880008764565,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09039100003428757,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06348620005883276,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.062327400082722306,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06191770010627806,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05336269992403686,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05284389993175864,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06039169989526272,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04454589984379709,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09522060002200305,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0626622000709176,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1049332998227328,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0706151002086699,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1085858999285847,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05876230006106198,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.046779099851846695,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05179150006733835,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.043300499906763434,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07287469995208085,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07667939993552864,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0737956000957638,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04264330002479255,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10893280012533069,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10445880005136132,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06232329993508756,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09436989994719625,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.082363500026986,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07437009993009269,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08732150006107986,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07128660008311272,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05598579999059439,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08958259993232787,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057207100093364716,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09831969998776913,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09136479999870062,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07054879982024431,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06727400003001094,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.047656500013545156,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04140929994173348,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06788130011409521,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06301059992983937,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10075179999694228,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10898940009064972,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05948299984447658,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0564667999278754,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08551120012998581,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05656889989040792,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08087769988924265,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.040947800036519766,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09699070011265576,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04881440009921789,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08361590001732111,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06076920009218156,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.046243400080129504,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.045940699987113476,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05996199999935925,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06862729997374117,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08075520000420511,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11979790008626878,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08207420003600419,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07960000005550683,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06840700004249811,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03718540002591908,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06186249991878867,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06364579987712204,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08445200021378696,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0624524001032114,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.057561400113627315,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07047130004502833,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06626300001516938,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08317180001176894,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06771060009486973,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06515830010175705,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0473968000151217,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.055284899892285466,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06776449992321432,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06759840017184615,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08394129993394017,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05451270006597042,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05992070003412664,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.045573299983516335,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10470020002685487,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.038701399927958846,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06329660001210868,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05632810015231371,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07924650004133582,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03860279987566173,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03754550009034574,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08548430004157126,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06903709983453155,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05726310005411506,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0673609001096338,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.056726899929344654,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0960429001133889,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03613739996217191,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0863582999445498,
+    "detail": {}
+   }
+  ],
+  "renamed_layers": [
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10187530005350709,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1011370001360774,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09226619987748563,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08428569999523461,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06973410001955926,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.064649400068447,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.12317130016162992,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.13700120011344552,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08613119996152818,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.045425500022247434,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1016438000369817,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08358129998669028,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.054435000056400895,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0862726999912411,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10236310004256666,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0784841999411583,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.10485909995622933,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09395389980636537,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0543573999311775,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10863999999128282,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10189069993793964,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06153359985910356,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08614129992201924,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.1796358001884073,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06012860010378063,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06484690005891025,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 9,
+    "seconds": 0.14203430013731122,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09471640014089644,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.06902680010534823,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08114069979637861,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07156500010751188,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.19915020000189543,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07742990017868578,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0877936000470072,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05970659991726279,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06645009992644191,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05779010010883212,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08750499994494021,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.03971450007520616,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.10743500012904406,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05648050014860928,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05703839985653758,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10691039985977113,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08977259998209774,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10691770003177226,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07412529992870986,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.1202270002104342,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08317520003765821,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08112440002150834,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06089109997265041,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.11259180004708469,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09539390006102622,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11589150014333427,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1022241001483053,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06112820003181696,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.058870499953627586,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11315359990112484,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12443069997243583,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06451719999313354,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.059609899995848536,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06178000010550022,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07531809993088245,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09812520002014935,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09425059985369444,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1146619999781251,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.0759141999296844,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.044708099914714694,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.082636300008744,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.07379189995117486,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.061902200104668736,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07832570001482964,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08077450003474951,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07304880023002625,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09772210009396076,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.15318899997510016,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.15336310002021492,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.20300249988213181,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08283379999920726,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.07219870015978813,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10969900013878942,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11708009988069534,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1021424001082778,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.13115929998457432,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09285839996300638,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.13104140013456345,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10759659996256232,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11713999998755753,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05922870012000203,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.047914199996739626,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09542139992117882,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.0716283000074327,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08615680015645921,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.13082580012269318,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04861319996416569,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08002209989354014,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.07784239994361997,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.1462179000955075,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11699400003999472,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.12797609996050596,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.17486219992861152,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.197090599918738,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08596840011887252,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09108849987387657,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.15239279996603727,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08680599997751415,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06440640008077025,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07704050000756979,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.17219870002008975,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.1443965001963079,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04498620005324483,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1404121001251042,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06887250021100044,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08301550010219216,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07473969995044172,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09603490005247295,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.056176000041887164,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.13763049989938736,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04860039986670017,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.19295489997603,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06008760002441704,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08317759982310236,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 8,
+    "seconds": 0.10244569997303188,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10889780009165406,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06504489993676543,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.10309600015170872,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12906789989210665,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06410459987819195,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.07542659994214773,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 8,
+    "seconds": 0.09589130012318492,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.08990280004218221,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06674799998290837,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.19818429998122156,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09365139994770288,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07999820006079972,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.16252409992739558,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.1098156999796629,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07027440005913377,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.17662100004963577,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.07622080016881227,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11809429991990328,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07633329997770488,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07967470004223287,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06550589995458722,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12641880009323359,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10500529990531504,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08557859994471073,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.14691340015269816,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05885650007985532,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.0842643000651151,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04965920001268387,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06574430014006793,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11294849985279143,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1191401001997292,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08547759987413883,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0686242999508977,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07582129980437458,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09887890005484223,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08998829987831414,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 10,
+    "seconds": 0.11948550003580749,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06742669991217554,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08594430005177855,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0852727999445051,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09733769996091723,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.156197999836877,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09808099991641939,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10577029990963638,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10499859997071326,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0987627999857068,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.17824359983205795,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05097169987857342,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1500683999620378,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.1341813998296857,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06825329991988838,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1092737999279052,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.06414250005036592,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07268729992210865,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07867419999092817,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.048259299946948886,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 11,
+    "seconds": 0.18307230016216636,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09927609981968999,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06275929999537766,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07295439997687936,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08817330002784729,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.11492339987307787,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09886659984476864,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04401950002647936,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.059860700042918324,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08251689979806542,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05213189986534417,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 11,
+    "seconds": 0.14490960002876818,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09147580014541745,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11481170007027686,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.2213468998670578,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.0815067000221461,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09576779999770224,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.06215849984437227,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.08614569995552301,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09065950009971857,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04870609985664487,
+    "detail": {}
+   },
+   {
+    "ok": true,
+    "failure": "",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08979859994724393,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.15131620015017688,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.09175500017590821,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05689899995923042,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.060984899988397956,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12663529999554157,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08760030008852482,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07564070005901158,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08499589981511235,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12541269999928772,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08400789997540414,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12686789990402758,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04597719991579652,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.0942476000636816,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06979560013860464,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.13149780011735857,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09583280002698302,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.15153550007380545,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09023440000601113,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.19321330008096993,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07401979994028807,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.0987924998626113,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11918639997020364,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04044530005194247,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.207298600114882,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12191759981215,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08682570001110435,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0956687000580132,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.040243599796667695,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.044737100135535,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05670870002359152,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 7,
+    "seconds": 0.10481239994987845,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.08912330004386604,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.09383219992741942,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.08246319997124374,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06751600001007318,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08531510015018284,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.14456530008465052,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0424643000587821,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.048440600046887994,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06154439994134009,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08144319988787174,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.16605790005996823,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0755131000187248,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06718869996257126,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09554709983058274,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.16597700002603233,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10525160003453493,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10078130010515451,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.07321209996007383,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.14196999999694526,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05780780012719333,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.17564969998784363,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07763359998352826,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05058050015941262,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.06533059990033507,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.08126220013946295,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.12079159985296428,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08289649989455938,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.21374989999458194,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.07422710000537336,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.06669740006327629,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.10170449991710484,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.05632549989968538,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.05186009989120066,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08308649994432926,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04253669991157949,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.0554583000484854,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.1661745999008417,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08358859992586076,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.09581580013036728,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04878069995902479,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07512129982933402,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08283019997179508,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06468730000779033,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.03726130002178252,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.0840765000320971,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.04176830011419952,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.04938809992745519,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.11513469996862113,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.12149109994061291,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.11289500002749264,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.06519680004566908,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.0571318999864161,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.08089260011911392,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.05001719994470477,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.05889240000396967,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07447870005853474,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.07828589994460344,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.11874109995551407,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.10328630008734763,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.056905899895355105,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "opening_type",
+    "max_err_mm": 0.0,
+    "questions": 4,
+    "seconds": 0.05547829996794462,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.16021339991129935,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.07045200001448393,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.09851269982755184,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 2,
+    "seconds": 0.08585790009237826,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "no_model",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.13105059997178614,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "floor_count",
+    "max_err_mm": 0.0,
+    "questions": 5,
+    "seconds": 0.10546810016967356,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 3,
+    "seconds": 0.058760999934747815,
+    "detail": {}
+   },
+   {
+    "ok": false,
+    "failure": "element_count",
+    "max_err_mm": 0.0,
+    "questions": 6,
+    "seconds": 0.08494799979962409,
+    "detail": {}
+   }
+  ]
+ }
+}

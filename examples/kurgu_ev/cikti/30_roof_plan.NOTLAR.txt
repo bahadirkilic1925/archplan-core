@@ -1,0 +1,4 @@
+ÇATI PLANI — modelden (Bina v3 Cati.yuzeyler), DXF okunmadı
+mahya 1 · kalça 4 · dere 0 · saçak kenarı 4 · teras 1 · eğim oku 4
+mahya kotu 8.13 m · saçak kotu 6.45 m (= en üst kat tavanı)
+mertek ızgarası, baca deliği, iniş borusu, aks balonları, ölçülendirme: bu sürümün kapsamı dışı (bilerek)

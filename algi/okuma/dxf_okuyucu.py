@@ -30,6 +30,7 @@ import ezdxf
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
+from bina.geometri.hizalama import kolon_capasi
 from bina.sema import Soru
 
 WALL_MIN_ASPECT = 2.5
@@ -43,9 +44,21 @@ _EPS = 1e-6                              # drawing units. An opening as deep as 
                                          # rectangles (measured: benchmark rot_30, case 213). Growing the host by a negligible
                                          # epsilon makes the overlap test robust without changing any geometry.
 _UNITS_MM = {4: 1.0, 5: 10.0, 6: 1000.0}  # $INSUNITS: mm, cm, m
+# Face-line regularisation (issue R5). Parallel faces closer than this are ONE drafted line drawn with noise.
+# Must stay far below the smallest real offset between distinct lines (plaster 20-25 mm, frame 40 mm).
+FACE_CLUSTER_MM = 2.0
+AXIS_SNAP_DEG = 1.0                       # a rectangle within this of the storey's dominant axes is regularised
+TAG_WIDTH_AGREE_MM = 5.0                  # written opening width vs drawn width: agree -> the WRITTEN value is used
+                                          # (a written dimension outranks the drawing); disagree -> CONFLICT question
 _TAG = re.compile(r"^\s*([KP])\s*\d*\s+(\d+(?:[.,]\d+)?)\s*/\s*(\d+(?:[.,]\d+)?)\s*$", re.I)
 _AREA = re.compile(r"^\s*\d+(?:[.,]\d+)?\s*m(²|2)\s*$", re.I)
 _TITLE = re.compile(r"PLAN", re.I)
+
+# Name-based BASELINE (for the ablation benchmark only; the product never uses it). A reasonable dictionary of
+# Turkish / English / AIA layer prefixes, matched case-insensitively at the start of the layer name.
+NAME_BASELINE = {"wall": ("DUVAR", "DUV", "WALL", "A-WALL"), "column": ("KOLON", "COLUMN", "S-COL"),
+                 "opening": ("KAPI", "PENCERE", "DOOR", "WINDOW", "A-DOOR", "A-GLAZ"),
+                 "frame": ("CERCEVE", "ÇERÇEVE", "FRAME", "PAFTA", "BORDER")}
 
 
 @dataclass
@@ -55,6 +68,7 @@ class _Poly:
     kind: str = ""
     sides: tuple[float, float] = (0.0, 0.0)   # (short, long) of the minimum rotated rectangle
     angle: float = 0.0                         # direction of the long side, degrees [0, 180)
+    layer: str = ""
 
 
 @dataclass
@@ -104,7 +118,7 @@ def _collect(doc) -> tuple[list[_Poly], list[_Text]]:
             g = Polygon(pts)
             if g.is_valid and g.area > 0:
                 sides, ang = _rect_metrics(g)
-                polys.append(_Poly(pts, g, sides=sides, angle=ang))
+                polys.append(_Poly(pts, g, sides=sides, angle=ang, layer=str(e.dxf.layer)))
     return polys, texts
 
 
@@ -130,6 +144,66 @@ def _infer_unit(elongated: list[_Poly], insunits: int, sorular: list[Soru]) -> f
     return None
 
 
+def _regularize(own: list[_Poly], mm: float) -> int:
+    """Snap rectangles of one storey onto shared face lines. Returns the number of polygons changed.
+
+    1. dominant direction = circular mean (mod 90 deg) of wall angles, weighted by length^2;
+    2. each quadrilateral within AXIS_SNAP_DEG of those axes is expressed in that frame, and each of its four
+       faces is fitted as the mean of the two vertex coordinates on that face;
+    3. parallel faces of ALL elements in the storey are clustered (single linkage, gap <= FACE_CLUSTER_MM) and
+       replaced by the cluster mean. A wall's outer face and the outer face of the window in it are one line.
+    Clean drawings are unchanged (the mean of identical values is the value itself)."""
+    walls = [p for p in own if p.kind == "wall"]
+    if not walls:
+        return 0
+    # inverse-variance weights: a wall's angle noise scales with 1/length, so its weight with length^2
+    c = sum(math.cos(math.radians(4 * p.angle)) * p.sides[1] ** 2 for p in walls)
+    s_ = sum(math.sin(math.radians(4 * p.angle)) * p.sides[1] ** 2 for p in walls)
+    th = math.degrees(math.atan2(s_, c)) / 4.0
+    ct, st = math.cos(math.radians(th)), math.sin(math.radians(th))
+    to_l = lambda x, y: (x * ct + y * st, -x * st + y * ct)
+    to_w = lambda u, v: (u * ct - v * st, u * st + v * ct)
+    rects = []
+    for p in own:
+        if len(p.pts) != 4:
+            continue
+        d = (p.angle - th) % 90.0
+        if min(d, 90.0 - d) > AXIS_SNAP_DEG:
+            continue
+        L = [to_l(x, y) for x, y in p.pts]
+        us, vs = sorted(q[0] for q in L), sorted(q[1] for q in L)
+        faces = {"u0": (us[0] + us[1]) / 2, "u1": (us[2] + us[3]) / 2, "v0": (vs[0] + vs[1]) / 2, "v1": (vs[2] + vs[3]) / 2}
+        rects.append((p, faces))
+    tol = FACE_CLUSTER_MM / mm
+    for axis in ("u", "v"):
+        vals = sorted((f[k], i, k) for i, (_, f) in enumerate(rects) for k in (axis + "0", axis + "1"))
+        groups, cur = [], []
+        for v, i, k in vals:
+            if cur and v - cur[-1][0] > tol:
+                groups.append(cur); cur = []
+            cur.append((v, i, k))
+        if cur:
+            groups.append(cur)
+        for g in groups:
+            m = sum(v for v, _, _ in g) / len(g)
+            for _, i, k in g:
+                rects[i][1][k] = m
+    changed = 0
+    for p, f in rects:
+        new = [to_w(f["u0"], f["v0"]), to_w(f["u1"], f["v0"]), to_w(f["u1"], f["v1"]), to_w(f["u0"], f["v1"])]
+        if max(math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(new, _match_order(p.pts, new))) > 1e-9:
+            changed += 1
+        p.pts = new
+        p.geom = Polygon(new)
+        p.sides, p.angle = _rect_metrics(p.geom)
+    return changed
+
+
+def _match_order(old, new):
+    """Old vertices reordered to their nearest new vertex (only to decide whether a polygon moved)."""
+    return [min(old, key=lambda q: math.hypot(q[0] - n[0], q[1] - n[1])) for n in new]
+
+
 def _floor_no(title: str) -> int | None:
     t = title.upper()
     if "ZEMİN" in t or "ZEMIN" in t:
@@ -148,12 +222,39 @@ def _quad_lines(p: _Poly) -> list[list[float]]:
     return [[a[0], a[1], b[0], b[1]] for a, b in edges[:2]]
 
 
-def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
+def _classify_by_name(polys: list[_Poly]) -> None:
+    for p in polys:
+        up = p.layer.upper()
+        for kind, prefixes in NAME_BASELINE.items():
+            if any(up.startswith(x) for x in prefixes):
+                p.kind = kind
+                break
+
+
+def oku(yol: str | Path, denizlik_m: float | None = None, siniflama: str = "geometri") -> ReadResult:
     """Read a draft plan. `denizlik_m`: DECLARED window sill height (architect decision, e.g. from proje.yaml).
-    Without it, sills are not invented: windows sit at floor level, marked GEÇİCİ, with one question each."""
+    Without it, sills are not invented: windows sit at floor level, marked GEÇİCİ, with one question each.
+    `siniflama`: "geometri" (the product) or "katman" (name-based baseline, used only to measure the difference)."""
     doc = ezdxf.readfile(str(yol))
     sorular: list[Soru] = []
     polys, texts = _collect(doc)
+    if siniflama == "katman":
+        return _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name=True)
+    return _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name=False)
+
+
+def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> ReadResult:
+    yol = getattr(doc, "filename", None) or "plan"
+    if by_name:
+        _classify_by_name(polys)
+        frames = [p for p in polys if p.kind == "frame"]
+        elongated = [p for p in polys if p.kind in ("wall", "opening")]
+        mm = _infer_unit(elongated, int(doc.header.get("$INSUNITS", 0)), sorular)
+        if mm is None:
+            return ReadResult({"birim_metre": None, "kat": [], "pafta": []}, sorular)
+        rest = [p for p in polys if p.kind != "frame"]
+        unknown = [p for p in rest if not p.kind]
+        return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)
 
     # 1) frames: polygons that fully contain >= 3 polygons, among them elongated ones running in at least two
     #    directions. (A wall also contains polygons — its openings — but those are all parallel to it.)
@@ -187,7 +288,10 @@ def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
                 and p.sides[1] * mm <= COLUMN_MAX_SIDE_MM:
             p.kind = "column"
     unknown = [p for p in rest if not p.kind]
+    return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)
 
+
+def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m) -> ReadResult:
     if not frames:
         sorular.append(Soru(nerede="çizim", ne="pafta", ayrinti="kat planı çerçevesi bulunamadı; tüm çizim tek kat sayıldı"))
         allg = unary_union([p.geom for p in polys]).envelope
@@ -195,8 +299,10 @@ def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
 
     katlar, paftalar = [], []
     used_nos: set[int] = set()
+    n_regularized = 0
     for fi, fr in enumerate(sorted(frames, key=lambda f: f.geom.bounds[0])):
         own = [p for p in polys if p.kind in ("wall", "opening", "column") and fr.geom.contains(p.geom.centroid)]
+        n_regularized += _regularize(own, mm)
         ftexts = [t for t in texts if fr.geom.contains(Point(t.x, t.y))]
         walls = [p for p in own if p.kind == "wall"]
         if not walls:
@@ -246,7 +352,15 @@ def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
                 _, m = tags[o_tag[oi]]
                 cins = "kapi" if m.group(1).upper() == "K" else "pencere"
                 h_mm = float(m.group(3).replace(",", ".")) * 10.0
+                w_mm = float(m.group(2).replace(",", ".")) * 10.0
                 b["yukseklik_cm"] = {"deger": h_mm / mm}
+                drawn_mm = o.sides[1] * mm
+                if abs(drawn_mm - w_mm) <= TAG_WIDTH_AGREE_MM:   # two channels agree: written value wins
+                    b["genislik_cm"] = w_mm / mm
+                    b["genislik_kaynak"] = "etiket+geometri"
+                else:
+                    sorular.append(Soru(nerede=f"{kid}:{b['kimlik']}", ne="doğrama genişliği ÇELİŞKİ",
+                                        ayrinti=f"etiket {w_mm:.0f} mm, çizim {drawn_mm:.1f} mm; çizim kullanıldı (GEÇİCİ)"))
                 b["dograma_cinsi"] = {"deger": cins}
                 if cins == "pencere" and denizlik_m is not None:
                     b["denizlik_cm"] = {"deger": denizlik_m * 1000.0 / mm, "kaynak": "beyan"}
@@ -283,23 +397,34 @@ def oku(yol: str | Path, denizlik_m: float | None = None) -> ReadResult:
         x0, y0, x1, y1 = fr.geom.bounds
         paftalar.append({"ad": {"deger": title}, "kat_no": {"deger": no}, "kutu": [x0, y0, x1, y1]})
 
-    # storey alignment: bounding-box centre of the wall union, relative to the lowest floor.
-    # This is an ASSUMPTION (column-anchor alignment is on the roadmap) -> question for every upper floor.
+    # storey alignment (issue R4): column anchors first — columns continue between storeys, so the translation that
+    # stacks >= 3 columns within 1 mm is the alignment (source: column trace, no question). Without it, fall back to
+    # the centre of the wall envelope, which is an ASSUMPTION -> a question for that storey.
     if katlar:
         ref = min(katlar, key=lambda k: (k["kat_no"] is None, k["kat_no"] or 0))
         rx0, ry0, rx1, ry1 = ref["oteleme"]["_bbox"]
         rcx, rcy = (rx0 + rx1) / 2, (ry0 + ry1) / 2
+        ref_cols = [tuple(c["merkez"]) for c in ref["kolon"]]
         for k in katlar:
             x0, y0, x1, y1 = k["oteleme"].pop("_bbox")
+            if k is ref:
+                k["oteleme"]["deger"] = [-rx0, -ry0]
+                continue
+            anchor = kolon_capasi(ref_cols, [tuple(c["merkez"]) for c in k["kolon"]], tol=1.0 / mm)
+            if anchor is not None:
+                (tx, ty), n = anchor
+                k["oteleme"]["deger"] = [tx - rx0, ty - ry0]
+                k["oteleme"]["kaynak"] = f"kolon izi ({n} kolon)"
+                continue
             cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
             k["oteleme"]["deger"] = [-rx0 - (cx - rcx), -ry0 - (cy - rcy)]
-            if k is not ref:
-                sorular.append(Soru(nerede=k["pafta_adi"] or k["kimlik_on"], ne="kat hizalaması",
-                                    ayrinti="katlar duvar zarfının merkezinden hizalandı (GEÇİCİ); kolon çapası yol haritasında"))
+            sorular.append(Soru(nerede=k["pafta_adi"] or k["kimlik_on"], ne="kat hizalaması",
+                                ayrinti="kolon çapası bulunamadı (< 3 kolon 1 mm içinde üst üste gelmiyor); katlar duvar "
+                                        "zarfının merkezinden hizalandı (GEÇİCİ)"))
 
     rapor = {"cokgen": len(polys), "cerceve": len(frames), "duvar": sum(p.kind == "wall" for p in polys),
              "bosluk": sum(p.kind == "opening" for p in polys), "kolon": sum(p.kind == "column" for p in polys),
-             "siniflanamayan": len(unknown), "mm_birim": mm}
+             "siniflanamayan": len(unknown), "mm_birim": mm, "duzeltilen_cokgen": n_regularized}
     if unknown:
         sorular.append(Soru(nerede="çizim", ne="sınıflanamayan geometri",
                             ayrinti=f"{len(unknown)} kapalı çokgen duvar/boşluk/kolon/çerçeve sınıfına girmedi (elenmedi, raporlandı)"))

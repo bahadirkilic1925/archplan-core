@@ -36,6 +36,11 @@
 <div class="panel">
   <h1 id="title">archplan model</h1>
   <p class="sub">Building model read from a draft DXF. Drag to orbit · scroll to zoom</p>
+  <fieldset><legend>Model</legend>
+    <select id="pick" style="width:100%;padding:5px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink)">
+      <option value="kurgu-ev.json">Fictional two-storey house</option>
+      <option value="demo-T.json">Synthetic T-plan, 3 storeys</option>
+    </select></fieldset>
   <fieldset><legend>Colour by</legend>
     <div class="seg"><button data-mode="type" class="on">Element type</button><button data-mode="conf">Confidence</button></div>
     <div class="legend" id="legend"><span><i class="dot" style="background:var(--ok)"></i>verified</span>
@@ -188,8 +193,15 @@ function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.
 addEventListener("resize", resize); resize();
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 
-fetch("model.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(load)
-  .catch(() => { document.getElementById("stats").textContent = "Open via a web server (python -m http.server) or load a model.json below."; });
+function fetchModel(name) {
+  fetch(name).then(r => { if (!r.ok) throw 0; return r.json(); }).then(load)
+    .catch(() => { document.getElementById("stats").textContent = "Open via a web server (python -m http.server) or load a model.json below."; });
+}
+const pick = document.getElementById("pick");
+const want = new URLSearchParams(location.search).get("m");
+if (want && [...pick.options].some(o => o.value === want)) pick.value = want;
+pick.onchange = () => fetchModel(pick.value);
+fetchModel(pick.value);
 </script>
 </body>
 </html>
