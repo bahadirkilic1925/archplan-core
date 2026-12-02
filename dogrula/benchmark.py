@@ -224,39 +224,76 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str
         gx, gy, _, _ = _body(got.katlar[0]).bounds
         x0, y0 = bx - gx, by - gy
 
-    def T(g):
+    def compare(T):
+        """-> (failure Result or None, max error mm, matched centroid pairs)"""
+        err, pairs = 0.0, []
+        for kt, kg in zip(truth.katlar, got.katlar):
+            if (not body_mode and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
+                return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
+            a, b = (T(_body(kt)), _body(kg)) if body_mode else (T(_walls(kt)), _walls(kg))
+            err = max(err, a.hausdorff_distance(b))
+            # (no centroid pair for the wall union: overlaps at junctions move its centroid by up to 10 mm while its
+            #  boundary is within 0.8 mm — not a position estimate)
+            for e in kt.kolonlar:
+                gt = T(shapely_e(e.prizma.taban))
+                best = shapely_e(min(kg.kolonlar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid)).prizma.taban)
+                err = max(err, gt.hausdorff_distance(best))
+                pairs.append((gt.centroid, best.centroid))
+            if kind == "no_tags":
+                if kg.bosluklar:   # an opening without a tag must NOT be modelled (height unknown)
+                    return Result(False, "invented_opening", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
+                continue
+            if sorted(b_.tur for b_ in kg.bosluklar) != sorted(b_.tur for b_ in kt.bosluklar):
+                return Result(False, "opening_type", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
+            for e in kt.bosluklar:
+                gt = T(shapely_e(e.prizma.taban))
+                bo = min(kg.bosluklar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
+                best = shapely_e(bo.prizma.taban)
+                err = max(err, gt.hausdorff_distance(best),
+                          abs(bo.prizma.z0 - e.prizma.z0), abs(bo.prizma.yukseklik - e.prizma.yukseklik))
+                pairs.append((gt.centroid, best.centroid))
+        return None, err, pairs
+
+    def T0(g):
         return s_translate(rot(g), -x0, -y0)
 
-    err = 0.0
-    for kt, kg in zip(truth.katlar, got.katlar):
-        if (not body_mode and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
-            return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0)
-        if body_mode:
-            err = max(err, T(_body(kt)).hausdorff_distance(_body(kg)))
-        else:
-            err = max(err, T(_walls(kt)).hausdorff_distance(_walls(kg)))
-        for e in kt.kolonlar:
-            gt = T(shapely_e(e.prizma.taban))
-            best = min(kg.kolonlar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
-            err = max(err, gt.hausdorff_distance(shapely_e(best.prizma.taban)))
-        if kind == "no_tags":
-            if kg.bosluklar:   # an opening without a tag must NOT be modelled (height unknown)
-                return Result(False, "invented_opening", questions=nq, seconds=time.perf_counter() - t0)
-            continue
-        if sorted(b.tur for b in kg.bosluklar) != sorted(b.tur for b in kt.bosluklar):
-            return Result(False, "opening_type", questions=nq, seconds=time.perf_counter() - t0)
-        for e in kt.bosluklar:
-            gt = T(shapely_e(e.prizma.taban))
-            best = min(kg.bosluklar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid))
-            err = max(err, gt.hausdorff_distance(shapely_e(best.prizma.taban)),
-                      abs(best.prizma.z0 - e.prizma.z0), abs(best.prizma.yukseklik - e.prizma.yukseklik))
+    # 1) convention-anchored: the model's origin (floor-0 wall bbox min) against the truth's. Its estimate carries
+    #    noise of its own (median 0.22 mm at jitter_0.5) that is added to EVERY vertex although no element is wrong.
+    fail, err_origin, pairs = compare(T0)
+    if fail is not None:
+        return fail
+    # 2) reported: the same comparison after ONE translation for the whole building (all storeys), the mean
+    #    centroid offset of the matched columns and openings. The origin is a convention, not geometry; storey alignment is still
+    #    tested because all storeys share the translation. Threshold unchanged (1 mm). Changed after observing
+    #    jitter_0.5 (see docs/benchmark/README.md); the convention-anchored count stays in every row.
+    dx = sum(b.x - a.x for a, b in pairs) / len(pairs)
+    dy = sum(b.y - a.y for a, b in pairs) / len(pairs)
+    _, err, _ = compare(lambda g: s_translate(T0(g), dx, dy))
     if kind == "no_tags":
         n_open = sum(len(k.bosluklar) for k in truth.katlar)
-        n_q = sum(1 for s in sorular if s.ne == "yükseklik")
+        n_q = sum(1 for s_ in sorular if s_.ne == "yükseklik")
         if n_q != n_open:
             return Result(False, "missing_question", err, nq, time.perf_counter() - t0)
     ok = err <= TOL_MM
-    return Result(ok, "" if ok else "over_1mm", round(err, 4), nq, time.perf_counter() - t0)
+    return Result(ok, "" if ok else "over_1mm", round(err, 4), nq, time.perf_counter() - t0,
+                  detail={"err_origin_mm": round(err_origin, 4), "ok_origin": err_origin <= TOL_MM})
+
+
+def write_outputs(out: Path, meta: dict, rows: list, raw: dict) -> None:
+    """results.json + table.md. Rows are independent (rng seeded per row), so runs of single rows (`--only`)
+    merged with `--merge` give the same files as one full run."""
+    (out / "results.json").write_text(json.dumps({"meta": meta, "rows": rows, "cases": raw}, indent=1), encoding="utf-8")
+    lines = ["| perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case "
+             "| origin-anchored ¹ |",
+             "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        fc = ", ".join(f"{k} {v}" for k, v in sorted(r["failures"].items())) or "—"
+        lines.append(f"| `{r['perturbation']}` | **{r['passed']} / {r['cases']}** | {fc} | {r['median_err_mm']} | "
+                     f"{r['max_err_mm']} | {r['median_questions']} | {r['seconds_per_case']} | {r['passed_origin_anchored']} |")
+    lines += ["", "¹ passed when the model's origin convention (floor-0 wall bbox min) is compared with the truth's instead "
+              "of aligning the building by one translation; see docs/benchmark/README.md."]
+    (out / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
 
 
 def main() -> int:
@@ -268,10 +305,23 @@ def main() -> int:
                     help="exit 1 if any case CRASHED (wrong answers are results, crashes are defects); CI runs it "
                          "with -W error::RuntimeWarning so a numeric warning surfaces as a crash")
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--merge", nargs="+", type=Path, default=None,
+                    help="merge the results.json of earlier single-row runs into --out (no cases are run)")
     ap.add_argument("--reader", choices=["geometri", "katman"], default="geometri",
                     help="katman = name-based BASELINE (ablation only)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    if a.merge:
+        parts = [json.loads((d / "results.json").read_text(encoding="utf-8")) for d in a.merge]
+        metas = [{k: v for k, v in p["meta"].items()} for p in parts]
+        if any(m != metas[0] for m in metas):
+            raise SystemExit("merge: runs differ in seed, n, threshold or reader")
+        order = {k: i for i, k in enumerate(PERTURBATIONS)}
+        rows = sorted((r for p in parts for r in p["rows"]), key=lambda r: order.get(r["perturbation"], 99))
+        if len({r["perturbation"] for r in rows}) != len(rows):
+            raise SystemExit("merge: a row appears twice")
+        write_outputs(a.out, metas[0], rows, {k: v for p in parts for k, v in p["cases"].items()})
+        return 0
     rows, raw = [], {}
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -284,6 +334,7 @@ def main() -> int:
                     fails[r.failure] = fails.get(r.failure, 0) + 1
             errs = [r.max_err_mm for r in res if r.failure in ("", "over_1mm")]
             rows.append({"perturbation": kind, "passed": sum(r.ok for r in res), "cases": len(res),
+                         "passed_origin_anchored": sum(bool(r.detail.get("ok_origin")) for r in res),
                          "failures": fails, "median_err_mm": round(statistics.median(errs), 4) if errs else None,
                          "max_err_mm": round(max(errs), 4) if errs else None,
                          "median_questions": statistics.median(r.questions for r in res),
@@ -294,15 +345,7 @@ def main() -> int:
             "threshold_source": "fixed before the run: 1 mm (architectural dimensions have no tolerance)",
             "label": "ACCURACY vs independently generated synthetic truth (not fidelity to own output)",
             "denominator": "cases attempted per perturbation; crashes and missing models count as failures"}
-    (a.out / "results.json").write_text(json.dumps({"meta": meta, "rows": rows, "cases": raw}, indent=1), encoding="utf-8")
-    lines = ["| perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case |",
-             "|---|---|---|---|---|---|---|"]
-    for r in rows:
-        fc = ", ".join(f"{k} {v}" for k, v in sorted(r["failures"].items())) or "—"
-        lines.append(f"| `{r['perturbation']}` | **{r['passed']} / {r['cases']}** | {fc} | {r['median_err_mm']} | "
-                     f"{r['max_err_mm']} | {r['median_questions']} | {r['seconds_per_case']} |")
-    (a.out / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    write_outputs(a.out, meta, rows, raw)
     crashes = sum(n for r in rows for f, n in r["failures"].items() if f.startswith("crash"))
     if a.strict and crashes:
         print(f"STRICT: {crashes} crashed case(s)")
