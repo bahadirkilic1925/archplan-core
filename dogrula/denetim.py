@@ -138,7 +138,7 @@ def _storey_lines(plan_path: Path, hat_mm):
 
     ref_cols = columns(content[0])
     (ax, ay), (bx, by) = hat_mm
-    lines = []
+    lines, frames_t = [], []
     for (x0, y0, x1, y1), polys in zip(envs, content):
         anchor = kolon_capasi(ref_cols, columns(polys), tol=1.0 / unit) if polys is not content[0] else ((0.0, 0.0), 0)
         if anchor is not None:
@@ -149,12 +149,13 @@ def _storey_lines(plan_path: Path, hat_mm):
         def to_dwg(px, py, t=t):
             return (px / unit + rx0 - t[0], py / unit + ry0 - t[1])
         lines.append(LineString([to_dwg(ax, ay), to_dwg(bx, by)]))
-    return unit, content, doors, lines, [elongated(c) for c in content]
+        frames_t.append((rx0 - t[0], ry0 - t[1]))   # drawing = model / unit + this
+    return unit, content, doors, lines, [elongated(c) for c in content], frames_t
 
 
 def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[float, float]]) -> list[list[tuple[float, float]]]:
     """Solid intervals (mm along the line) per storey, line given in model coordinates (mm)."""
-    unit, content, doors, lines, _ = _storey_lines(plan_path, hat_mm)
+    unit, content, doors, lines, _, _ = _storey_lines(plan_path, hat_mm)
     out = []
     for line, polys, drs in zip(lines, content, doors):
         iv = []
@@ -265,7 +266,7 @@ def _plan_openings(plan_path: Path, content, unit):
 def plan_facade_openings(plan_path: Path, hat_mm, stil: dict) -> tuple[list[list[tuple[float, float]]], float]:
     """-> (visible opening intervals per storey, mm along the line; the wall envelope's min u over all storeys)."""
     import math
-    unit, content, _, lines, walls = _storey_lines(plan_path, hat_mm)
+    unit, content, _, lines, walls, _ = _storey_lines(plan_path, hat_mm)
     openings = _plan_openings(plan_path, content, unit)
     hide = float(stil["gorunus"]["ortulme_orani"])
     edge = float(stil["gorunus"]["kenar_gorunum_orani"])
@@ -361,4 +362,47 @@ def gorunus_denetle(plan_path: Path, elev_path: Path, hat_mm, storey_bands_mm, s
             res.problems.append(f"storey {i}: plan {len(p)} visible openings, elevation {len(e)}")
         res.max_dev_mm = max(res.max_dev_mm, band["max_dev_mm"])
         res.bands.append(band)
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# V2 · Roof-plan audit: the eaves outline in the roof-plan FILE against the raw plan's top-storey outline offset by
+# the DECLARED eaves width (mitre corners), at 1 mm. The top storey is the last floor frame of the plan; its outline
+# is the exterior of the union of every closed polygon in that frame (no classification).
+# ---------------------------------------------------------------------------------------------------------------
+def cati_denetle(plan_path: Path, roof_path: Path, sacak_mm: float, stil: dict, tol_mm: float = 1.0) -> AuditResult:
+    from shapely.affinity import scale, translate
+    unit, content, _, _, _, frames_t = _storey_lines(plan_path, ((0.0, 0.0), (1.0, 0.0)))
+    res = AuditResult(ok=True, max_dev_mm=0.0)
+    # the outline rules are DECLARATIONS shared with the model (kurallar/degismez.yaml): closing, opening, Douglas-Peucker.
+    # They decide what "the outline" is (doors stay open, column corners are not eaves corners); the audit applies them
+    # to the RAW plan itself, so what is tested is the roof generation (offset, mitre corners, frame), not the reader.
+    import yaml
+    rules = yaml.safe_load((Path(__file__).resolve().parents[1] / "kurallar" / "degismez.yaml").read_text(encoding="utf-8"))["dis_hat"]
+    k, a, dp = (float(rules[x]) / unit for x in ("kapatma_mm", "acma_mm", "sadelestirme_mm"))
+    mit = dict(join_style=2, mitre_limit=10.0)
+    top = unary_union(content[-1]).buffer(k, **mit).buffer(-k, **mit)
+    outline = Polygon(max(getattr(top, "geoms", [top]), key=lambda g: g.area).exterior)
+    if a > 0:
+        op = outline.buffer(-a, **mit).buffer(a, **mit)
+        outline = Polygon(max(getattr(op, "geoms", [op]), key=lambda g: g.area).exterior)
+    outline = outline.simplify(dp, preserve_topology=True)
+    expected = outline.buffer(sacak_mm / unit, join_style=2, mitre_limit=10.0) if sacak_mm > 0 else outline
+    ox, oy = frames_t[-1]
+    expected = scale(translate(expected, -ox, -oy), unit, unit, origin=(0, 0))       # -> model mm
+    doc = ezdxf.readfile(str(roof_path))
+    runit = _UNITS_MM.get(int(doc.header.get("$INSUNITS", 0)), 10.0)
+    layer = katman(stil, "cati_plani", "oluk")[0]
+    eaves = [scale(g, runit, runit, origin=(0, 0)) for lay, g in _closed_polys(doc.modelspace()) if lay == layer]
+    if not eaves:
+        res.ok = False
+        res.problems.append("roof plan has no eaves outline")
+        return res
+    drawn = unary_union(eaves)
+    d = drawn.exterior.hausdorff_distance(expected.exterior) if drawn.geom_type == "Polygon" else float("inf")
+    res.max_dev_mm = round(d, 3)
+    res.bands.append({"storey": len(content) - 1, "eaves_mm": sacak_mm, "hausdorff_mm": res.max_dev_mm})
+    if d > tol_mm:
+        res.ok = False
+        res.problems.append(f"eaves outline {d:.1f} mm from the plan outline offset by {sacak_mm:.0f} mm")
     return res

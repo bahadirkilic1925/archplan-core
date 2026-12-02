@@ -59,7 +59,7 @@ pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
 archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
-pytest                                            # 228 tests
+pytest                                            # 248 tests
 ```
 
 `out/` then holds the draft plan, two sections, four elevations, the roof plan, an IFC 4.3 model, a door/window
@@ -118,6 +118,7 @@ reader or the generators.
 | Wall and column union: one body per storey, exactly one hole per room (examples) | `tests/test_birlesme.py` |
 | Independent audit: section vs raw plan at 1 mm, through doors too; fails on a 5 mm shift, a deleted wall, a plan without units | `tests/test_denetim.py` |
 | Elevation audit: openings on each facade FILE vs the raw plan at 1 mm, with the audit's own visibility rule (ray casting from the viewer, the style's declared hiding ratios); passes on every demo shape incl. a setback; fails on a window 5 mm off, a deleted window, and hidden windows that are drawn | `tests/test_gorunus_denetim.py` |
+| Roof-plan audit: the eaves outline in the roof-plan FILE vs the raw plan's top storey offset by the declared eaves, 1 mm; fails on eaves 5 mm off, 5 mm too wide, or a roof on the wrong storey's outline (setback) | `tests/test_cati_denetim.py` |
 | Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider | `tests/test_olcu.py` |
 | CLI end to end (`archplan demo`, `archplan run`) | `tests/test_cli.py` |
 

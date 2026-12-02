@@ -150,5 +150,17 @@
    "max_dev_mm": 0.1,
    "problems": []
   }
+ },
+ "roof_plan": {
+  "ok": true,
+  "max_dev_mm": 0.331,
+  "bands": [
+   {
+    "storey": 1,
+    "eaves_mm": 600.0,
+    "hausdorff_mm": 0.331
+   }
+  ],
+  "problems": []
  }
 }

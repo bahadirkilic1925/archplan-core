@@ -27,7 +27,8 @@
   "elevation_on": "PASS (max 0.348 mm)",
   "elevation_arka": "PASS (max 0.33 mm)",
   "elevation_sag": "PASS (max 0.0 mm)",
-  "elevation_sol": "PASS (max 0.251 mm)"
+  "elevation_sol": "PASS (max 0.251 mm)",
+  "roof_plan": "PASS (max 0.441 mm)"
  },
  "dimension_audit": "PASS (46 dimensions in 6 drawings, max 0.2 mm)"
 }

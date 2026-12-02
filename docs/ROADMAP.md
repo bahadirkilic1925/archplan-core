@@ -68,9 +68,13 @@ wall envelope. Passes on all demo shapes (incl. a setback) and both examples; fa
 window and hidden windows that are drawn (`tests/test_gorunus_denetim.py`). Not covered: opening heights (the plan
 has no z; they come from tags), drafts whose walls are cut at openings (no enclosing polygon).
 
-**V2 · Roof-plan audit.** Eaves outline in the roof plan against the raw plan outline offset by the
-declared eaves.
-*Accept:* 1 mm agreement, and a mutation test.
+**V2 · Roof-plan audit.** *Done.* `cati_denetle` (dogrula/denetim.py): the eaves outline in the roof-plan file
+against the raw plan's top storey outline offset by the declared eaves (mitre), at 1 mm. What counts as the outline
+(closing 100 mm so doors stay open, opening 100 mm, Douglas-Peucker 30 mm) is a declaration in
+`kurallar/degismez.yaml`, shared with the model and applied by the audit to the raw plan. Without it the first run
+read 249 mm (column corners as eaves corners) and 4.3 m (sub-mm drafting slits split the top storey in two); both
+were the instrument. Passes on all demo shapes, 12 random buildings and both examples (max 0.44 mm); fails on
+eaves 5 mm off, 5 mm wider, and a roof on the ground floor's outline of a setback building.
 
 **V3 · Public-dataset benchmark.** Run the reader on a license-compatible public CAD floor-plan dataset.
 There is no 1 mm truth there, so report physical consistency (closed rooms, stacked storeys, openings in walls) with

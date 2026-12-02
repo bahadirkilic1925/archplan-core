@@ -38,6 +38,7 @@ archplan run examples/turev_ev/taslak.dxf --out examples/turev_ev/cikti \
 | Open questions | **0** |
 | Independent audit | section A **PASS** (max 0.21 mm) · section B **PASS** (max 0.28 mm) |
 | Elevation audit | openings on all four facades vs the raw plan: **PASS** (max 0.35 mm; the right facade has no openings, so it tests nothing) |
+| Roof-plan audit | eaves outline vs the raw top storey + declared 0.5 m eaves: **PASS** (max 0.44 mm) |
 | Dimension audit | **PASS**, 46 dimensions in 2 sections and 4 elevations (max 0.2 mm) |
 | Schedules | 11 door/window types, 44 openings, equal to the design; 24 rooms, net 286.76 m², gross 327.52 m² |
 | IFC 4.3 | 0 validation errors |

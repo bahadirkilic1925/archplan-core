@@ -10,7 +10,7 @@ from algi.okuma.dxf_okuyucu import oku
 from bina.geometri.prizma import Hat
 from bina.ifc_disa import dogrula as ifc_dogrula, ifc_yaz
 from bina.sema import Nokta2
-from dogrula.denetim import gorunus_denetle, kesit_denetle
+from dogrula.denetim import cati_denetle, gorunus_denetle, kesit_denetle
 from turet.cati_plani import cati_plani_dxf
 from turet.gorunus import bina_zarf, gorunus_dxf, gorunus_hat
 from turet.kesit import kesit_dxf
@@ -96,6 +96,12 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
         dims[f.stem] = {"ok": d.ok, "n": d.n, "max_dev_mm": d.max_dev_mm, "problems": d.problems}
     audit["dimensions"] = dims
     cati_plani_dxf(bina, stil, out / "30_roof_plan.dxf", hatlar=hatlar)
+    if bina.cati and bina.cati.yuzeyler:
+        try:   # V2: eaves outline in the roof-plan FILE vs raw top-storey outline + DECLARED eaves, 1 mm
+            a = cati_denetle(Path(plan), out / "30_roof_plan.dxf", float(proje["sacak_genisligi"]) * 1000.0, stil)
+            audit["roof_plan"] = {"ok": a.ok, "max_dev_mm": a.max_dev_mm, "bands": a.bands, "problems": a.problems}
+        except ValueError as e:
+            audit["roof_plan"] = {"ok": None, "skipped": str(e)}
     schedules = liste.write_csv(bina, out)
     liste.write_dxf(bina, out / "50_schedules.dxf")
     ifc = out / "40_model.ifc"
