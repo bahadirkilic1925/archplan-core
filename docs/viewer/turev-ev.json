@@ -1,0 +1,10772 @@
+{
+ "ir_surum": "3.0",
+ "ad": "turev-ev (adapted design)",
+ "birim": "mm",
+ "katlar": [
+  {
+   "no": 0,
+   "ad": "ZEMİN KAT PLANI",
+   "kot": 600.0,
+   "yukseklik": 3000.0,
+   "dis_hat": {
+    "dis": [
+     {
+      "x": -6.7,
+      "y": 108.7
+     },
+     {
+      "x": 102.0,
+      "y": 9008.0
+     },
+     {
+      "x": 9301.3,
+      "y": 8895.6
+     },
+     {
+      "x": 9192.6,
+      "y": -3.7
+     }
+    ],
+    "delikler": []
+   },
+   "duvarlar": [
+    {
+     "id": "kat0-duvar-K0.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 402.0,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G000"
+      ]
+     },
+     "kalinlik": 200.01759639056692,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 402.0,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G001"
+      ]
+     },
+     "kalinlik": 199.9892796759665,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4892.9,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": -0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G002"
+      ]
+     },
+     "kalinlik": 199.9892796758942,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4892.9,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": -0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.7
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G003"
+      ]
+     },
+     "kalinlik": 99.9350109546129,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.7
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.9
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G004"
+      ]
+     },
+     "kalinlik": 99.85621892797336,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.9
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.6,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.8
+        },
+        {
+         "x": 266.6,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G005"
+      ]
+     },
+     "kalinlik": 100.02225522021847,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.6,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.8
+        },
+        {
+         "x": 266.6,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 286.7,
+         "y": 7755.6
+        },
+        {
+         "x": 285.5,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G006"
+      ]
+     },
+     "kalinlik": 99.94038915986627,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 286.7,
+         "y": 7755.6
+        },
+        {
+         "x": 285.5,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3945.9
+        },
+        {
+         "x": 9040.8,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.3,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G007"
+      ]
+     },
+     "kalinlik": 199.96680155949755,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3945.9
+        },
+        {
+         "x": 9040.8,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.3,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.1,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G008"
+      ]
+     },
+     "kalinlik": 199.96680155949755,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.1,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G009"
+      ]
+     },
+     "kalinlik": 200.01301893713836,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.9
+        },
+        {
+         "x": 294.6,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.9,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G010"
+      ]
+     },
+     "kalinlik": 200.01301893720344,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.9
+        },
+        {
+         "x": 294.6,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.9,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.1
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G011"
+      ]
+     },
+     "kalinlik": 100.02602709948627,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.1
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.4,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G012"
+      ]
+     },
+     "kalinlik": 100.02602709955497,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.4,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G013"
+      ]
+     },
+     "kalinlik": 100.07728488958011,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat0-duvar-K0.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.3,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.4,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K0.G014"
+      ]
+     },
+     "kalinlik": 99.9866982260406,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.3,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.4,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    }
+   ],
+   "kolonlar": [
+    {
+     "id": "kat0-kolon-K0.KL00",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4994.3,
+         "y": 8348.2
+        },
+        {
+         "x": 5001.6,
+         "y": 8948.1
+        },
+        {
+         "x": 4701.6,
+         "y": 8951.8
+        },
+        {
+         "x": 4694.3,
+         "y": 8351.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL01",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 394.6,
+         "y": 8404.4
+        },
+        {
+         "x": 402.0,
+         "y": 9004.3
+        },
+        {
+         "x": 102.0,
+         "y": 9008.0
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL02",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9240.8,
+         "y": 3945.9
+        },
+        {
+         "x": 9248.1,
+         "y": 4546.0
+        },
+        {
+         "x": 8948.2,
+         "y": 4549.6
+        },
+        {
+         "x": 8940.9,
+         "y": 3949.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL03",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9301.3,
+         "y": 8895.6
+        },
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 8697.7,
+         "y": 8603.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL04",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 293.3,
+         "y": 105.0
+        },
+        {
+         "x": 300.0,
+         "y": 655.0
+        },
+        {
+         "x": -0.0,
+         "y": 658.6
+        },
+        {
+         "x": -6.7,
+         "y": 108.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL05",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4892.9,
+         "y": 48.9
+        },
+        {
+         "x": 4899.6,
+         "y": 598.8
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL06",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4941.2,
+         "y": 3998.5
+        },
+        {
+         "x": 4948.5,
+         "y": 4598.5
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL07",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9192.6,
+         "y": -3.7
+        },
+        {
+         "x": 9199.3,
+         "y": 546.3
+        },
+        {
+         "x": 8899.3,
+         "y": 549.9
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat0-kolon-K0.KL08",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 340.9,
+         "y": 4004.7
+        },
+        {
+         "x": 348.8,
+         "y": 4654.7
+        },
+        {
+         "x": 48.9,
+         "y": 4658.3
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    }
+   ],
+   "kirisler": [
+    {
+     "id": "kat0-kiris-K0.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 402.0,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4892.9,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": -0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.7
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.9
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.6,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.8
+        },
+        {
+         "x": 266.6,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 286.7,
+         "y": 7755.6
+        },
+        {
+         "x": 285.5,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3945.9
+        },
+        {
+         "x": 9040.8,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.3,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.1,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.9
+        },
+        {
+         "x": 294.6,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.9,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.1
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.4,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7740.9
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat0-kiris-K0.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.4,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.3,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.4,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 2980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "dosemeler": [
+    {
+     "id": "kat0-doseme",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": -6.7,
+         "y": 108.7
+        },
+        {
+         "x": 102.0,
+         "y": 9008.0
+        },
+        {
+         "x": 9301.3,
+         "y": 8895.6
+        },
+        {
+         "x": 9192.6,
+         "y": -3.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 480.0,
+      "yukseklik": 120.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "bosluklar": [
+    {
+     "id": "kat0-bosluk-K0.BS000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3695.5,
+         "y": 263.5
+        },
+        {
+         "x": 2095.6,
+         "y": 283.0
+        },
+        {
+         "x": 2093.1,
+         "y": 83.0
+        },
+        {
+         "x": 3693.0,
+         "y": 63.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS000"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G001"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7945.2,
+         "y": 211.6
+        },
+        {
+         "x": 6345.3,
+         "y": 231.1
+        },
+        {
+         "x": 6342.8,
+         "y": 31.2
+        },
+        {
+         "x": 7942.7,
+         "y": 11.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS001"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G002"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7851.5,
+         "y": 8913.4
+        },
+        {
+         "x": 6651.6,
+         "y": 8928.0
+        },
+        {
+         "x": 6649.1,
+         "y": 8728.0
+        },
+        {
+         "x": 7849.0,
+         "y": 8713.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 1500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS002"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat0-duvar-K0.G000"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4488.5,
+         "y": 4604.1
+        },
+        {
+         "x": 3588.5,
+         "y": 4615.1
+        },
+        {
+         "x": 3587.3,
+         "y": 4515.1
+        },
+        {
+         "x": 4487.3,
+         "y": 4504.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS003"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G003"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 254.6,
+         "y": 5125.8
+        },
+        {
+         "x": 266.3,
+         "y": 6085.7
+        },
+        {
+         "x": 66.3,
+         "y": 6088.2
+        },
+        {
+         "x": 54.6,
+         "y": 5128.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS004"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G010"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4551.8,
+         "y": 8953.6
+        },
+        {
+         "x": 3751.9,
+         "y": 8963.4
+        },
+        {
+         "x": 3749.4,
+         "y": 8763.4
+        },
+        {
+         "x": 4549.4,
+         "y": 8753.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 1500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS005"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat0-duvar-K0.G000"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.7,
+         "y": 4620.8
+        },
+        {
+         "x": 4759.4,
+         "y": 5490.8
+        },
+        {
+         "x": 4659.4,
+         "y": 5492.0
+        },
+        {
+         "x": 4648.7,
+         "y": 4622.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS006"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G012"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4762.1,
+         "y": 5710.8
+        },
+        {
+         "x": 4772.7,
+         "y": 6580.8
+        },
+        {
+         "x": 4672.7,
+         "y": 6582.0
+        },
+        {
+         "x": 4662.1,
+         "y": 5712.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS007"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G012"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2327.7,
+         "y": 6180.6
+        },
+        {
+         "x": 1567.7,
+         "y": 6189.9
+        },
+        {
+         "x": 1566.5,
+         "y": 6089.9
+        },
+        {
+         "x": 2326.5,
+         "y": 6080.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS008"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G005"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1297.8,
+         "y": 6193.2
+        },
+        {
+         "x": 527.8,
+         "y": 6202.6
+        },
+        {
+         "x": 526.6,
+         "y": 6102.6
+        },
+        {
+         "x": 1296.6,
+         "y": 6093.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS009"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat0-duvar-K0.G005"
+    },
+    {
+     "id": "kat0-bosluk-K0.BS010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2301.8,
+         "y": 8981.1
+        },
+        {
+         "x": 1701.8,
+         "y": 8988.4
+        },
+        {
+         "x": 1699.4,
+         "y": 8788.4
+        },
+        {
+         "x": 2299.4,
+         "y": 8781.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 1500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.BS010"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat0-duvar-K0.G000"
+    }
+   ],
+   "mahaller": [
+    {
+     "id": "K0.B00",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 8698.9,
+        "y": 8703.0
+       },
+       {
+        "x": 4999.2,
+        "y": 8748.1
+       },
+       {
+        "x": 4994.3,
+        "y": 8348.2
+       },
+       {
+        "x": 4794.3,
+        "y": 8350.7
+       },
+       {
+        "x": 4761.3,
+        "y": 5650.7
+       },
+       {
+        "x": 9061.0,
+        "y": 5598.2
+       },
+       {
+        "x": 9097.6,
+        "y": 8598.1
+       },
+       {
+        "x": 8697.7,
+        "y": 8603.0
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B00"
+      ]
+     }
+    },
+    {
+     "id": "K0.B01",
+     "ad": "SALON",
+     "sinir": {
+      "dis": [
+       {
+        "x": 8895.1,
+        "y": 200.0
+       },
+       {
+        "x": 8899.3,
+        "y": 549.9
+       },
+       {
+        "x": 8999.3,
+        "y": 548.7
+       },
+       {
+        "x": 9040.8,
+        "y": 3948.4
+       },
+       {
+        "x": 8940.9,
+        "y": 3949.6
+       },
+       {
+        "x": 8948.2,
+        "y": 4549.6
+       },
+       {
+        "x": 9048.2,
+        "y": 4548.4
+       },
+       {
+        "x": 9059.8,
+        "y": 5498.4
+       },
+       {
+        "x": 4760.1,
+        "y": 5550.9
+       },
+       {
+        "x": 4748.5,
+        "y": 4600.9
+       },
+       {
+        "x": 4948.5,
+        "y": 4598.5
+       },
+       {
+        "x": 4941.2,
+        "y": 3998.5
+       },
+       {
+        "x": 4741.2,
+        "y": 4000.9
+       },
+       {
+        "x": 4699.7,
+        "y": 601.2
+       },
+       {
+        "x": 4899.6,
+        "y": 598.8
+       },
+       {
+        "x": 4895.4,
+        "y": 248.8
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B01"
+      ]
+     }
+    },
+    {
+     "id": "K0.B02",
+     "ad": "HOL",
+     "sinir": {
+      "dis": [
+       {
+        "x": 3599.3,
+        "y": 8765.2
+       },
+       {
+        "x": 3567.6,
+        "y": 6165.5
+       },
+       {
+        "x": 3566.4,
+        "y": 6065.5
+       },
+       {
+        "x": 266.6,
+        "y": 6105.8
+       },
+       {
+        "x": 248.8,
+        "y": 4655.9
+       },
+       {
+        "x": 348.8,
+        "y": 4654.7
+       },
+       {
+        "x": 4648.5,
+        "y": 4602.1
+       },
+       {
+        "x": 4694.3,
+        "y": 8351.9
+       },
+       {
+        "x": 4699.2,
+        "y": 8751.8
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B02"
+      ]
+     }
+    },
+    {
+     "id": "K0.B03",
+     "ad": "MUTFAK",
+     "sinir": {
+      "dis": [
+       {
+        "x": 295.7,
+        "y": 305.0
+       },
+       {
+        "x": 4595.4,
+        "y": 252.5
+       },
+       {
+        "x": 4600.3,
+        "y": 652.5
+       },
+       {
+        "x": 4641.8,
+        "y": 4052.2
+       },
+       {
+        "x": 4647.3,
+        "y": 4502.2
+       },
+       {
+        "x": 347.6,
+        "y": 4554.7
+       },
+       {
+        "x": 340.9,
+        "y": 4004.7
+       },
+       {
+        "x": 240.9,
+        "y": 4005.9
+       },
+       {
+        "x": 200.0,
+        "y": 656.2
+       },
+       {
+        "x": 300.0,
+        "y": 655.0
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B03"
+      ]
+     }
+    },
+    {
+     "id": "K0.B04",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 294.6,
+        "y": 8405.6
+       },
+       {
+        "x": 286.7,
+        "y": 7755.6
+       },
+       {
+        "x": 1386.5,
+        "y": 7742.2
+       },
+       {
+        "x": 1486.6,
+        "y": 7740.9
+       },
+       {
+        "x": 1485.4,
+        "y": 7641.0
+       },
+       {
+        "x": 1467.7,
+        "y": 6191.1
+       },
+       {
+        "x": 3467.6,
+        "y": 6166.7
+       },
+       {
+        "x": 3499.3,
+        "y": 8766.5
+       },
+       {
+        "x": 399.5,
+        "y": 8804.3
+       },
+       {
+        "x": 394.6,
+        "y": 8404.4
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B04"
+      ]
+     }
+    },
+    {
+     "id": "K0.B05",
+     "ad": "WC",
+     "sinir": {
+      "dis": [
+       {
+        "x": 1367.6,
+        "y": 6192.4
+       },
+       {
+        "x": 1385.3,
+        "y": 7642.2
+       },
+       {
+        "x": 285.5,
+        "y": 7655.7
+       },
+       {
+        "x": 267.8,
+        "y": 6205.8
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K0.B05"
+      ]
+     }
+    }
+   ],
+   "merdivenler": [],
+   "pafta_kutu": {
+    "dis": [
+     {
+      "x": -3061.5,
+      "y": -4574.3
+     },
+     {
+      "x": 15157.0,
+      "y": -4574.3
+     },
+     {
+      "x": 15157.0,
+      "y": 13644.3
+     },
+     {
+      "x": -3061.5,
+      "y": 13644.3
+     }
+    ],
+    "delikler": []
+   },
+   "meta": {
+    "kaynak": "turetildi",
+    "guven": "DOGRULANDI",
+    "yuzey": "sivali",
+    "kanit": [
+     "dış hat: birleşim+kapatma 100.0 mm+açma 100.0 mm, köşe 19→4, parça 1, delik 0"
+    ]
+   }
+  },
+  {
+   "no": 1,
+   "ad": "1. KAT PLANI",
+   "kot": 3600.0,
+   "yukseklik": 3000.0,
+   "dis_hat": {
+    "dis": [
+     {
+      "x": -6.7,
+      "y": 108.6
+     },
+     {
+      "x": 101.9,
+      "y": 9007.9
+     },
+     {
+      "x": 9301.3,
+      "y": 8895.7
+     },
+     {
+      "x": 9192.7,
+      "y": -3.7
+     }
+    ],
+    "delikler": []
+   },
+   "duvarlar": [
+    {
+     "id": "kat1-duvar-K1.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G000"
+      ]
+     },
+     "kalinlik": 200.02076678583518,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.4
+        },
+        {
+         "x": 295.8,
+         "y": 304.9
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G001"
+      ]
+     },
+     "kalinlik": 199.98231112182097,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.4
+        },
+        {
+         "x": 295.8,
+         "y": 304.9
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G002"
+      ]
+     },
+     "kalinlik": 199.98231112182128,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.9,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G003"
+      ]
+     },
+     "kalinlik": 99.90154394799448,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.9,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.4
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G004"
+      ]
+     },
+     "kalinlik": 99.99726878696747,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.4
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.7
+        },
+        {
+         "x": 266.6,
+         "y": 6105.7
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G005"
+      ]
+     },
+     "kalinlik": 99.9661414430737,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.7
+        },
+        {
+         "x": 266.6,
+         "y": 6105.7
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.7,
+         "y": 7755.7
+        },
+        {
+         "x": 285.5,
+         "y": 7655.5
+        },
+        {
+         "x": 1485.4,
+         "y": 7640.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G006"
+      ]
+     },
+     "kalinlik": 100.16465844850657,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.7,
+         "y": 7755.7
+        },
+        {
+         "x": 285.5,
+         "y": 7655.5
+        },
+        {
+         "x": 1485.4,
+         "y": 7640.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.9,
+         "y": 3946.1
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.4,
+         "y": 548.8
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G007"
+      ]
+     },
+     "kalinlik": 200.02633637282014,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.9,
+         "y": 3946.1
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.4,
+         "y": 548.8
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G008"
+      ]
+     },
+     "kalinlik": 200.02633637221015,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.1,
+         "y": 656.1
+        },
+        {
+         "x": 240.9,
+         "y": 4006.0
+        },
+        {
+         "x": 40.9,
+         "y": 4008.4
+        },
+        {
+         "x": 0.0,
+         "y": 658.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G009"
+      ]
+     },
+     "kalinlik": 200.0533560055958,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.1,
+         "y": 656.1
+        },
+        {
+         "x": 240.9,
+         "y": 4006.0
+        },
+        {
+         "x": 40.9,
+         "y": 4008.4
+        },
+        {
+         "x": 0.0,
+         "y": 658.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.9,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G010"
+      ]
+     },
+     "kalinlik": 200.0533560069691,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.9,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G011"
+      ]
+     },
+     "kalinlik": 100.03044971891659,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G012"
+      ]
+     },
+     "kalinlik": 100.03044971891322,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G013"
+      ]
+     },
+     "kalinlik": 100.09891720713095,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat1-duvar-K1.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.4
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K1.G014"
+      ]
+     },
+     "kalinlik": 99.96567314117254,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.4
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    }
+   ],
+   "kolonlar": [
+    {
+     "id": "kat1-kolon-K1.KL00",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4994.2,
+         "y": 8348.2
+        },
+        {
+         "x": 5001.5,
+         "y": 8948.2
+        },
+        {
+         "x": 4701.5,
+         "y": 8951.8
+        },
+        {
+         "x": 4694.2,
+         "y": 8351.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL01",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 394.6,
+         "y": 8404.3
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 101.9,
+         "y": 9007.9
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL02",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9240.9,
+         "y": 3946.1
+        },
+        {
+         "x": 9248.2,
+         "y": 4546.0
+        },
+        {
+         "x": 8948.1,
+         "y": 4549.7
+        },
+        {
+         "x": 8940.8,
+         "y": 3949.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL03",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 8697.7,
+         "y": 8603.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL04",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 300.1,
+         "y": 654.9
+        },
+        {
+         "x": 0.0,
+         "y": 658.5
+        },
+        {
+         "x": -6.7,
+         "y": 108.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL05",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 4899.7,
+         "y": 598.8
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL06",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4941.2,
+         "y": 3998.5
+        },
+        {
+         "x": 4948.5,
+         "y": 4598.5
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL07",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9192.7,
+         "y": -3.7
+        },
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 8899.3,
+         "y": 550.0
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat1-kolon-K1.KL08",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 340.9,
+         "y": 4004.8
+        },
+        {
+         "x": 348.9,
+         "y": 4654.6
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        },
+        {
+         "x": 40.9,
+         "y": 4008.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    }
+   ],
+   "kirisler": [
+    {
+     "id": "kat1-kiris-K1.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.4
+        },
+        {
+         "x": 295.8,
+         "y": 304.9
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.1,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.9,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.7
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.4
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.8,
+         "y": 6205.7
+        },
+        {
+         "x": 266.6,
+         "y": 6105.7
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.7,
+         "y": 7755.7
+        },
+        {
+         "x": 285.5,
+         "y": 7655.5
+        },
+        {
+         "x": 1485.4,
+         "y": 7640.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.9,
+         "y": 3946.1
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.4,
+         "y": 548.8
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4546.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.6,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.1,
+         "y": 656.1
+        },
+        {
+         "x": 240.9,
+         "y": 4006.0
+        },
+        {
+         "x": 40.9,
+         "y": 4008.4
+        },
+        {
+         "x": 0.0,
+         "y": 658.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.9,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.6
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.8
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.5,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.6,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat1-kiris-K1.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.4
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 5980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "dosemeler": [
+    {
+     "id": "kat1-doseme",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": -6.7,
+         "y": 108.6
+        },
+        {
+         "x": 101.9,
+         "y": 9007.9
+        },
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 9192.7,
+         "y": -3.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3480.0,
+      "yukseklik": 120.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "bosluklar": [
+    {
+     "id": "kat1-bosluk-K1.BS000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3695.4,
+         "y": 263.4
+        },
+        {
+         "x": 2095.5,
+         "y": 283.0
+        },
+        {
+         "x": 2093.0,
+         "y": 82.9
+        },
+        {
+         "x": 3692.9,
+         "y": 63.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS000"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G001"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7945.2,
+         "y": 211.6
+        },
+        {
+         "x": 6345.3,
+         "y": 231.1
+        },
+        {
+         "x": 6342.8,
+         "y": 31.1
+        },
+        {
+         "x": 7942.7,
+         "y": 11.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS001"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G002"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7851.4,
+         "y": 8913.4
+        },
+        {
+         "x": 6651.5,
+         "y": 8928.0
+        },
+        {
+         "x": 6649.0,
+         "y": 8728.0
+        },
+        {
+         "x": 7848.9,
+         "y": 8713.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS002"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G000"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4488.5,
+         "y": 4604.1
+        },
+        {
+         "x": 3588.5,
+         "y": 4615.0
+        },
+        {
+         "x": 3587.3,
+         "y": 4515.1
+        },
+        {
+         "x": 4487.3,
+         "y": 4504.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS003"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat1-duvar-K1.G003"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 254.6,
+         "y": 5125.8
+        },
+        {
+         "x": 266.3,
+         "y": 6085.7
+        },
+        {
+         "x": 66.3,
+         "y": 6088.2
+        },
+        {
+         "x": 54.6,
+         "y": 5128.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS004"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G010"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4551.7,
+         "y": 8953.6
+        },
+        {
+         "x": 3751.8,
+         "y": 8963.4
+        },
+        {
+         "x": 3749.3,
+         "y": 8763.4
+        },
+        {
+         "x": 4549.3,
+         "y": 8753.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS005"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G000"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.7,
+         "y": 4620.9
+        },
+        {
+         "x": 4759.4,
+         "y": 5490.9
+        },
+        {
+         "x": 4659.4,
+         "y": 5492.1
+        },
+        {
+         "x": 4648.7,
+         "y": 4622.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS006"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat1-duvar-K1.G012"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4762.0,
+         "y": 5710.7
+        },
+        {
+         "x": 4772.7,
+         "y": 6580.7
+        },
+        {
+         "x": 4672.7,
+         "y": 6581.9
+        },
+        {
+         "x": 4662.0,
+         "y": 5711.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS007"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat1-duvar-K1.G012"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2327.7,
+         "y": 6180.6
+        },
+        {
+         "x": 1567.7,
+         "y": 6189.9
+        },
+        {
+         "x": 1566.5,
+         "y": 6089.9
+        },
+        {
+         "x": 2326.5,
+         "y": 6080.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS008"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat1-duvar-K1.G005"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1297.7,
+         "y": 6193.2
+        },
+        {
+         "x": 527.7,
+         "y": 6202.5
+        },
+        {
+         "x": 526.5,
+         "y": 6102.5
+        },
+        {
+         "x": 1296.5,
+         "y": 6093.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 3600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS009"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat1-duvar-K1.G005"
+    },
+    {
+     "id": "kat1-bosluk-K1.BS010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2301.8,
+         "y": 8981.1
+        },
+        {
+         "x": 1701.8,
+         "y": 8988.4
+        },
+        {
+         "x": 1699.4,
+         "y": 8788.4
+        },
+        {
+         "x": 2299.4,
+         "y": 8781.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 4500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.BS010"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat1-duvar-K1.G000"
+    }
+   ],
+   "mahaller": [
+    {
+     "id": "K1.B00",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 9097.6,
+        "y": 8598.1
+       },
+       {
+        "x": 8697.7,
+        "y": 8603.0
+       },
+       {
+        "x": 8698.9,
+        "y": 8703.0
+       },
+       {
+        "x": 4999.1,
+        "y": 8748.2
+       },
+       {
+        "x": 4994.2,
+        "y": 8348.2
+       },
+       {
+        "x": 4794.2,
+        "y": 8350.7
+       },
+       {
+        "x": 4761.3,
+        "y": 5650.8
+       },
+       {
+        "x": 9061.0,
+        "y": 5598.4
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B00"
+      ]
+     }
+    },
+    {
+     "id": "K1.B01",
+     "ad": "SALON",
+     "sinir": {
+      "dis": [
+       {
+        "x": 4699.7,
+        "y": 601.2
+       },
+       {
+        "x": 4899.7,
+        "y": 598.8
+       },
+       {
+        "x": 4895.4,
+        "y": 248.8
+       },
+       {
+        "x": 8895.1,
+        "y": 200.0
+       },
+       {
+        "x": 8899.3,
+        "y": 550.0
+       },
+       {
+        "x": 8999.4,
+        "y": 548.8
+       },
+       {
+        "x": 9040.9,
+        "y": 3948.5
+       },
+       {
+        "x": 8940.8,
+        "y": 3949.7
+       },
+       {
+        "x": 8948.1,
+        "y": 4549.7
+       },
+       {
+        "x": 9048.2,
+        "y": 4548.5
+       },
+       {
+        "x": 9059.8,
+        "y": 5498.4
+       },
+       {
+        "x": 4760.1,
+        "y": 5550.8
+       },
+       {
+        "x": 4748.5,
+        "y": 4600.9
+       },
+       {
+        "x": 4948.5,
+        "y": 4598.5
+       },
+       {
+        "x": 4941.2,
+        "y": 3998.5
+       },
+       {
+        "x": 4741.2,
+        "y": 4000.9
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B01"
+      ]
+     }
+    },
+    {
+     "id": "K1.B02",
+     "ad": "HOL",
+     "sinir": {
+      "dis": [
+       {
+        "x": 266.6,
+        "y": 6105.7
+       },
+       {
+        "x": 248.9,
+        "y": 4655.8
+       },
+       {
+        "x": 348.9,
+        "y": 4654.6
+       },
+       {
+        "x": 4648.5,
+        "y": 4602.1
+       },
+       {
+        "x": 4694.2,
+        "y": 8351.9
+       },
+       {
+        "x": 4694.5,
+        "y": 8375.2
+       },
+       {
+        "x": 4697.3,
+        "y": 8601.8
+       },
+       {
+        "x": 4699.1,
+        "y": 8751.8
+       },
+       {
+        "x": 3599.2,
+        "y": 8765.2
+       },
+       {
+        "x": 3566.3,
+        "y": 6065.5
+       },
+       {
+        "x": 3466.3,
+        "y": 6066.7
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B02"
+      ]
+     }
+    },
+    {
+     "id": "K1.B03",
+     "ad": "MUTFAK",
+     "sinir": {
+      "dis": [
+       {
+        "x": 295.8,
+        "y": 304.9
+       },
+       {
+        "x": 4595.4,
+        "y": 252.4
+       },
+       {
+        "x": 4599.1,
+        "y": 552.3
+       },
+       {
+        "x": 4641.2,
+        "y": 4002.2
+       },
+       {
+        "x": 4647.3,
+        "y": 4502.2
+       },
+       {
+        "x": 347.6,
+        "y": 4554.7
+       },
+       {
+        "x": 340.9,
+        "y": 4004.8
+       },
+       {
+        "x": 240.9,
+        "y": 4006.0
+       },
+       {
+        "x": 200.1,
+        "y": 656.1
+       },
+       {
+        "x": 300.1,
+        "y": 654.9
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B03"
+      ]
+     }
+    },
+    {
+     "id": "K1.B04",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 399.5,
+        "y": 8804.3
+       },
+       {
+        "x": 394.6,
+        "y": 8404.3
+       },
+       {
+        "x": 294.6,
+        "y": 8405.5
+       },
+       {
+        "x": 286.7,
+        "y": 7755.7
+       },
+       {
+        "x": 1486.6,
+        "y": 7741.0
+       },
+       {
+        "x": 1467.7,
+        "y": 6191.1
+       },
+       {
+        "x": 3467.5,
+        "y": 6166.7
+       },
+       {
+        "x": 3499.3,
+        "y": 8766.4
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B04"
+      ]
+     }
+    },
+    {
+     "id": "K1.B05",
+     "ad": "BANYO",
+     "sinir": {
+      "dis": [
+       {
+        "x": 285.5,
+        "y": 7655.5
+       },
+       {
+        "x": 267.8,
+        "y": 6205.7
+       },
+       {
+        "x": 1367.6,
+        "y": 6192.3
+       },
+       {
+        "x": 1385.3,
+        "y": 7642.1
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K1.B05"
+      ]
+     }
+    }
+   ],
+   "merdivenler": [],
+   "pafta_kutu": {
+    "dis": [
+     {
+      "x": -3061.5,
+      "y": -4574.3
+     },
+     {
+      "x": 15157.0,
+      "y": -4574.3
+     },
+     {
+      "x": 15157.0,
+      "y": 13644.2
+     },
+     {
+      "x": -3061.5,
+      "y": 13644.2
+     }
+    ],
+    "delikler": []
+   },
+   "meta": {
+    "kaynak": "turetildi",
+    "guven": "DOGRULANDI",
+    "yuzey": "sivali",
+    "kanit": [
+     "dış hat: birleşim+kapatma 100.0 mm+açma 100.0 mm, köşe 23→4, parça 1, delik 0"
+    ]
+   }
+  },
+  {
+   "no": 2,
+   "ad": "2. KAT PLANI",
+   "kot": 6600.0,
+   "yukseklik": 3000.0,
+   "dis_hat": {
+    "dis": [
+     {
+      "x": -6.8,
+      "y": 108.7
+     },
+     {
+      "x": 101.9,
+      "y": 9008.0
+     },
+     {
+      "x": 9301.3,
+      "y": 8895.7
+     },
+     {
+      "x": 9192.6,
+      "y": -3.6
+     }
+    ],
+    "delikler": []
+   },
+   "duvarlar": [
+    {
+     "id": "kat2-duvar-K2.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.5,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.4
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8699.0,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G000"
+      ]
+     },
+     "kalinlik": 200.07799514120205,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.5,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.4
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8699.0,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.2,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G001"
+      ]
+     },
+     "kalinlik": 200.0016544141457,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.2,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.9
+        },
+        {
+         "x": 4893.0,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G002"
+      ]
+     },
+     "kalinlik": 200.0016544142007,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.9
+        },
+        {
+         "x": 4893.0,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G003"
+      ]
+     },
+     "kalinlik": 100.02659931052494,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.3
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G004"
+      ]
+     },
+     "kalinlik": 100.00369346688653,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.3
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.4
+        },
+        {
+         "x": 267.7,
+         "y": 6205.7
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G005"
+      ]
+     },
+     "kalinlik": 99.97836041455925,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.4
+        },
+        {
+         "x": 267.7,
+         "y": 6205.7
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G006"
+      ]
+     },
+     "kalinlik": 99.9835304470867,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.2
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.4,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G007"
+      ]
+     },
+     "kalinlik": 199.9523627472943,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.2
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.4,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G008"
+      ]
+     },
+     "kalinlik": 199.9523627469157,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 199.9,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.1,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G009"
+      ]
+     },
+     "kalinlik": 200.00917648660067,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 199.9,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.1,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G010"
+      ]
+     },
+     "kalinlik": 200.00917648657997,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.6,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G011"
+      ]
+     },
+     "kalinlik": 99.99118120797147,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.6,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G012"
+      ]
+     },
+     "kalinlik": 99.99118120797202,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G013"
+      ]
+     },
+     "kalinlik": 99.97465059109555,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat2-duvar-K2.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K2.G014"
+      ]
+     },
+     "kalinlik": 99.97951678594478,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    }
+   ],
+   "kolonlar": [
+    {
+     "id": "kat2-kolon-K2.KL00",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4994.3,
+         "y": 8348.1
+        },
+        {
+         "x": 5001.7,
+         "y": 8948.2
+        },
+        {
+         "x": 4701.6,
+         "y": 8951.9
+        },
+        {
+         "x": 4694.3,
+         "y": 8351.8
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL01",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 394.6,
+         "y": 8404.3
+        },
+        {
+         "x": 401.9,
+         "y": 9004.4
+        },
+        {
+         "x": 101.9,
+         "y": 9008.0
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL02",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 8948.2,
+         "y": 4549.6
+        },
+        {
+         "x": 8940.8,
+         "y": 3949.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL03",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 8701.5,
+         "y": 8903.0
+        },
+        {
+         "x": 8697.8,
+         "y": 8603.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL04",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 293.2,
+         "y": 105.0
+        },
+        {
+         "x": 300.0,
+         "y": 654.9
+        },
+        {
+         "x": -0.1,
+         "y": 658.6
+        },
+        {
+         "x": -6.8,
+         "y": 108.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL05",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4893.0,
+         "y": 48.9
+        },
+        {
+         "x": 4899.7,
+         "y": 598.8
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL06",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4941.2,
+         "y": 3998.5
+        },
+        {
+         "x": 4948.5,
+         "y": 4598.5
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL07",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9192.6,
+         "y": -3.6
+        },
+        {
+         "x": 9199.3,
+         "y": 546.2
+        },
+        {
+         "x": 8899.3,
+         "y": 549.9
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat2-kolon-K2.KL08",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 340.9,
+         "y": 4004.7
+        },
+        {
+         "x": 348.8,
+         "y": 4654.6
+        },
+        {
+         "x": 48.8,
+         "y": 4658.3
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    }
+   ],
+   "kirisler": [
+    {
+     "id": "kat2-kiris-K2.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.5,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.4
+        },
+        {
+         "x": 399.5,
+         "y": 8804.3
+        },
+        {
+         "x": 8699.0,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.2,
+         "y": 105.0
+        },
+        {
+         "x": 4592.9,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.9
+        },
+        {
+         "x": 4893.0,
+         "y": 48.9
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.6
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.0,
+         "y": 5598.3
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.8
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.8,
+         "y": 5498.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.4
+        },
+        {
+         "x": 267.7,
+         "y": 6205.7
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.3,
+         "y": 546.2
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9040.9,
+         "y": 3948.4
+        },
+        {
+         "x": 8999.4,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.2,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 199.9,
+         "y": 656.2
+        },
+        {
+         "x": 240.9,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": -0.1,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.6,
+         "y": 8405.5
+        },
+        {
+         "x": 94.6,
+         "y": 8408.0
+        },
+        {
+         "x": 48.8,
+         "y": 4658.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.6,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.4,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.1
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.0
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.2
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat2-kiris-K2.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.3,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.3,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.3,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 8980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "dosemeler": [
+    {
+     "id": "kat2-doseme",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": -6.8,
+         "y": 108.7
+        },
+        {
+         "x": 101.9,
+         "y": 9008.0
+        },
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 9192.6,
+         "y": -3.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6480.0,
+      "yukseklik": 120.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "bosluklar": [
+    {
+     "id": "kat2-bosluk-K2.BS000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3695.5,
+         "y": 263.5
+        },
+        {
+         "x": 2095.6,
+         "y": 283.0
+        },
+        {
+         "x": 2093.1,
+         "y": 83.0
+        },
+        {
+         "x": 3693.0,
+         "y": 63.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS000"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G001"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7945.2,
+         "y": 211.6
+        },
+        {
+         "x": 6345.3,
+         "y": 231.2
+        },
+        {
+         "x": 6342.8,
+         "y": 31.2
+        },
+        {
+         "x": 7942.7,
+         "y": 11.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS001"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G002"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7851.5,
+         "y": 8913.4
+        },
+        {
+         "x": 6651.6,
+         "y": 8928.1
+        },
+        {
+         "x": 6649.1,
+         "y": 8728.0
+        },
+        {
+         "x": 7849.0,
+         "y": 8713.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS002"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G000"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4488.6,
+         "y": 4604.1
+        },
+        {
+         "x": 3588.6,
+         "y": 4615.0
+        },
+        {
+         "x": 3587.4,
+         "y": 4515.0
+        },
+        {
+         "x": 4487.4,
+         "y": 4504.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS003"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat2-duvar-K2.G003"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 254.5,
+         "y": 5125.8
+        },
+        {
+         "x": 266.3,
+         "y": 6085.7
+        },
+        {
+         "x": 66.3,
+         "y": 6088.2
+        },
+        {
+         "x": 54.5,
+         "y": 5128.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS004"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G010"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4551.7,
+         "y": 8953.7
+        },
+        {
+         "x": 3751.8,
+         "y": 8963.5
+        },
+        {
+         "x": 3749.3,
+         "y": 8763.4
+        },
+        {
+         "x": 4549.2,
+         "y": 8753.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS005"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G000"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.7,
+         "y": 4620.9
+        },
+        {
+         "x": 4759.3,
+         "y": 5490.9
+        },
+        {
+         "x": 4659.4,
+         "y": 5492.1
+        },
+        {
+         "x": 4648.8,
+         "y": 4622.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS006"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat2-duvar-K2.G012"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4762.0,
+         "y": 5710.8
+        },
+        {
+         "x": 4772.6,
+         "y": 6580.8
+        },
+        {
+         "x": 4672.7,
+         "y": 6582.0
+        },
+        {
+         "x": 4662.1,
+         "y": 5712.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS007"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat2-duvar-K2.G012"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2327.7,
+         "y": 6180.5
+        },
+        {
+         "x": 1567.7,
+         "y": 6189.8
+        },
+        {
+         "x": 1566.5,
+         "y": 6089.9
+        },
+        {
+         "x": 2326.5,
+         "y": 6080.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS008"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat2-duvar-K2.G005"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1297.7,
+         "y": 6193.1
+        },
+        {
+         "x": 527.7,
+         "y": 6202.5
+        },
+        {
+         "x": 526.5,
+         "y": 6102.6
+        },
+        {
+         "x": 1296.5,
+         "y": 6093.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 6600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS009"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat2-duvar-K2.G005"
+    },
+    {
+     "id": "kat2-bosluk-K2.BS010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2301.9,
+         "y": 8981.2
+        },
+        {
+         "x": 1701.9,
+         "y": 8988.5
+        },
+        {
+         "x": 1699.5,
+         "y": 8788.4
+        },
+        {
+         "x": 2299.5,
+         "y": 8781.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 7500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.BS010"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat2-duvar-K2.G000"
+    }
+   ],
+   "mahaller": [
+    {
+     "id": "K2.B00",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 9097.7,
+        "y": 8598.1
+       },
+       {
+        "x": 8697.8,
+        "y": 8603.0
+       },
+       {
+        "x": 8699.0,
+        "y": 8703.0
+       },
+       {
+        "x": 4999.2,
+        "y": 8748.1
+       },
+       {
+        "x": 4994.3,
+        "y": 8348.1
+       },
+       {
+        "x": 4794.3,
+        "y": 8350.6
+       },
+       {
+        "x": 4761.3,
+        "y": 5650.8
+       },
+       {
+        "x": 9061.0,
+        "y": 5598.3
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B00"
+      ]
+     }
+    },
+    {
+     "id": "K2.B01",
+     "ad": "SALON",
+     "sinir": {
+      "dis": [
+       {
+        "x": 4699.6,
+        "y": 601.2
+       },
+       {
+        "x": 4899.7,
+        "y": 598.8
+       },
+       {
+        "x": 4895.4,
+        "y": 248.9
+       },
+       {
+        "x": 8895.0,
+        "y": 200.0
+       },
+       {
+        "x": 8899.3,
+        "y": 549.9
+       },
+       {
+        "x": 8999.4,
+        "y": 548.7
+       },
+       {
+        "x": 9040.9,
+        "y": 3948.4
+       },
+       {
+        "x": 8940.8,
+        "y": 3949.6
+       },
+       {
+        "x": 8948.2,
+        "y": 4549.6
+       },
+       {
+        "x": 9048.2,
+        "y": 4548.4
+       },
+       {
+        "x": 9059.8,
+        "y": 5498.3
+       },
+       {
+        "x": 4760.1,
+        "y": 5550.8
+       },
+       {
+        "x": 4748.5,
+        "y": 4600.9
+       },
+       {
+        "x": 4948.5,
+        "y": 4598.5
+       },
+       {
+        "x": 4941.2,
+        "y": 3998.5
+       },
+       {
+        "x": 4741.2,
+        "y": 4000.9
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B01"
+      ]
+     }
+    },
+    {
+     "id": "K2.B02",
+     "ad": "HOL",
+     "sinir": {
+      "dis": [
+       {
+        "x": 3599.2,
+        "y": 8765.2
+       },
+       {
+        "x": 3566.3,
+        "y": 6065.5
+       },
+       {
+        "x": 3466.3,
+        "y": 6066.7
+       },
+       {
+        "x": 266.5,
+        "y": 6105.8
+       },
+       {
+        "x": 248.8,
+        "y": 4655.8
+       },
+       {
+        "x": 348.8,
+        "y": 4654.6
+       },
+       {
+        "x": 4648.5,
+        "y": 4602.1
+       },
+       {
+        "x": 4697.4,
+        "y": 8601.9
+       },
+       {
+        "x": 4699.2,
+        "y": 8751.8
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B02"
+      ]
+     }
+    },
+    {
+     "id": "K2.B03",
+     "ad": "MUTFAK",
+     "sinir": {
+      "dis": [
+       {
+        "x": 199.9,
+        "y": 656.2
+       },
+       {
+        "x": 300.0,
+        "y": 654.9
+       },
+       {
+        "x": 295.7,
+        "y": 305.0
+       },
+       {
+        "x": 4595.4,
+        "y": 252.5
+       },
+       {
+        "x": 4599.0,
+        "y": 552.4
+       },
+       {
+        "x": 4600.3,
+        "y": 652.4
+       },
+       {
+        "x": 4641.2,
+        "y": 4002.2
+       },
+       {
+        "x": 4647.3,
+        "y": 4502.1
+       },
+       {
+        "x": 347.6,
+        "y": 4554.6
+       },
+       {
+        "x": 340.9,
+        "y": 4004.7
+       },
+       {
+        "x": 240.9,
+        "y": 4005.9
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B03"
+      ]
+     }
+    },
+    {
+     "id": "K2.B04",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 294.6,
+        "y": 8405.5
+       },
+       {
+        "x": 286.6,
+        "y": 7755.7
+       },
+       {
+        "x": 1336.1,
+        "y": 7742.9
+       },
+       {
+        "x": 1386.7,
+        "y": 7742.2
+       },
+       {
+        "x": 1486.6,
+        "y": 7741.0
+       },
+       {
+        "x": 1467.7,
+        "y": 6191.1
+       },
+       {
+        "x": 3467.5,
+        "y": 6166.7
+       },
+       {
+        "x": 3499.3,
+        "y": 8766.5
+       },
+       {
+        "x": 399.5,
+        "y": 8804.3
+       },
+       {
+        "x": 394.6,
+        "y": 8404.3
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B04"
+      ]
+     }
+    },
+    {
+     "id": "K2.B05",
+     "ad": "BANYO",
+     "sinir": {
+      "dis": [
+       {
+        "x": 267.7,
+        "y": 6205.7
+       },
+       {
+        "x": 1367.8,
+        "y": 6192.3
+       },
+       {
+        "x": 1385.5,
+        "y": 7642.3
+       },
+       {
+        "x": 285.4,
+        "y": 7655.7
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K2.B05"
+      ]
+     }
+    }
+   ],
+   "merdivenler": [],
+   "pafta_kutu": {
+    "dis": [
+     {
+      "x": -3061.5,
+      "y": -4574.2
+     },
+     {
+      "x": 15157.2,
+      "y": -4574.2
+     },
+     {
+      "x": 15157.2,
+      "y": 13644.3
+     },
+     {
+      "x": -3061.5,
+      "y": 13644.3
+     }
+    ],
+    "delikler": []
+   },
+   "meta": {
+    "kaynak": "turetildi",
+    "guven": "DOGRULANDI",
+    "yuzey": "sivali",
+    "kanit": [
+     "dış hat: birleşim+kapatma 100.0 mm+açma 100.0 mm, köşe 24→4, parça 1, delik 0"
+    ]
+   }
+  },
+  {
+   "no": 3,
+   "ad": "3. KAT PLANI",
+   "kot": 9600.0,
+   "yukseklik": 3000.0,
+   "dis_hat": {
+    "dis": [
+     {
+      "x": -6.7,
+      "y": 108.6
+     },
+     {
+      "x": 101.9,
+      "y": 9008.0
+     },
+     {
+      "x": 9301.3,
+      "y": 8895.7
+     },
+     {
+      "x": 9192.6,
+      "y": -3.7
+     }
+    ],
+    "delikler": []
+   },
+   "duvarlar": [
+    {
+     "id": "kat3-duvar-K3.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.4,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G000"
+      ]
+     },
+     "kalinlik": 200.02423617185994,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.4,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G001"
+      ]
+     },
+     "kalinlik": 200.01857789252398,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G002"
+      ]
+     },
+     "kalinlik": 200.01857789304057,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.5
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G003"
+      ]
+     },
+     "kalinlik": 99.97190735850393,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.5
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.1,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.9,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G004"
+      ]
+     },
+     "kalinlik": 99.87160438464632,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.1,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.9,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.7,
+         "y": 6205.8
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G005"
+      ]
+     },
+     "kalinlik": 100.020746259265,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.7,
+         "y": 6205.8
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G006"
+      ]
+     },
+     "kalinlik": 100.05391040946148,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9041.0,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.5,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G007"
+      ]
+     },
+     "kalinlik": 199.90989617472542,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9041.0,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.5,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.3,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G008"
+      ]
+     },
+     "kalinlik": 199.90989616116568,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.3,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.1
+        },
+        {
+         "x": 240.8,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": 0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G009"
+      ]
+     },
+     "kalinlik": 199.93800289414222,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.1
+        },
+        {
+         "x": 240.8,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": 0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.5,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G010"
+      ]
+     },
+     "kalinlik": 199.93800289243225,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.5,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G011"
+      ]
+     },
+     "kalinlik": 99.99012841170195,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G012"
+      ]
+     },
+     "kalinlik": 99.99012841170095,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.2
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.3
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G013"
+      ]
+     },
+     "kalinlik": 99.94385915151891,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.2
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.3
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    },
+    {
+     "id": "kat3-duvar-K3.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.2,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.2,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "sivali",
+      "kanit": [
+       "K3.G014"
+      ]
+     },
+     "kalinlik": 100.03144188900961,
+     "kaba_prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.2,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.2,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "rol": "duvar"
+    }
+   ],
+   "kolonlar": [
+    {
+     "id": "kat3-kolon-K3.KL00",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4994.3,
+         "y": 8348.3
+        },
+        {
+         "x": 5001.6,
+         "y": 8948.2
+        },
+        {
+         "x": 4701.6,
+         "y": 8951.8
+        },
+        {
+         "x": 4694.3,
+         "y": 8351.9
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL01",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 394.6,
+         "y": 8404.4
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 101.9,
+         "y": 9008.0
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL02",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 8948.1,
+         "y": 4549.6
+        },
+        {
+         "x": 8940.8,
+         "y": 3949.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL03",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 8697.7,
+         "y": 8603.0
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL04",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 300.0,
+         "y": 654.9
+        },
+        {
+         "x": 0.0,
+         "y": 658.6
+        },
+        {
+         "x": -6.7,
+         "y": 108.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL05",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 4899.7,
+         "y": 598.8
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL06",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4941.2,
+         "y": 3998.5
+        },
+        {
+         "x": 4948.5,
+         "y": 4598.4
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL07",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9192.6,
+         "y": -3.7
+        },
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 8899.3,
+         "y": 550.0
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    },
+    {
+     "id": "kat3-kolon-K3.KL08",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 340.9,
+         "y": 4004.7
+        },
+        {
+         "x": 348.8,
+         "y": 4654.5
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 3000.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": "kaba_yapi",
+      "kanit": []
+     }
+    }
+   ],
+   "kirisler": [
+    {
+     "id": "kat3-kiris-K3.G000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8701.4,
+         "y": 8903.0
+        },
+        {
+         "x": 401.9,
+         "y": 9004.3
+        },
+        {
+         "x": 399.4,
+         "y": 8804.3
+        },
+        {
+         "x": 8698.9,
+         "y": 8703.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4595.4,
+         "y": 252.5
+        },
+        {
+         "x": 295.7,
+         "y": 305.0
+        },
+        {
+         "x": 293.3,
+         "y": 104.9
+        },
+        {
+         "x": 4593.0,
+         "y": 52.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 8895.0,
+         "y": 200.0
+        },
+        {
+         "x": 4895.4,
+         "y": 248.8
+        },
+        {
+         "x": 4893.0,
+         "y": 48.8
+        },
+        {
+         "x": 8892.6,
+         "y": 0.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        },
+        {
+         "x": 348.8,
+         "y": 4654.5
+        },
+        {
+         "x": 347.6,
+         "y": 4554.6
+        },
+        {
+         "x": 4647.3,
+         "y": 4502.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9061.1,
+         "y": 5598.2
+        },
+        {
+         "x": 4761.3,
+         "y": 5650.7
+        },
+        {
+         "x": 4760.1,
+         "y": 5550.8
+        },
+        {
+         "x": 9059.9,
+         "y": 5498.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3567.5,
+         "y": 6165.5
+        },
+        {
+         "x": 267.7,
+         "y": 6205.8
+        },
+        {
+         "x": 266.5,
+         "y": 6105.8
+        },
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 286.6,
+         "y": 7755.7
+        },
+        {
+         "x": 285.4,
+         "y": 7655.7
+        },
+        {
+         "x": 1485.4,
+         "y": 7641.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9199.4,
+         "y": 546.3
+        },
+        {
+         "x": 9240.8,
+         "y": 3946.0
+        },
+        {
+         "x": 9041.0,
+         "y": 3948.5
+        },
+        {
+         "x": 8999.5,
+         "y": 548.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 9248.2,
+         "y": 4545.9
+        },
+        {
+         "x": 9297.6,
+         "y": 8595.7
+        },
+        {
+         "x": 9097.7,
+         "y": 8598.1
+        },
+        {
+         "x": 9048.3,
+         "y": 4548.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 200.0,
+         "y": 656.1
+        },
+        {
+         "x": 240.8,
+         "y": 4005.9
+        },
+        {
+         "x": 40.9,
+         "y": 4008.3
+        },
+        {
+         "x": 0.0,
+         "y": 658.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 248.8,
+         "y": 4655.8
+        },
+        {
+         "x": 294.5,
+         "y": 8405.6
+        },
+        {
+         "x": 94.6,
+         "y": 8408.1
+        },
+        {
+         "x": 48.8,
+         "y": 4658.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G011",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4699.7,
+         "y": 601.2
+        },
+        {
+         "x": 4741.2,
+         "y": 4000.9
+        },
+        {
+         "x": 4641.2,
+         "y": 4002.2
+        },
+        {
+         "x": 4599.7,
+         "y": 602.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G012",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.5,
+         "y": 4600.9
+        },
+        {
+         "x": 4797.3,
+         "y": 8600.7
+        },
+        {
+         "x": 4697.3,
+         "y": 8601.9
+        },
+        {
+         "x": 4648.5,
+         "y": 4602.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G013",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1467.7,
+         "y": 6191.2
+        },
+        {
+         "x": 1486.6,
+         "y": 7741.1
+        },
+        {
+         "x": 1386.7,
+         "y": 7742.3
+        },
+        {
+         "x": 1367.8,
+         "y": 6192.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-kiris-K3.G014",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3566.2,
+         "y": 6065.5
+        },
+        {
+         "x": 3599.2,
+         "y": 8765.2
+        },
+        {
+         "x": 3499.2,
+         "y": 8766.5
+        },
+        {
+         "x": 3466.2,
+         "y": 6066.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 11980.0,
+      "yukseklik": 500.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "dosemeler": [
+    {
+     "id": "kat3-doseme",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": -6.7,
+         "y": 108.6
+        },
+        {
+         "x": 101.9,
+         "y": 9008.0
+        },
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 9192.6,
+         "y": -3.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9480.0,
+      "yukseklik": 120.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    },
+    {
+     "id": "kat3-tavan-doseme",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": -6.7,
+         "y": 108.6
+        },
+        {
+         "x": 101.9,
+         "y": 9008.0
+        },
+        {
+         "x": 9301.3,
+         "y": 8895.7
+        },
+        {
+         "x": 9192.6,
+         "y": -3.7
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 12480.0,
+      "yukseklik": 120.0
+     },
+     "meta": {
+      "kaynak": "turetildi",
+      "guven": "TAHMIN",
+      "yuzey": "kaba_yapi",
+      "kanit": [
+       "kurallar/yapi.yaml"
+      ]
+     }
+    }
+   ],
+   "bosluklar": [
+    {
+     "id": "kat3-bosluk-K3.BS000",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 3695.5,
+         "y": 263.5
+        },
+        {
+         "x": 2095.6,
+         "y": 283.0
+        },
+        {
+         "x": 2093.1,
+         "y": 82.9
+        },
+        {
+         "x": 3693.0,
+         "y": 63.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS000"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G001"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS001",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7945.2,
+         "y": 211.6
+        },
+        {
+         "x": 6345.3,
+         "y": 231.1
+        },
+        {
+         "x": 6342.8,
+         "y": 31.1
+        },
+        {
+         "x": 7942.7,
+         "y": 11.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS001"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G002"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS002",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 7851.4,
+         "y": 8913.4
+        },
+        {
+         "x": 6651.5,
+         "y": 8928.0
+        },
+        {
+         "x": 6649.0,
+         "y": 8728.0
+        },
+        {
+         "x": 7848.9,
+         "y": 8713.4
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS002"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G000"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS003",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4488.6,
+         "y": 4604.0
+        },
+        {
+         "x": 3588.6,
+         "y": 4615.0
+        },
+        {
+         "x": 3587.4,
+         "y": 4515.1
+        },
+        {
+         "x": 4487.4,
+         "y": 4504.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS003"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat3-duvar-K3.G003"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS004",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 254.5,
+         "y": 5125.8
+        },
+        {
+         "x": 266.2,
+         "y": 6085.7
+        },
+        {
+         "x": 66.3,
+         "y": 6088.2
+        },
+        {
+         "x": 54.6,
+         "y": 5128.3
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS004"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G010"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS005",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4551.7,
+         "y": 8953.6
+        },
+        {
+         "x": 3751.8,
+         "y": 8963.4
+        },
+        {
+         "x": 3749.3,
+         "y": 8763.4
+        },
+        {
+         "x": 4549.3,
+         "y": 8753.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS005"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G000"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS006",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4748.7,
+         "y": 4620.9
+        },
+        {
+         "x": 4759.4,
+         "y": 5490.9
+        },
+        {
+         "x": 4659.4,
+         "y": 5492.1
+        },
+        {
+         "x": 4648.7,
+         "y": 4622.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS006"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat3-duvar-K3.G012"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS007",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 4762.0,
+         "y": 5710.8
+        },
+        {
+         "x": 4772.7,
+         "y": 6580.8
+        },
+        {
+         "x": 4672.7,
+         "y": 6582.0
+        },
+        {
+         "x": 4662.0,
+         "y": 5712.0
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS007"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat3-duvar-K3.G012"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS008",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2327.7,
+         "y": 6180.6
+        },
+        {
+         "x": 1567.7,
+         "y": 6189.9
+        },
+        {
+         "x": 1566.5,
+         "y": 6089.9
+        },
+        {
+         "x": 2326.5,
+         "y": 6080.6
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS008"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat3-duvar-K3.G005"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS009",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 1297.7,
+         "y": 6193.2
+        },
+        {
+         "x": 527.7,
+         "y": 6202.6
+        },
+        {
+         "x": 526.5,
+         "y": 6102.6
+        },
+        {
+         "x": 1296.5,
+         "y": 6093.2
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 9600.0,
+      "yukseklik": 2200.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS009"
+      ]
+     },
+     "tur": "kapi",
+     "duvar_id": "kat3-duvar-K3.G005"
+    },
+    {
+     "id": "kat3-bosluk-K3.BS010",
+     "prizma": {
+      "taban": {
+       "dis": [
+        {
+         "x": 2301.9,
+         "y": 8981.1
+        },
+        {
+         "x": 1701.9,
+         "y": 8988.4
+        },
+        {
+         "x": 1699.5,
+         "y": 8788.4
+        },
+        {
+         "x": 2299.5,
+         "y": 8781.1
+        }
+       ],
+       "delikler": []
+      },
+      "z0": 10500.0,
+      "yukseklik": 1300.0
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.BS010"
+      ]
+     },
+     "tur": "pencere",
+     "duvar_id": "kat3-duvar-K3.G000"
+    }
+   ],
+   "mahaller": [
+    {
+     "id": "K3.B00",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 9097.7,
+        "y": 8598.1
+       },
+       {
+        "x": 8697.7,
+        "y": 8603.0
+       },
+       {
+        "x": 8698.9,
+        "y": 8703.0
+       },
+       {
+        "x": 4999.2,
+        "y": 8748.2
+       },
+       {
+        "x": 4994.3,
+        "y": 8348.3
+       },
+       {
+        "x": 4794.3,
+        "y": 8350.7
+       },
+       {
+        "x": 4761.3,
+        "y": 5650.7
+       },
+       {
+        "x": 9061.1,
+        "y": 5598.2
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B00"
+      ]
+     }
+    },
+    {
+     "id": "K3.B01",
+     "ad": "SALON",
+     "sinir": {
+      "dis": [
+       {
+        "x": 4748.5,
+        "y": 4600.9
+       },
+       {
+        "x": 4948.5,
+        "y": 4598.4
+       },
+       {
+        "x": 4941.2,
+        "y": 3998.5
+       },
+       {
+        "x": 4741.2,
+        "y": 4000.9
+       },
+       {
+        "x": 4699.7,
+        "y": 601.2
+       },
+       {
+        "x": 4899.7,
+        "y": 598.8
+       },
+       {
+        "x": 4895.4,
+        "y": 248.8
+       },
+       {
+        "x": 8895.0,
+        "y": 200.0
+       },
+       {
+        "x": 8899.3,
+        "y": 550.0
+       },
+       {
+        "x": 8999.5,
+        "y": 548.7
+       },
+       {
+        "x": 9041.0,
+        "y": 3948.5
+       },
+       {
+        "x": 8940.8,
+        "y": 3949.7
+       },
+       {
+        "x": 8948.1,
+        "y": 4549.6
+       },
+       {
+        "x": 9048.3,
+        "y": 4548.4
+       },
+       {
+        "x": 9059.9,
+        "y": 5498.4
+       },
+       {
+        "x": 4760.1,
+        "y": 5550.8
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B01"
+      ]
+     }
+    },
+    {
+     "id": "K3.B02",
+     "ad": "HOL",
+     "sinir": {
+      "dis": [
+       {
+        "x": 4648.5,
+        "y": 4602.1
+       },
+       {
+        "x": 4694.3,
+        "y": 8351.9
+       },
+       {
+        "x": 4699.2,
+        "y": 8751.8
+       },
+       {
+        "x": 3599.2,
+        "y": 8765.2
+       },
+       {
+        "x": 3566.2,
+        "y": 6065.5
+       },
+       {
+        "x": 3466.2,
+        "y": 6066.7
+       },
+       {
+        "x": 266.5,
+        "y": 6105.8
+       },
+       {
+        "x": 248.8,
+        "y": 4655.8
+       },
+       {
+        "x": 348.8,
+        "y": 4654.5
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B02"
+      ]
+     }
+    },
+    {
+     "id": "K3.B03",
+     "ad": "MUTFAK",
+     "sinir": {
+      "dis": [
+       {
+        "x": 240.8,
+        "y": 4005.9
+       },
+       {
+        "x": 200.0,
+        "y": 656.1
+       },
+       {
+        "x": 300.0,
+        "y": 654.9
+       },
+       {
+        "x": 295.7,
+        "y": 305.0
+       },
+       {
+        "x": 4595.4,
+        "y": 252.5
+       },
+       {
+        "x": 4600.3,
+        "y": 652.5
+       },
+       {
+        "x": 4641.2,
+        "y": 4002.2
+       },
+       {
+        "x": 4647.3,
+        "y": 4502.1
+       },
+       {
+        "x": 347.6,
+        "y": 4554.6
+       },
+       {
+        "x": 340.9,
+        "y": 4004.7
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B03"
+      ]
+     }
+    },
+    {
+     "id": "K3.B04",
+     "ad": "ODA",
+     "sinir": {
+      "dis": [
+       {
+        "x": 286.6,
+        "y": 7755.7
+       },
+       {
+        "x": 1386.7,
+        "y": 7742.3
+       },
+       {
+        "x": 1486.6,
+        "y": 7741.1
+       },
+       {
+        "x": 1485.4,
+        "y": 7641.1
+       },
+       {
+        "x": 1467.7,
+        "y": 6191.2
+       },
+       {
+        "x": 3467.4,
+        "y": 6166.7
+       },
+       {
+        "x": 3499.2,
+        "y": 8766.5
+       },
+       {
+        "x": 399.4,
+        "y": 8804.3
+       },
+       {
+        "x": 394.6,
+        "y": 8404.4
+       },
+       {
+        "x": 294.5,
+        "y": 8405.6
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B04"
+      ]
+     }
+    },
+    {
+     "id": "K3.B05",
+     "ad": "BANYO",
+     "sinir": {
+      "dis": [
+       {
+        "x": 285.4,
+        "y": 7655.7
+       },
+       {
+        "x": 267.7,
+        "y": 6205.8
+       },
+       {
+        "x": 1367.8,
+        "y": 6192.4
+       },
+       {
+        "x": 1385.5,
+        "y": 7642.3
+       }
+      ],
+      "delikler": []
+     },
+     "meta": {
+      "kaynak": "cizili",
+      "guven": "DOGRULANDI",
+      "yuzey": null,
+      "kanit": [
+       "K3.B05"
+      ]
+     }
+    }
+   ],
+   "merdivenler": [],
+   "pafta_kutu": {
+    "dis": [
+     {
+      "x": -3061.4,
+      "y": -4574.1
+     },
+     {
+      "x": 15157.0,
+      "y": -4574.1
+     },
+     {
+      "x": 15157.0,
+      "y": 13644.4
+     },
+     {
+      "x": -3061.4,
+      "y": 13644.4
+     }
+    ],
+    "delikler": []
+   },
+   "meta": {
+    "kaynak": "turetildi",
+    "guven": "DOGRULANDI",
+    "yuzey": "sivali",
+    "kanit": [
+     "dış hat: birleşim+kapatma 100.0 mm+açma 100.0 mm, köşe 21→4, parça 1, delik 0"
+    ]
+   }
+  }
+ ],
+ "cati": {
+  "yuzeyler": [
+   {
+    "id": "cati-k3-yuzey-0",
+    "koseler": [
+     {
+      "x": -392.0,
+      "y": 9514.1,
+      "z": 12600.0
+     },
+     {
+      "x": 4497.3,
+      "y": 4504.0,
+      "z": 14085.0
+     },
+     {
+      "x": -512.8,
+      "y": -385.3,
+      "z": 12600.0
+     }
+    ],
+    "meta": {
+     "kaynak": "beyan",
+     "guven": "DOGRULANDI",
+     "yuzey": null,
+     "kanit": [
+      "egim:proje.yaml",
+      "sacak:proje.yaml"
+     ]
+    }
+   },
+   {
+    "id": "cati-k3-yuzey-1",
+    "koseler": [
+     {
+      "x": 4497.3,
+      "y": 4504.0,
+      "z": 14085.0
+     },
+     {
+      "x": -392.0,
+      "y": 9514.1,
+      "z": 12600.0
+     },
+     {
+      "x": 9807.4,
+      "y": 9389.6,
+      "z": 12600.0
+     },
+     {
+      "x": 4797.2,
+      "y": 4500.3,
+      "z": 14085.0
+     }
+    ],
+    "meta": {
+     "kaynak": "beyan",
+     "guven": "DOGRULANDI",
+     "yuzey": null,
+     "kanit": [
+      "egim:proje.yaml",
+      "sacak:proje.yaml"
+     ]
+    }
+   },
+   {
+    "id": "cati-k3-yuzey-2",
+    "koseler": [
+     {
+      "x": -512.8,
+      "y": -385.3,
+      "z": 12600.0
+     },
+     {
+      "x": 4497.3,
+      "y": 4504.0,
+      "z": 14085.0
+     },
+     {
+      "x": 4797.2,
+      "y": 4500.3,
+      "z": 14085.0
+     },
+     {
+      "x": 9686.5,
+      "y": -509.8,
+      "z": 12600.0
+     }
+    ],
+    "meta": {
+     "kaynak": "beyan",
+     "guven": "DOGRULANDI",
+     "yuzey": null,
+     "kanit": [
+      "egim:proje.yaml",
+      "sacak:proje.yaml"
+     ]
+    }
+   },
+   {
+    "id": "cati-k3-yuzey-3",
+    "koseler": [
+     {
+      "x": 9686.5,
+      "y": -509.8,
+      "z": 12600.0
+     },
+     {
+      "x": 4797.2,
+      "y": 4500.3,
+      "z": 14085.0
+     },
+     {
+      "x": 9807.4,
+      "y": 9389.6,
+      "z": 12600.0
+     }
+    ],
+    "meta": {
+     "kaynak": "beyan",
+     "guven": "DOGRULANDI",
+     "yuzey": null,
+     "kanit": [
+      "egim:proje.yaml",
+      "sacak:proje.yaml"
+     ]
+    }
+   }
+  ],
+  "egim_yuzde": 30.0,
+  "sacak": 500.0,
+  "meta": {
+   "kaynak": "beyan",
+   "guven": "DOGRULANDI",
+   "yuzey": null,
+   "kanit": [
+    "egim:proje.yaml",
+    "sacak:proje.yaml"
+   ]
+  }
+ },
+ "sorular": [],
+ "meta": {
+  "kaynak": "turetildi",
+  "guven": "DOGRULANDI",
+  "yuzey": null,
+  "kanit": []
+ },
+ "kademe": false
+}

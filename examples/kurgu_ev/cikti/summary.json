@@ -15,7 +15,7 @@
  "roof_planes": 5,
  "ifc_errors": 0,
  "independent_audit": {
-  "section_A": "PASS (max 0.243 mm)",
-  "section_B": "PASS (max 0.207 mm)"
+  "section_A": "PASS (max 0.156 mm)",
+  "section_B": "PASS (max 0.19 mm)"
  }
 }

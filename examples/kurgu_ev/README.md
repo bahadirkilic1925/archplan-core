@@ -52,7 +52,7 @@ All four elevations, both sections, the roof plan (DXF) and an IFC 4.3 model are
 
 ## Independent audit
 
-Both sections were compared with the **raw draft file**, never with the model: `section A PASS (max 0.24 mm)`, `section B PASS (max 0.21 mm)`
+Both sections were compared with the **raw draft file**, never with the model: `section A PASS (max 0.16 mm)`, `section B PASS (max 0.19 mm)`
 (`cikti/AUDIT.json`).
 
 This example also exposed a weakness in the audit itself. Section A crosses the entrance doors. Cutting a noisy door

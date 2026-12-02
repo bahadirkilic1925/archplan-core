@@ -1,0 +1,64 @@
+{
+ "section_A": {
+  "ok": true,
+  "max_dev_mm": 0.207,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.136
+   },
+   {
+    "storey": 1,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.081
+   },
+   {
+    "storey": 2,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.078
+   },
+   {
+    "storey": 3,
+    "plan": 3,
+    "section": 3,
+    "max_dev_mm": 0.207
+   }
+  ],
+  "problems": []
+ },
+ "section_B": {
+  "ok": true,
+  "max_dev_mm": 0.283,
+  "bands": [
+   {
+    "storey": 0,
+    "plan": 2,
+    "section": 2,
+    "max_dev_mm": 0.211
+   },
+   {
+    "storey": 1,
+    "plan": 2,
+    "section": 2,
+    "max_dev_mm": 0.283
+   },
+   {
+    "storey": 2,
+    "plan": 2,
+    "section": 2,
+    "max_dev_mm": 0.245
+   },
+   {
+    "storey": 3,
+    "plan": 2,
+    "section": 2,
+    "max_dev_mm": 0.267
+   }
+  ],
+  "problems": []
+ }
+}

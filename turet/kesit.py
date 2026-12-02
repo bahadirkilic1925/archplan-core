@@ -27,6 +27,19 @@ class KesitOge:
     derinlik_mm: float
 
 
+SLIVER_MM = 1.0   # an opening narrower than its wall by < 1 mm (drawing noise) must not leave a wall strip
+
+
+def _ac(geom):
+    """Morphological opening: removes parts thinner than SLIVER_MM (e.g. the 0.1 mm strip left when a door is
+    0.1 mm narrower than its wall, which would otherwise draw the wall as a full-height C shape). Mitre joins keep
+    rectangles exact."""
+    if geom.is_empty:
+        return geom
+    r = SLIVER_MM / 2.0
+    return geom.buffer(-r, join_style=2).buffer(r, join_style=2)
+
+
 def _parcalar(geom) -> list[Polygon]:
     if geom.is_empty:
         return []
@@ -109,8 +122,8 @@ def kesit_ogeleri(bina: Bina, hat: Hat, stil: dict) -> tuple[list[KesitOge], dic
             kabalar = [sh(d, p.kat_no) for d in kaba_kesit.get(p.eleman_id, [])]
             kaba = unary_union(kabalar) if kabalar else sivali
             if bosluk_birlesim is not None:
-                kaba = kaba.difference(bosluk_birlesim)
-                sivali = sivali.difference(bosluk_birlesim)
+                kaba = _ac(kaba.difference(bosluk_birlesim))
+                sivali = _ac(sivali.difference(bosluk_birlesim))
             for q in _parcalar(kaba):
                 ogeler.append(KesitOge("kesilen_duvar", _kose(q), True, p.kat_no, p.eleman_id, 0.0))
                 bilgi["kesilen_duvar"] += 1

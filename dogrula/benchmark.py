@@ -19,6 +19,8 @@ Perturbations
   line_pairs  walls drawn as loose LINEs up to the column faces, the way office drafts draw them (issue R1).
               Wall segmentation is then a modelling choice, so this row compares the load-bearing BODY
               (walls + columns) at 1 mm instead of wall counts.
+  broken_walls  walls cut at every opening (issue R2): a window keeps its glazing rectangle in the gap, a door
+              leaves an empty gap with a leaf LINE and a swing ARC, as office drafts draw them
 """
 from __future__ import annotations
 
@@ -46,7 +48,7 @@ from dogrula.sentetik.uretici import Parametre, uret
 
 TOL_MM = 1.0
 PERTURBATIONS = ["none", "units_mm", "no_layers", "renamed_layers", "rot_0.5", "rot_30", "jitter_0.1", "jitter_0.5", "no_tags",
-                 "line_pairs"]
+                 "line_pairs", "broken_walls"]
 # One consistent alias per role and drawing, from naming styles seen across offices. The pool is OUR choice
 # (illustrative), not a measured distribution.
 LAYER_ALIASES = {"DUVAR": ["DUVAR", "WALL", "A-WALL", "Duv_dis", "TUĞLA", "BİMS", "perde", "0"],
@@ -111,6 +113,34 @@ def _perturb(src: Path, dst: Path, kind: str, rng: random.Random) -> float:
                 c = list(g.exterior.coords)
                 for a, b in zip(c[:-1], c[1:]):
                     msp.add_line(a, b, dxfattribs={"layer": "DUVAR"})
+            msp.delete_entity(e)
+    elif kind == "broken_walls":
+        from shapely.geometry import Polygon as _P
+        walls = [e for e in msp.query("LWPOLYLINE") if e.dxf.layer == "DUVAR"]
+        opens = [(e, _P([(x, y) for x, y in e.get_points("xy")])) for e in msp.query("LWPOLYLINE")
+                 if e.dxf.layer in ("KAPI", "PENCERE")]
+        for w in walls:
+            wg = _P([(x, y) for x, y in w.get_points("xy")])
+            inside = [g for _, g in opens if wg.buffer(1e-6).contains(g)]
+            if not inside:
+                continue
+            rest = wg.difference(unary_union(inside))
+            for g in getattr(rest, "geoms", [rest]):
+                msp.add_lwpolyline(list(g.exterior.coords)[:-1], close=True, dxfattribs={"layer": "DUVAR"})
+            msp.delete_entity(w)
+        for e, g in opens:
+            if e.dxf.layer != "KAPI":
+                continue
+            r = g.minimum_rotated_rectangle; c = list(r.exterior.coords)[:4]
+            e1 = (c[1][0] - c[0][0], c[1][1] - c[0][1]); e2 = (c[2][0] - c[1][0], c[2][1] - c[1][1])
+            L1, L2 = math.hypot(*e1), math.hypot(*e2)
+            along, depth, p0 = (e1, e2, c[0]) if L1 >= L2 else (e2, e1, c[1])
+            w_ = max(L1, L2); nd = math.hypot(*depth)
+            ux, uy = along[0] / w_, along[1] / w_; nx, ny = depth[0] / nd, depth[1] / nd
+            leaf_end = (p0[0] + nx * (nd + w_), p0[1] + ny * (nd + w_))
+            msp.add_line(p0, leaf_end, dxfattribs={"layer": "KAPI"})                       # door leaf, open 90 deg
+            a0 = math.degrees(math.atan2(ny, nx)); a1 = math.degrees(math.atan2(uy, ux))
+            msp.add_arc(p0, w_, min(a0, a1), max(a0, a1), dxfattribs={"layer": "KAPI"})     # swing
             msp.delete_entity(e)
     elif kind == "no_tags":
         for e in list(msp.query("TEXT")):

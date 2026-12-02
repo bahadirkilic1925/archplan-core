@@ -1,0 +1,21 @@
+{
+ "model": true,
+ "reader": {
+  "cokgen": 144,
+  "cerceve": 4,
+  "duvar": 60,
+  "bosluk": 44,
+  "kolon": 36,
+  "siniflanamayan": 0,
+  "mm_birim": 1.0,
+  "duzeltilen_cokgen": 140
+ },
+ "floors": 4,
+ "questions": 0,
+ "roof_planes": 4,
+ "ifc_errors": 0,
+ "independent_audit": {
+  "section_A": "PASS (max 0.207 mm)",
+  "section_B": "PASS (max 0.283 mm)"
+ }
+}

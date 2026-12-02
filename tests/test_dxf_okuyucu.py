@@ -179,3 +179,56 @@ def test_walls_drawn_as_loose_lines(tmp_path, p):
     for kt, kg in zip(truth.katlar, got.katlar):
         assert T(_body(kt)).hausdorff_distance(_body(kg)) <= TOL_MM
         assert len(kg.kolonlar) == len(kt.kolonlar) and len(kg.bosluklar) == len(kt.bosluklar)
+
+
+@pytest.mark.parametrize("p", CASES[:4], ids=lambda p: p.sekil)
+def test_walls_broken_at_openings(tmp_path, p):
+    """Issue R2: walls cut at every opening (glazing rectangle in a window gap; empty door gap with leaf + swing).
+    Chains are merged only where geometry and the written tag width agree."""
+    import random
+    from dogrula.benchmark import _perturb
+    truth = uret(p)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "broken.dxf"
+    dxf_yaz(truth, raw)
+    _perturb(raw, f, "broken_walls", random.Random(0))
+    r, got = _read(f)
+    T = _aligned(truth, got)
+    for kt, kg in zip(truth.katlar, got.katlar):
+        assert len(kg.duvarlar) == len(kt.duvarlar)
+        assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM
+        assert sorted(b.tur for b in kg.bosluklar) == sorted(b.tur for b in kt.bosluklar)
+
+
+def test_untagged_gap_is_not_bridged(tmp_path):
+    """Without a tag whose written width matches the gap, a gap between two collinear wall pieces stays a gap:
+    one channel alone never merges."""
+    import random
+    from dogrula.benchmark import _perturb
+    truth = uret(CASES[0])
+    raw, f, g = tmp_path / "raw.dxf", tmp_path / "broken.dxf", tmp_path / "notag.dxf"
+    dxf_yaz(truth, raw)
+    _perturb(raw, f, "broken_walls", random.Random(0))
+    doc = ezdxf.readfile(str(f))
+    for e in list(doc.modelspace().query("TEXT")):
+        if e.dxf.text.startswith("K"):
+            doc.modelspace().delete_entity(e)
+    doc.saveas(str(g))
+    r = oku(g, denizlik_m=0.9)
+    k0 = r.sozluk["kat"][0]
+    assert not any(b["dograma_cinsi"]["deger"] == "kapi" for b in k0["bosluk"])
+    assert len(k0["duvar_govde"]) > len(uret(CASES[0]).kat(0).duvarlar)   # the door wall stays in two pieces
+
+
+def test_square_column_as_thick_as_the_wall_stays_a_column(tmp_path):
+    """Benchmark seed 7, `none` cases 210/220: with 300 mm walls and 300x300 columns, a column on the wall's face
+    lines was chained into a wall cut at an opening and lost. Squares are never wall pieces."""
+    p = Parametre(sekil="U", govde=(10900.0, 7300.0), kanat=(3500.0, 4200.0), kat_sayisi=1, kat_yukseklik=2800.0,
+                  duvar_kalinlik=300.0, kolon=300.0, kapi=(900.0, 2100.0), pencere=(1200.0, 1400.0, 900.0),
+                  mahal_sayisi=1)
+    truth = uret(p)
+    f = tmp_path / "u.dxf"
+    dxf_yaz(truth, f)
+    r = oku(f, denizlik_m=0.9)
+    k = r.sozluk["kat"][0]
+    assert len(k["kolon"]) == len(truth.kat(0).kolonlar)
+    assert len(k["duvar_govde"]) == len(truth.kat(0).duvarlar)

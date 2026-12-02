@@ -7,7 +7,7 @@ Principles (see README):
       - frame (pafta)  : closed polygon that contains the centroids of >= 3 other polygons
       - wall           : elongated polygon (aspect >= WALL_MIN_ASPECT) not contained in another wall
       - opening        : elongated polygon lying inside a wall (door / window cut drawn over the wall)
-      - column         : compact polygon (aspect < COLUMN_MAX_ASPECT) of column size
+      - column         : compact polygon of column size; a non-square one only if its short side is not a wall thickness
   * Drawing unit is inferred from wall thickness and cross-checked with $INSUNITS;
     disagreement becomes a question, never a silent pick.
   * Text is only a *prior*: it names rooms, gives floor numbers from sheet titles and the
@@ -34,7 +34,8 @@ from bina.geometri.hizalama import kolon_capasi
 from bina.sema import Soru
 
 WALL_MIN_ASPECT = 2.5
-COLUMN_MAX_ASPECT = 2.0
+COLUMN_SQUARE_ASPECT = 1.2                 # below this a compact rectangle is a column whatever its width
+STUB_THICKNESS_AGREE_MM = 5.0              # a compact rectangle as thick as the drawing's walls is a wall stub
 COLUMN_MAX_SIDE_MM = 1200.0
 WALL_THICKNESS_MM = (80.0, 600.0)        # plausible wall thickness band used for unit inference
 OPENING_INSIDE_RATIO = 0.95              # share of an opening's area that must lie inside walls
@@ -274,6 +275,88 @@ def _match_order(old, new):
     return [min(old, key=lambda q: math.hypot(q[0] - n[0], q[1] - n[1])) for n in new]
 
 
+def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> int:
+    """Walls cut at openings (issue R2): rebuild one wall body per chain and add the door gaps as openings.
+
+    Elongated polygons on one axis with the same two faces (within FACE_CLUSTER_MM) are chained along the axis when
+    they touch or leave a gap. A chain is accepted only if it alternates wall / opening / wall ... and EVERY opening
+    (a glazing rectangle in the gap, or an empty door gap) agrees with the written width of a nearby tag within
+    TAG_WIDTH_AGREE_MM. Two independent channels, geometry and text, must agree; otherwise nothing is merged.
+    Returns the number of chains merged. Mutates `polys`."""
+    tags = [(t, _TAG.match(t.text)) for t in texts]
+    tags = [(Point(t.x, t.y), float(m.group(2).replace(",", ".")) * 10.0) for t, m in tags if m]
+    tol = FACE_CLUSTER_MM / mm
+    # squares are excluded: a square column on the same face lines as a wall of its thickness is not a wall piece
+    # (benchmark none, cases 210/220: 300 mm walls with 300x300 columns lost a column to the chain)
+    el = [p for p in polys if not p.kind and len(p.pts) == 4 and p.sides[0] > 0
+          and p.sides[1] / p.sides[0] >= COLUMN_SQUARE_ASPECT]
+    groups: list[tuple[tuple[float, float], list]] = []
+    for p in el:
+        tx, ty = math.cos(math.radians(p.angle)), math.sin(math.radians(p.angle))
+        placed = False
+        for (gx, gy), items in groups:
+            if abs(tx * gy - ty * gx) > math.sin(math.radians(AXIS_SNAP_DEG)):
+                continue
+            us = [x * gx + y * gy for x, y in p.pts]; vs = [-x * gy + y * gx for x, y in p.pts]
+            v0, v1 = min(vs), max(vs)
+            if any(abs(v0 - it[2]) <= tol and abs(v1 - it[3]) <= tol for it in items):
+                items.append((p, (min(us), max(us)), v0, v1)); placed = True; break
+        if not placed:
+            us = [x * tx + y * ty for x, y in p.pts]; vs = [-x * ty + y * tx for x, y in p.pts]
+            groups.append(((tx, ty), [(p, (min(us), max(us)), min(vs), max(vs))]))
+    merged = 0
+    for (gx, gy), items in groups:
+        items.sort(key=lambda it: it[1][0])
+        i = 0
+        while i < len(items):
+            chain = [("item", items[i])]
+            j = i
+            while j + 1 < len(items):
+                gap = items[j + 1][1][0] - items[j][1][1]
+                if abs(gap) <= tol:
+                    chain.append(("item", items[j + 1]))
+                elif tol < gap * mm <= 3000.0:
+                    chain.append(("gap", (items[j][1][1], items[j + 1][1][0])))
+                    chain.append(("item", items[j + 1]))
+                else:
+                    break
+                j += 1
+            ok = len(chain) >= 3 and len(chain) % 2 == 1
+            if ok:
+                for k, (kind, it) in enumerate(chain):
+                    if k % 2 == 0 and kind != "item":
+                        ok = False; break
+                    if k % 2 == 1:
+                        a, b = (it[1] if kind == "item" else it)
+                        v0 = chain[k - 1][1][2]; v1 = chain[k - 1][1][3]
+                        cu, cv = (a + b) / 2, (v0 + v1) / 2
+                        cx, cy = cu * gx - cv * gy, cu * gy + cv * gx
+                        width_mm = (b - a) * mm
+                        near = [w for pt, w in tags if pt.distance(Point(cx, cy)) * mm <= TAG_MAX_DIST_MM]
+                        if not any(abs(w - width_mm) <= TAG_WIDTH_AGREE_MM for w in near):
+                            ok = False; break
+            if ok:
+                first, last = chain[0][1], chain[-1][1]
+                u0, u1, v0, v1 = first[1][0], last[1][1], first[2], first[3]
+                to_w = lambda u, v: (u * gx - v * gy, u * gy + v * gx)
+                body = [to_w(u0, v0), to_w(u1, v0), to_w(u1, v1), to_w(u0, v1)]
+                for k, (kind, it) in enumerate(chain):
+                    if k % 2 == 0:
+                        polys.remove(it[0])
+                    elif kind == "gap":
+                        a, b = it
+                        door = [to_w(a, v0), to_w(b, v0), to_w(b, v1), to_w(a, v1)]
+                        g = Polygon(door); sd, an = _rect_metrics(g)
+                        polys.append(_Poly(door, g, sides=sd, angle=an, layer="(gap)"))
+                g = Polygon(body); sd, an = _rect_metrics(g)
+                polys.append(_Poly(body, g, sides=sd, angle=an, layer="(merged)"))
+                merged += 1
+                i = j + 1
+            else:
+                i += 1
+    return merged
+
+
 def _floor_no(title: str) -> int | None:
     t = title.upper()
     if "ZEMİN" in t or "ZEMIN" in t:
@@ -347,15 +430,33 @@ def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool) -> R
     if mm is None:
         return ReadResult({"birim_metre": None, "kat": [], "pafta": []}, sorular)
 
+    # 1b) walls cut at openings (R2): merge chains that geometry AND tags agree on, then re-collect
+    n_merged = _merge_broken_walls(polys, texts, mm)
+    if n_merged:
+        rest = [p for p in polys if not p.kind]
+        elongated = [p for p in rest if p.sides[0] > 0 and p.sides[1] / p.sides[0] >= WALL_MIN_ASPECT]
+
     # 2) walls vs openings: an elongated polygon inside another elongated polygon is an opening
     for p in elongated:
         host = [q for q in elongated if q is not p and q.geom.area > p.geom.area
                 and q.geom.buffer(_EPS).intersection(p.geom).area >= OPENING_INSIDE_RATIO * p.geom.area]
         p.kind = "opening" if host else "wall"
-    # 3) columns: compact and column sized
+    # 3) compact rectangles (aspect < WALL_MIN_ASPECT, column sized): a wall stub or a column?
+    #    Square -> column. Otherwise the short side decides: as thick as the drawing's walls (within
+    #    STUB_THICKNESS_AGREE_MM) -> wall stub; otherwise -> column (e.g. a 30x60 column between 20 cm walls).
+    #    Before this, rectangles of aspect 2.0-2.5 fell through as unclassified and 20x32 wall stubs became columns.
+    wall_t = sorted({round(q.sides[0] * mm) for q in polys if q.kind == "wall"})
     for p in rest:
-        if not p.kind and p.sides[0] > 0 and p.sides[1] / p.sides[0] < COLUMN_MAX_ASPECT \
-                and p.sides[1] * mm <= COLUMN_MAX_SIDE_MM:
+        if p.kind or p.sides[0] <= 0 or p.sides[1] * mm > COLUMN_MAX_SIDE_MM:
+            continue
+        a = p.sides[1] / p.sides[0]
+        if a >= WALL_MIN_ASPECT:
+            continue
+        if a < COLUMN_SQUARE_ASPECT:
+            p.kind = "column"
+        elif any(abs(p.sides[0] * mm - t) <= STUB_THICKNESS_AGREE_MM for t in wall_t):
+            p.kind = "wall"
+        else:
             p.kind = "column"
     unknown = [p for p in rest if not p.kind]
     return _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m)

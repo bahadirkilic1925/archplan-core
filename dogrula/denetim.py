@@ -16,7 +16,7 @@ interval must have a section interval with both ends within the tolerance, and v
 Conventions the audit shares with the pipeline, stated explicitly (they are declarations, not readings):
   * storey heights come from the project declaration;
   * storeys are aligned on column anchors (>= 3 columns stacked within 1 mm), else on the envelope centre.
-    The audit finds columns in the raw plan with its OWN rule (near-square quadrilaterals of 200-1200 mm);
+    The audit finds columns in the raw plan with its OWN rule (compact quadrilaterals of 200-1200 mm, aspect < 2.5);
   * the plan's unit comes from $INSUNITS of the plan file (the reader infers it from geometry instead).
 """
 from __future__ import annotations
@@ -100,7 +100,22 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
     unit, frames, content, doors = _plan_frames(plan_path)
     if unit is None:
         raise ValueError("plan has no $INSUNITS; the audit does not guess units")
-    envs = [unary_union(c).bounds for c in content]
+    # model origin convention: floor-0 bbox-min of the WALLS. The audit finds walls with its own rule (elongated
+    # quadrilaterals, aspect >= 2.5); taking the bbox of ALL polygons was an instrument defect — a corner column
+    # of a rotated drawing sticks out of the walls by a few mm, and a section line nearly parallel to a face
+    # turns that into hundreds of mm along the line (adapted example, cut A: 243 mm).
+    def elongated(polys):
+        out_e = []
+        for g in polys:
+            r = g.minimum_rotated_rectangle
+            xs, ys = r.exterior.xy
+            e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5
+            e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5
+            if min(e1, e2) > 0 and max(e1, e2) / min(e1, e2) >= 2.5:
+                out_e.append(g)
+        return out_e or list(polys)
+
+    envs = [unary_union(elongated(c)).bounds for c in content]
     rx0, ry0, rx1, ry1 = envs[0]
     rc = ((rx0 + rx1) / 2, (ry0 + ry1) / 2)
 
@@ -114,7 +129,9 @@ def plan_intervals(plan_path: Path, hat_mm: tuple[tuple[float, float], tuple[flo
             xs, ys = r.exterior.xy
             e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5 * unit
             e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5 * unit
-            if 200.0 <= min(e1, e2) and max(e1, e2) <= 1200.0 and max(e1, e2) <= 1.2 * min(e1, e2):
+            # compact rectangles (aspect < 2.5), not only squares: 30x60 columns are common. A wall stub that
+            # passes too is still a valid anchor — anchoring only needs features that stack within 1 mm.
+            if 200.0 <= min(e1, e2) and max(e1, e2) <= 1200.0 and max(e1, e2) < 2.5 * min(e1, e2):
                 out_c.append((g.centroid.x, g.centroid.y))
         return out_c
 

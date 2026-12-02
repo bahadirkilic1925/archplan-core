@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from algi.a1.adaptor import cevir
@@ -16,6 +17,35 @@ from turet.kesit import kesit_dxf
 from turet.stil import yukle
 
 DEFAULT_DECLARATION = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
+
+
+def _building_axis(bina) -> float:
+    """Dominant wall direction (radians, mod 90 deg), length^2-weighted circular mean over all storeys."""
+    c = s_ = 0.0
+    for k in bina.katlar:
+        for w in k.duvarlar:
+            p = [(q.x, q.y) for q in w.prizma.taban.dis]
+            e = max(((p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) for i in range(len(p))), key=lambda v: math.hypot(*v))
+            a, L = math.atan2(e[1], e[0]), math.hypot(*e)
+            c += math.cos(4 * a) * L * L
+            s_ += math.sin(4 * a) * L * L
+    return math.atan2(s_, c) / 4.0 if (c or s_) else 0.0
+
+
+def _section_lines(bina) -> dict:
+    """A-A perpendicular to the building's dominant axis, B-B along it,
+    both through the centre offset by 350 mm. Drawn in the building's own axes, as an architect draws them: a line
+    in the sheet's x/y axes would cross the walls of a rotated drawing at a grazing angle."""
+    t = _building_axis(bina)
+    ux, uy = math.cos(t), math.sin(t)          # building axis
+    vx, vy = -uy, ux                           # perpendicular
+    pts = [(q.x, q.y) for k in bina.katlar for w in k.duvarlar for q in w.prizma.taban.dis]
+    us = [x * ux + y * uy for x, y in pts]
+    vs = [x * vx + y * vy for x, y in pts]
+    um, vm = (min(us) + max(us)) / 2, (min(vs) + max(vs)) / 2
+    w = lambda u, v: Nokta2(x=u * ux + v * vx, y=u * uy + v * vy)
+    return {"A": Hat(a=w(um + 350, min(vs) - 2000), b=w(um + 350, max(vs) + 2000)),
+            "B": Hat(a=w(min(us) - 2000, vm + 350), b=w(max(us) + 2000, vm + 350))}
 
 
 def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | None = None, ad: str | None = None) -> dict:
@@ -34,10 +64,7 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
     bina = bina.model_copy(update={"sorular": sorular})   # reader questions travel with the model
 
     stil = yukle()
-    x0, y0, x1, y1 = bina_zarf(bina)
-    xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
-    hatlar = {"A": Hat(a=Nokta2(x=xm + 350, y=y0 - 2000), b=Nokta2(x=xm + 350, y=y1 + 2000)),   # vertical cut
-              "B": Hat(a=Nokta2(x=x0 - 2000, y=ym + 350), b=Nokta2(x=x1 + 2000, y=ym + 350))}   # horizontal cut
+    hatlar = _section_lines(bina)
     bands = [(k.kot, k.kot + k.yukseklik) for k in bina.katlar]
     audit = {}
     for harf, hat in hatlar.items():
