@@ -48,7 +48,9 @@ These checks run in CI: `tests/test_kurgu_ev.py`.
 | **Roof plan:** hipped roof, flat terrace over the entrance | **Section B-B** |
 | ![roof plan](png/30_roof_plan.png) | ![section B](png/10_section_B-B.png) |
 
-All four elevations, both sections, the roof plan (DXF) and an IFC 4.3 model are in `cikti/`.
+All four elevations, both sections, the roof plan (DXF), a door/window schedule and room area table (CSV + DXF) and
+an IFC 4.3 model are in `cikti/`. Sections and elevations carry storey, overall height and width dimensions; all 33
+are re-measured from the drawn geometry by the dimension audit (PASS, max 0.1 mm).
 
 ## Independent audit
 

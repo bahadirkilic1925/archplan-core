@@ -15,6 +15,8 @@ from turet.cati_plani import cati_plani_dxf
 from turet.gorunus import bina_zarf, gorunus_dxf
 from turet.kesit import kesit_dxf
 from turet import liste
+from turet.stil import katman
+from dogrula.olcu_denetim import olcu_denetle
 from turet.stil import yukle
 
 DEFAULT_DECLARATION = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
@@ -76,8 +78,16 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
             audit[f"section_{harf}"] = {"ok": a.ok, "max_dev_mm": a.max_dev_mm, "bands": a.bands, "problems": a.problems}
         except ValueError as e:   # e.g. plan without $INSUNITS: the audit refuses to guess
             audit[f"section_{harf}"] = {"ok": None, "skipped": str(e)}
+    dims = {}
     for yon in ("on", "arka", "sag", "sol"):
         gorunus_dxf(bina, yon, stil, out / f"20_elevation_{yon}.dxf")
+    # G2 dimension audit: every DIMENSION re-measured from the geometry drawn in the same file (never the model)
+    for f in sorted(out.glob("10_section_*.dxf")) + sorted(out.glob("20_elevation_*.dxf")):
+        g = "kesit" if f.name.startswith("10_") else "gorunus"
+        body = {katman(stil, g, k)[0] for k in (("kesilen_duvar", "kesilen_kolon") if g == "kesit" else ("kutle",))}
+        d = olcu_denetle(f, katman(stil, g, "olcu")[0], body)
+        dims[f.stem] = {"ok": d.ok, "n": d.n, "max_dev_mm": d.max_dev_mm, "problems": d.problems}
+    audit["dimensions"] = dims
     cati_plani_dxf(bina, stil, out / "30_roof_plan.dxf", hatlar=hatlar)
     schedules = liste.write_csv(bina, out)
     liste.write_dxf(bina, out / "50_schedules.dxf")
@@ -91,7 +101,10 @@ def run(plan: Path, out: Path, proje: dict | None = None, denizlik_m: float | No
                "roof_planes": len(bina.cati.yuzeyler) if bina.cati else 0, "ifc_errors": ifc_v.get("hata"),
                "schedules": schedules,
                "independent_audit": {k: ("SKIPPED" if v.get("ok") is None else f"{'PASS' if v['ok'] else 'FAIL'} (max {v['max_dev_mm']} mm)")
-                                     for k, v in audit.items()}}
+                                     for k, v in audit.items() if k != "dimensions"},
+               "dimension_audit": (f"{'PASS' if all(v['ok'] for v in dims.values()) else 'FAIL'} "
+                                   f"({sum(v['n'] for v in dims.values())} dimensions in {len(dims)} drawings, "
+                                   f"max {max((v['max_dev_mm'] for v in dims.values()), default=0.0)} mm)")}
     (out / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     return summary
 

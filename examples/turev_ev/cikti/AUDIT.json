@@ -60,5 +60,43 @@
    }
   ],
   "problems": []
+ },
+ "dimensions": {
+  "10_section_A-A": {
+   "ok": true,
+   "n": 8,
+   "max_dev_mm": 0.1,
+   "problems": []
+  },
+  "10_section_B-B": {
+   "ok": true,
+   "n": 8,
+   "max_dev_mm": 0.1,
+   "problems": []
+  },
+  "20_elevation_arka": {
+   "ok": true,
+   "n": 7,
+   "max_dev_mm": 0.2,
+   "problems": []
+  },
+  "20_elevation_on": {
+   "ok": true,
+   "n": 8,
+   "max_dev_mm": 0.2,
+   "problems": []
+  },
+  "20_elevation_sag": {
+   "ok": true,
+   "n": 7,
+   "max_dev_mm": 0.1,
+   "problems": []
+  },
+  "20_elevation_sol": {
+   "ok": true,
+   "n": 8,
+   "max_dev_mm": 0.2,
+   "problems": []
+  }
  }
 }

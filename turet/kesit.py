@@ -15,6 +15,7 @@ from bina.geometri.prizma import Hat, Dikdortgen2, kesit_bina
 from bina.geometri.cokgen import shapely_e
 from turet.stil import katman
 from turet.dxf_cikti import Cizim
+from turet.olcu import olculer, ciz as olcu_ciz
 
 
 @dataclass(frozen=True)
@@ -241,6 +242,15 @@ def kesit_dxf(bina: Bina, hat: Hat, harf: str, stil: dict, yol: Path, notlar_ek:
         c.cokgen(list(o.cokgen), ad, kapali=o.kapali)
     for metin, u, z, h, k in bilgi["yazilar"]:
         c.yazi(metin, u, z, h, katman(stil, "kesit", k)[0])
+    # G2: dimensions on drawn geometry only (re-measured by dogrula/olcu_denetim.py)
+    yapi = [o for o in ogeler if o.katman not in ("kot", "yazi")]
+    olc = olculer(bina, [q for o in yapi for q in o.cokgen],
+                  [q for o in ogeler if o.katman in ("kesilen_duvar", "kesilen_kolon") for q in o.cokgen],
+                  stil["kesit"], bilgi.get("mahya_kotu"))
+    ad_olcu, lw_o, renk_o = katman(stil, "kesit", "olcu")
+    c.katman(ad_olcu, lw_o, renk_o)
+    olcu_ciz(c, olc, ad_olcu, float(stil["kesit"]["olcu_yazi_h_mm"]))
+    bilgi["olcu"] = len(olc)
     ust = max((kat.kot + kat.yukseklik for kat in bina.katlar), default=0.0)
     ust = max(ust, bilgi.get("mahya_kotu") or 0.0)
     c.yazi(stil["kesit"]["baslik"].format(harf=harf), 0.0, ust + 1500.0, float(stil["kesit"]["baslik_h_mm"]), katman(stil, "kesit", "yazi")[0])

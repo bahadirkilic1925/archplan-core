@@ -15,6 +15,7 @@ from bina.geometri.prizma import Hat, izdusum
 from bina.geometri.cokgen import shapely_e
 from turet.stil import katman
 from turet.dxf_cikti import Cizim
+from turet.olcu import olculer, ciz as olcu_ciz
 
 YONLER = ("on", "arka", "sag", "sol")
 ADLAR = {"on": "ÖN", "arka": "ARKA", "sag": "SAĞ", "sol": "SOL"}
@@ -250,6 +251,14 @@ def gorunus_dxf(bina: Bina, yon: str, stil: dict, yol: Path, notlar_ek: list[str
         c.yazi(metin, u, z, h, katman(stil, "gorunus", k)[0])
     u0, z0, u1, z1 = bilgi["zemin_cizgisi"]
     c.cizgi(u0, z0, u1, z1, katman(stil, "gorunus", "tabii_zemin")[0])
+    # G2: dimensions on drawn geometry only (re-measured by dogrula/olcu_denetim.py)
+    yapi = [o for o in ogeler if o.katman not in ("kot", "yazi")]
+    olc = olculer(bina, [q for o in yapi for q in o.cokgen],
+                  [q for o in ogeler if o.katman == "kutle" for q in o.cokgen], stil["gorunus"], bilgi.get("mahya_kotu"))
+    ad_olcu, lw_o, renk_o = katman(stil, "gorunus", "olcu")
+    c.katman(ad_olcu, lw_o, renk_o)
+    olcu_ciz(c, olc, ad_olcu, float(stil["gorunus"]["olcu_yazi_h_mm"]))
+    bilgi["olcu"] = len(olc)
     c.yazi(stil["gorunus"]["baslik"].format(ad=stil["gorunus"].get("adlar", ADLAR)[yon]), 0.0, ust + 1500.0, float(stil["gorunus"]["baslik_h_mm"]), katman(stil, "gorunus", "yazi")[0])
     c.kaydet(yol)
     bilgi["sayim"] = dict(c.sayim)

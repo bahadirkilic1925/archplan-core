@@ -17,6 +17,11 @@ kesit:
     cati_arkada:     {ad: A-SECT-ROOF-BEYOND, lw: 13, renk: 1}
     kot:             {ad: A-ANNO-LEVL,        lw: 13, renk: 7}
     yazi:            {ad: A-ANNO-TEXT,        lw: -3, renk: 3}
+    olcu:            {ad: A-ANNO-DIMS,        lw: 13, renk: 2}
+  olcu_zincir_mm: 3000       # storey dimension chain, left of the drawing
+  olcu_toplam_mm: 4200       # overall height, left of the chain
+  olcu_alt_mm: 1500          # overall width, below +-0.00
+  olcu_yazi_h_mm: 200
   pencere_kasa_mm: 40        # window frame depth drawn in section
   kapi_ustluk_mm: 100        # door head (lintel) square in section
   kot_yazi_x_mm: -1500       # level-tag x position
@@ -37,6 +42,11 @@ gorunus:
     cati:            {ad: A-ELEV-ROOF,        lw: 35, renk: 30}
     oluk:            {ad: A-ROOF-GUTR,        lw: 18, renk: 3}
     yazi:            {ad: A-ANNO-TEXT,        lw: -3, renk: 3}
+    olcu:            {ad: A-ANNO-DIMS,        lw: 13, renk: 2}
+  olcu_zincir_mm: 3000
+  olcu_toplam_mm: 4200
+  olcu_alt_mm: 1500
+  olcu_yazi_h_mm: 200
   derinlik_ince_mm: 500      # more than 0.5 m behind the front face -> one pen thinner
   uzak_mm: 4000
   ortulme_orani: 0.5         # an opening hidden by a wall in front for more than this share is not drawn

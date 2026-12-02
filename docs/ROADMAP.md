@@ -49,8 +49,12 @@ are still reported, not split.
 *Accept:* synthetic stairs. Riser count and tread positions match the plan projection at 1 mm and are audited
 by the independent channel.
 
-**G2 · Dimension lines on sections and elevations.** Overall and storey dimensions as DXF DIMENSION entities.
-*Accept:* every dimension value is re-measured from the drawn geometry by the audit and agrees at 1 mm.
+**G2 · Dimension lines on sections and elevations.** *Done.* A storey chain, overall height and overall width as
+DXF DIMENSION entities (cm, one decimal), placed only on levels that are drawn: where the facade has no line at the
+plinth, the chain runs from ±0.00 to the first floor in one link rather than pointing at nothing (`turet/olcu.py`).
+`dogrula/olcu_denetim.py` re-measures every dimension from the same file at 1 mm and is in `AUDIT.json`; examples:
+fictional house 33 dimensions max 0.1 mm, adapted house 46 max 0.2 mm. Still open: opening widths and wall
+thicknesses on sections.
 
 **G3 · Foundation and plinth band.** The section currently ends at ±0.00.
 *Accept:* a declared plinth height and foundation depth are drawn. Undeclared values become questions, not defaults.

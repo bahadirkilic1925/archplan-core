@@ -44,6 +44,7 @@ def test_pipeline_sections_pass_the_independent_audit(draft, tmp_path):
     assert s["independent_audit"]["section_A"].startswith("PASS")
     assert s["independent_audit"]["section_B"].startswith("PASS")
     assert s["questions"] == 0 and s["ifc_errors"] == 0
+    assert s["dimension_audit"].startswith("PASS"), s["dimension_audit"]
 
 
 def test_opening_schedule_equals_the_design(draft, tmp_path):

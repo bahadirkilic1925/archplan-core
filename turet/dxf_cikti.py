@@ -62,7 +62,7 @@ class Cizim:
         nx, ny = -math.sin(r), math.cos(r)
         base = ((x0 + nx * ofset_mm) * MM_CM, (y0 + ny * ofset_mm) * MM_CM)
         d = self.msp.add_linear_dim(base=base, p1=(x0 * MM_CM, y0 * MM_CM), p2=(x1 * MM_CM, y1 * MM_CM), angle=aci, dimstyle="EZDXF",
-                                    dxfattribs={"layer": ad}, override={"dimtxt": yazi_mm * MM_CM, "dimasz": yazi_mm * MM_CM * 0.6, "dimdec": 0})
+                                    dxfattribs={"layer": ad}, override={"dimtxt": yazi_mm * MM_CM, "dimasz": yazi_mm * MM_CM * 0.6, "dimdec": 1, "dimzin": 8, "dimlfac": 1.0})   # cm, one decimal = 1 mm, trailing zeros off; EZDXF style ships dimlfac 100 (metre drawings)
         d.render()
         self._say(ad)
 
