@@ -43,7 +43,7 @@ green on the first run; [what it found →](examples/turev_ev/)
 
 **Highlights**
 
-- **Measured, not claimed:** **3,879 of 3,900 randomised buildings round-trip at 1 mm** across 13 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, deleted door/window tags, and a *messy* row that composes them with grid lines, dimensions, hatches and furniture. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails and [one change to the comparison method](docs/benchmark/README.md) (3,808 under the earlier one; both counts are reported on every row).
+- **Measured, not claimed:** **3,880 of 3,900 randomised buildings round-trip at 1 mm** across 13 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, deleted door/window tags, and a *messy* row that composes them with grid lines, dimensions, hatches and furniture. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails and [one change to the comparison method](docs/benchmark/README.md) (3,809 under the earlier one; both counts are reported on every row).
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
@@ -125,19 +125,19 @@ cases attempted, so crashes and missing models count as failures. Per-case data:
 
 | perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case | origin-anchored ¹ |
 |---|---|---|---|---|---|---|---|
-| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.234 | 300 |
-| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.216 | 300 |
-| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.225 | 300 |
-| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.219 | 300 |
-| `rot_0.5` | **300 / 300** | — | 0.0883 | 0.1369 | 3.0 | 0.237 | 300 |
-| `rot_30` | **300 / 300** | — | 0.0662 | 0.1143 | 3.0 | 0.242 | 300 |
-| `jitter_0.1` | **300 / 300** | — | 0.1647 | 0.2868 | 3.0 | 0.226 | 300 |
-| `jitter_0.5` | **280 / 300** | over_1mm 20 | 0.728 | 1.3146 | 3.0 | 0.232 | 209 |
-| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.191 | 300 |
-| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.25 | 300 |
-| `broken_walls` | **299 / 300** | element_count 1 | 0.0 | 0.0 | 3.0 | 0.278 | 299 |
-| `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.269 | 300 |
-| `messy` | **300 / 300** | — | 0.1729 | 0.2852 | 3.0 | 0.302 | 300 |
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.437 | 300 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.401 | 300 |
+| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.408 | 300 |
+| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.391 | 300 |
+| `rot_0.5` | **300 / 300** | — | 0.0883 | 0.1369 | 3.0 | 0.433 | 300 |
+| `rot_30` | **300 / 300** | — | 0.0662 | 0.1143 | 3.0 | 0.441 | 300 |
+| `jitter_0.1` | **300 / 300** | — | 0.1647 | 0.2868 | 3.0 | 0.246 | 300 |
+| `jitter_0.5` | **280 / 300** | over_1mm 20 | 0.728 | 1.3146 | 3.0 | 0.205 | 209 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.217 | 300 |
+| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.455 | 300 |
+| `broken_walls` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.522 | 300 |
+| `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.452 | 300 |
+| `messy` | **300 / 300** | — | 0.1729 | 0.2852 | 3.0 | 0.532 | 300 |
 
 ¹ passed when the model's origin convention (floor-0 wall bbox min) is compared with the truth's instead of aligning the building by one translation; see docs/benchmark/README.md.
 
@@ -151,7 +151,9 @@ How to read it:
 - `broken_walls`: every wall is cut at its openings; a window keeps its glazing rectangle in the gap, a door leaves
   an empty gap with a leaf line and a swing arc. Pieces are re-joined only where the gap agrees with the written
   width of a nearby tag within 5 mm, so geometry and text must both say so. Before: 0 / 20 on the development seed.
-  One case of 300 still fails ([#2](https://github.com/bahadirkilic1925/archplan-core/issues/2)).
+  The last failing case ([#2](https://github.com/bahadirkilic1925/archplan-core/issues/2)) was a U plan whose 3000 mm
+  courtyard gap lies on the same face lines as two walls: that untagged gap rejected the whole chain. It now ends the
+  chain instead, and the confirmed part before it is merged (299 → 300 / 300).
 - `clutter` adds what real drafts carry and the reader must ignore: a structural grid through every column, dimensions,
   column hatches, furniture blocks, area labels and notes. `messy` draws one wall style per case (polygons, loose
   line pairs, or cut at openings) and composes it with clutter, office layer names, 0.5° rotation and 0.1 mm noise.

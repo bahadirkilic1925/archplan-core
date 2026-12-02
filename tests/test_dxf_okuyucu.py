@@ -232,3 +232,23 @@ def test_square_column_as_thick_as_the_wall_stays_a_column(tmp_path):
     k = r.sozluk["kat"][0]
     assert len(k["kolon"]) == len(truth.kat(0).kolonlar)
     assert len(k["duvar_govde"]) == len(truth.kat(0).duvarlar)
+
+
+def test_untagged_gap_ends_a_chain_without_rejecting_it(tmp_path):
+    """Benchmark seed 7, `broken_walls` case 265: in a U plan whose courtyard is exactly 3000 mm wide, the two back
+    walls lie on the same face lines. The courtyard gap has no tag, so it must END the chain, not reject the
+    tag-confirmed window before it (the wall was left in three pieces)."""
+    import random
+    from dogrula.benchmark import _perturb
+    p = Parametre(sekil="U", govde=(9000.0, 7900.0), kanat=(3000.0, 5500.0), kat_sayisi=1, kat_yukseklik=3200.0,
+                  duvar_kalinlik=300.0, kolon=500.0, kapi=(900.0, 2100.0), pencere=(1200.0, 1400.0, 900.0),
+                  mahal_sayisi=1)
+    truth = uret(p)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "broken.dxf"
+    dxf_yaz(truth, raw)
+    _perturb(raw, f, "broken_walls", random.Random(0))
+    r, got = _read(f)
+    T = _aligned(truth, got)
+    kt, kg = truth.kat(0), got.katlar[0]
+    assert len(kg.duvarlar) == len(kt.duvarlar)
+    assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM

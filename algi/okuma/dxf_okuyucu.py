@@ -348,20 +348,27 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
                 else:
                     break
                 j += 1
-            ok = len(chain) >= 3 and len(chain) % 2 == 1
-            if ok:
-                for k, (kind, it) in enumerate(chain):
-                    if k % 2 == 0 and kind != "item":
-                        ok = False; break
-                    if k % 2 == 1:
-                        a, b = (it[1] if kind == "item" else it)
-                        v0 = chain[k - 1][1][2]; v1 = chain[k - 1][1][3]
-                        cu, cv = (a + b) / 2, (v0 + v1) / 2
-                        cx, cy = cu * gx - cv * gy, cu * gy + cv * gx
-                        width_mm = (b - a) * mm
-                        near = [w for pt, w in tags if pt.distance(Point(cx, cy)) * mm <= TAG_MAX_DIST_MM]
-                        if not any(abs(w - width_mm) <= TAG_WIDTH_AGREE_MM for w in near):
-                            ok = False; break
+            # the chain ends at its first position that is not wall / tag-confirmed opening / wall ...: a gap without
+            # a matching tag is a BREAK between two walls, not a reason to reject the confirmed part before it
+            # (benchmark broken_walls case 265: a U plan's 3000 mm courtyard gap on the same face lines as two walls
+            # made the whole chain fail, so a wall cut by a confirmed window was left in three pieces)
+            good = 0
+            for k, (kind, it) in enumerate(chain):
+                if k % 2 == 0 and kind != "item":
+                    break
+                if k % 2 == 1:
+                    a, b = (it[1] if kind == "item" else it)
+                    v0 = chain[k - 1][1][2]; v1 = chain[k - 1][1][3]
+                    cu, cv = (a + b) / 2, (v0 + v1) / 2
+                    cx, cy = cu * gx - cv * gy, cu * gy + cv * gx
+                    width_mm = (b - a) * mm
+                    near = [w for pt, w in tags if pt.distance(Point(cx, cy)) * mm <= TAG_MAX_DIST_MM]
+                    if not any(abs(w - width_mm) <= TAG_WIDTH_AGREE_MM for w in near):
+                        break
+                good = k + 1
+            chain = chain[:good - (good % 2 == 0)] if good else []   # end on a wall piece
+            ok = len(chain) >= 3
+            j = i + sum(1 for kind, _ in chain if kind == "item") - 1
             if ok:
                 first, last = chain[0][1], chain[-1][1]
                 u0, u1, v0, v1 = first[1][0], last[1][1], first[2], first[3]
