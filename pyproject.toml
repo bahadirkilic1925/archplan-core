@@ -26,7 +26,7 @@ pythonpath = ["."]
 addopts = "-q"
 
 [tool.setuptools]
-packages = ["bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "turet", "turet.stil"]
+packages = ["archplan", "bina", "bina.geometri", "algi", "algi.a1", "algi.okuma", "dogrula", "dogrula.sentetik", "turet", "turet.stil"]
 py-modules = ["cli", "pipeline", "demo"]
 
 [tool.setuptools.package-data]
@@ -44,12 +44,12 @@ ignore = ["E501", "E702", "E731", "E741", "B905"]
 
 [tool.mypy]
 python_version = "3.10"
-files = ["bina", "algi", "dogrula", "turet", "pipeline.py", "cli.py", "demo.py"]
+files = ["archplan", "bina", "algi", "dogrula", "turet", "pipeline.py", "cli.py", "demo.py"]
 ignore_missing_imports = true   # ezdxf, shapely and ifcopenshell ship partial or no stubs
 warn_unused_ignores = true
 
 [tool.coverage.run]
-source = ["bina", "algi", "dogrula", "turet", "pipeline", "cli"]
+source = ["archplan", "bina", "algi", "dogrula", "turet", "pipeline", "cli"]
 
 [tool.coverage.report]
 fail_under = 85

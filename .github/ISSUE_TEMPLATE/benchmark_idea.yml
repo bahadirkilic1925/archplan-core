@@ -1,0 +1,21 @@
+name: Benchmark row or perturbation idea
+description: A way drafts arrive that the benchmark does not cover yet
+labels: [benchmark]
+body:
+  - type: textarea
+    id: habit
+    attributes:
+      label: Drafting habit
+      description: What real drafts do (e.g. walls drawn as hatches, doors as blocks without a gap).
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: How to measure it
+      description: How to generate it from the synthetic model, and what counts as a pass (the threshold is 1 mm).
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected failure class
+      description: What you think the reader does today (crash, wrong element, over 1 mm, question).

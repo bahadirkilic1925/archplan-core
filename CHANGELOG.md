@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/). Every claim of improvement cites the benchmark (seed 7,
+n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIBUTING.md).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-02
+
+First tagged release. Not published to PyPI; install from source (`pip install -e .`).
+
+### Reading (draft floor-plan DXF → model)
+- Geometry-first reader: walls, columns, door/window openings, rooms and sheet frames are classified by shape;
+  layer names only add score. The drawing unit is inferred from wall thickness and cross-checked with `$INSUNITS`.
+- Walls drawn as loose line pairs (R1), walls cut at every opening (R2), rectangular columns, noisy and rotated
+  drafts (R5), storeys stacked by column anchors (R4), sheet-leak repair between neighbouring storey sheets.
+- Unknowns come back as questions (sill height, storey alignment, two room names in one region); provisional
+  values are marked and visible.
+- Wall ends seated on the element they stop at, so the wall union has one hole per room (V6).
+
+### Model
+- pydantic building model with `kaynak` (source) and `guven` (confidence) on every element; invariants checked on
+  every build. Straight-skeleton roof; slabs, beams, parapets; IFC 4.3 export re-opened and triangulated.
+
+### Drawings (from the model only)
+- Two sections, four elevations, roof plan; line weight separates cut / beyond / far.
+- Storey, overall-height and width dimensions on sections and elevations (G2).
+- Door/window schedule (types D/W/O by width, height, sill) and room area table, as CSV and one DXF sheet.
+
+### Verification
+- Independent audits that read FILES only, never the model: section vs raw plan, elevation openings vs raw plan
+  (V1), roof-plan eaves vs raw top storey + declared eaves (V2), every dimension re-measured from its own drawing.
+  Each has mutation tests that show it fails when it should.
+- Benchmark: **3,880 / 3,900** randomised buildings round-trip at 1 mm over 13 perturbations (3,809 when the
+  model's origin is compared instead of aligning each building by one translation; both counts are on every row).
+  `jitter_0.5` is the open row: 280 / 300.
+
+### Quality
+- English public API in the `archplan` package (`run`, `read_plan`, `build_model`, `Declarations`, schedules,
+  IFC, audits); the step-by-step model is byte-identical to the pipeline's.
+- ruff and mypy clean and enforced in CI; tests with a coverage gate (fails under 85 %, measured 91 %);
+  benchmark smoke run on every push with numeric warnings as errors.
+
+### Fixed
+- Storey dimension chain started at ±0.00 while the overall height started at the lowest drawn line, so on a
+  building without a plinth the chain was 120 mm short; found by the dimension audit on `archplan demo`. The demo
+  now exits non-zero when any audit fails, and CI checks the dimension audit.
+
+### Removed
+- `olcut/`, a measurement-contract schema nothing imported.
+
+[Unreleased]: https://github.com/bahadirkilic1925/archplan-core/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/bahadirkilic1925/archplan-core/releases/tag/v0.1.0

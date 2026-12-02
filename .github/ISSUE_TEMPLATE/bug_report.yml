@@ -1,0 +1,35 @@
+name: Wrong reading or failing drawing
+description: The reader, a generator or an audit got a drawing wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach real project data, client names or identifying building geometry.
+        A synthetic drawing (`archplan demo`, `dogrula/sentetik`) or a modified one is ideal.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong
+      description: Which element, which storey, by how much (mm), and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The command (`archplan run ...` / `archplan demo ...`) and its declarations, or a seed + benchmark row.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: audit
+    attributes:
+      label: summary.json / AUDIT.json
+      description: The `independent_audit` and `dimension_audit` lines, and any question that looks wrong.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`python -c \"import archplan; print(archplan.__version__)\"` or the commit"

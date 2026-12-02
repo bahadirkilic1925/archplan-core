@@ -20,7 +20,7 @@ from turet.gorunus import gorunus_dxf, gorunus_hat
 from turet.kesit import kesit_dxf
 from turet.stil import katman, yukle
 
-DEFAULT_DECLARATION = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
+DEFAULT_DECLARATION: dict[str, Any] = {"kat_yuksekligi": 2.8, "subasman": 0.0, "cati_egimi": 33, "sacak_genisligi": 0.6, "kademe": False}
 
 
 def _building_axis(bina) -> float:

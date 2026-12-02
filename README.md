@@ -62,7 +62,7 @@ pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
 archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
-pytest --cov                                      # 250 tests; CI fails under 85 % coverage
+pytest --cov                                      # 256 tests; CI fails under 85 % coverage
 ruff check . && mypy                              # both run in CI and must be clean
 ```
 
@@ -71,6 +71,26 @@ schedule and a room area table (CSV + one DXF sheet), `model.json`, `AUDIT.json`
 `QUESTIONS.md`, the open questions the pipeline
 could not answer from the drawing. Open `docs/viewer/` through any static server
 (`python -m http.server`) and load the `model.json` to inspect the model in 3D.
+
+### Python API
+
+The `archplan` package is the English entry point; it returns the same objects the pipeline uses.
+
+```python
+import archplan
+
+decl = archplan.Declarations(storey_height_m=3.0, plinth_m=0.45, roof_pitch_pct=33, eaves_m=0.6)
+summary = archplan.run("draft.dxf", "out", decl, sill_m=0.9)      # whole chain + every audit
+
+read = archplan.read_plan("draft.dxf", sill_m=0.9)                # or step by step
+building, questions = archplan.build_model(read, decl)            # questions: what the drawing did not settle
+archplan.write_ifc(building, "model.ifc")
+schedule = archplan.opening_schedule(building)                    # D1, W1 ... with width, height, sill, count
+```
+
+The audits are exposed too (`audit_section`, `audit_elevation`, `audit_roof_plan`, `audit_dimensions`); they take
+file paths, never a model. `tests/test_api.py` checks that the step-by-step model is byte-identical to the one `run`
+writes.
 
 ## Pipeline
 
@@ -123,7 +143,8 @@ reader or the generators.
 | Independent audit: section vs raw plan at 1 mm, through doors too; fails on a 5 mm shift, a deleted wall, a plan without units | `tests/test_denetim.py` |
 | Elevation audit: openings on each facade FILE vs the raw plan at 1 mm, with the audit's own visibility rule (ray casting from the viewer, the style's declared hiding ratios); passes on every demo shape incl. a setback; fails on a window 5 mm off, a deleted window, and hidden windows that are drawn | `tests/test_gorunus_denetim.py` |
 | Roof-plan audit: the eaves outline in the roof-plan FILE vs the raw plan's top storey offset by the declared eaves, 1 mm; fails on eaves 5 mm off, 5 mm too wide, or a roof on the wrong storey's outline (setback) | `tests/test_cati_denetim.py` |
-| Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider | `tests/test_olcu.py` |
+| Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider; passes with and without a plinth (ground slab below ±0.00) | `tests/test_olcu.py` |
+| English API (`archplan`) builds a model byte-identical to the pipeline's and its audits return the pipeline's numbers | `tests/test_api.py` |
 | CLI end to end (`archplan demo`, `archplan run`) | `tests/test_cli.py` |
 
 ## Benchmark
@@ -263,6 +284,7 @@ noise-robust classification (the failing `jitter_0.5` row), an elevation audit, 
 
 | Path | Contents |
 |---|---|
+| `archplan/` | English public API: `run`, `read_plan`, `build_model`, `Declarations`, schedules, IFC, audits |
 | `algi/okuma/` | standalone geometry-first DXF reader |
 | `algi/a1/` | reader dictionary → model; outline, structure (slabs, beams, roof), sheet-leak repair |
 | `bina/` | model schema (pydantic), invariants, geometry (polygons, prisms, straight skeleton), IFC export |
@@ -271,7 +293,7 @@ noise-robust classification (the failing `jitter_0.5` row), an elevation audit, 
 | `kurallar/` | tolerances and structural defaults (data, not code) |
 | `pipeline.py`, `cli.py` | the chain as one function, and the `archplan` command |
 
-Identifiers are Turkish, since the product serves Turkish practices. A short glossary: *bina* building ·
+Internal identifiers are Turkish, since the product serves Turkish practices; the `archplan` package is the English API. A short glossary: *bina* building ·
 *kat* storey · *duvar* wall · *kolon* column · *boşluk* opening · *kapı/pencere* door/window ·
 *mahal* room · *çatı* roof · *kesit* section · *görünüş* elevation · *soru* question ·
 *kaynak/güven* source/confidence · *beyan* declaration.
