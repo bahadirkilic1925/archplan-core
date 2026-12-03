@@ -12,6 +12,8 @@ from bina.geometri.birlesme import seat_wall_ends
 from bina.geometri.cokgen import birlesim, shapely_e
 from bina.sema import Bina, Bosluk, Cokgen, Duvar, Kat, Kolon, Merdiven, Meta, Nokta2, Prizma, Riht, Soru
 
+RISER_MM = (140.0, 220.0)   # physical plausibility of storey height / riser count; outside it the flight is a question
+
 
 def proje_oku(yaml_yolu) -> dict:
     p = Path(yaml_yolu) if yaml_yolu else None
@@ -146,6 +148,13 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None
             if not kv.get("sinir") or len(kv["sinir"]) < 3:
                 continue
             rs = [Riht(a=c.nokta(*r[0]), b=c.nokta(*r[1])) for r in kv.get("rihtlar") or []] or None
+            if rs and not RISER_MM[0] <= yuk / len(rs) <= RISER_MM[1]:
+                # a short flight (entrance steps, a split level) or part of a stair: storey / N is not a riser
+                sorular.append(Soru(nerede=f"kat{no}:{kv['kimlik']}", ne="merdiven rıht yüksekliği",
+                                    ayrinti=f"{len(rs)} rıht kat yüksekliğini ({yuk:.0f} mm) {yuk / len(rs):.0f} mm "
+                                            f"rıhtlarla çıkmaz ({RISER_MM[0]:.0f}-{RISER_MM[1]:.0f} mm dışı); "
+                                            "yalnız kova modellendi"))
+                rs = None
             # riser height: the DECLARED storey height split over the drawn risers (the flight reaches the storey above)
             merdivenler.append(Merdiven(id=f"kat{no}-merdiven-{kv['kimlik']}", prizma=kova_prizma(kv, c, z0, yuk),
                                         rihtlar=rs, riht_yukseklik=yuk / len(rs) if rs else None,

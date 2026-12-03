@@ -87,6 +87,7 @@ class _StairRun:
     """Riser lines of one straight flight, in drawing units, ordered across the run (G1)."""
     lines: list[tuple[tuple[float, float], tuple[float, float]]]
     up: bool | None = None                     # True: the order above runs bottom -> top; None: not settled
+    goes_on: bool = False                      # step number N+1 stands near: the stair continues past this run
 
 
 @dataclass
@@ -172,6 +173,8 @@ def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float],
 STAIR_MIN_RISERS = 4                       # fewer parallel lines are not taken as a flight
 STAIR_REL_TOL = 0.02                       # equal length, equal spacing, aligned ends: relative to length / spacing
 STAIR_GOING_PER_WIDTH = (0.1, 0.6)         # spacing / line length of a flight (e.g. 280 / 1000); unit-free
+STAIR_NOSING_PER_GOING = 0.25              # a twin line this close (relative to the going) is the tread's nosing
+STAIR_GOES_ON_PER_WIDTH = 2.0              # number N+1 within this many line lengths of the run: the stair goes on
 _STEP_NO = re.compile(r"^\s*(\d{1,2})\s*$")
 
 
@@ -181,6 +184,10 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
     equal length, with aligned ends and equal spacing, the spacing a step's going for that length. Wall faces drawn
     as lines come in pairs with unequal gaps and do not form such a run. The step numbers next to the lines give the
     direction (1 = bottom step); without them the flight's direction is not settled.
+
+    Offices often draw each step as a twin line: the tread's nosing and, a few cm up the flight, the riser. Two runs
+    of the same count and going, offset by at most STAIR_NOSING_PER_GOING of the going, are one flight; its risers
+    are the upper line of each twin, so the twin is settled only together with the direction.
     Returns (runs, the segments that are not risers)."""
     L = []
     for i, (a, b, _) in enumerate(segs):
@@ -189,7 +196,7 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
         if n > 0:
             L.append((i, a, b, n, math.degrees(math.atan2(dy, dx)) % 180.0))
     used: set[int] = set()
-    runs: list[_StairRun] = []
+    lanes: list[list[tuple[float, int, tuple[float, float], tuple[float, float]]]] = []
     for i, a, b, n, g in sorted(L, key=lambda t: -t[3]):
         if i in used:
             continue
@@ -205,52 +212,118 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
             m = ((a2[0] + b2[0]) / 2 - a[0]) * -ty + ((a2[1] + b2[1]) / 2 - a[1]) * tx
             grp.append((m, j, a2, b2))
         grp.sort()
-        # the longest chain of equal steps that contains line i
+        # the longest chain of equal steps that contains line i; lines in between (the other line of a twin, a grid
+        # line) are stepped over, not allowed to split the flight
         k = next(q for q, t in enumerate(grp) if t[1] == i)
         best: list = [grp[k]]
-        for lo in range(max(0, k - 1), k + 1):
-            if lo + 1 >= len(grp):
-                continue
-            step = grp[lo + 1][0] - grp[lo][0]
-            if not (STAIR_GOING_PER_WIDTH[0] * n <= step <= STAIR_GOING_PER_WIDTH[1] * n):
-                continue
-            chain = [grp[lo], grp[lo + 1]]
-            for t in grp[lo + 2:]:
-                if abs(t[0] - chain[-1][0] - step) <= STAIR_REL_TOL * step:
-                    chain.append(t)
-                elif t[0] - chain[-1][0] > step * (1 + STAIR_REL_TOL):
-                    break
-            q = lo
-            while q - 1 >= 0 and abs(chain[0][0] - grp[q - 1][0] - step) <= STAIR_REL_TOL * step:
-                chain.insert(0, grp[q - 1]); q -= 1
-            if any(t[1] == i for t in chain) and len(chain) > len(best):
-                best = chain
+        for lo in range(max(0, k - 2), k + 1):
+            for hi in (lo + 1, lo + 2):
+                if hi >= len(grp):
+                    continue
+                step = grp[hi][0] - grp[lo][0]
+                if not (STAIR_GOING_PER_WIDTH[0] * n <= step <= STAIR_GOING_PER_WIDTH[1] * n):
+                    continue
+                chain = [grp[lo], grp[hi]]
+                for t in grp[hi + 1:]:
+                    if abs(t[0] - chain[-1][0] - step) <= STAIR_REL_TOL * step:
+                        chain.append(t)
+                    elif t[0] - chain[-1][0] > step * (1 + STAIR_REL_TOL):
+                        break
+                for t in reversed(grp[:lo]):
+                    if abs(chain[0][0] - t[0] - step) <= STAIR_REL_TOL * step:
+                        chain.insert(0, t)
+                    elif chain[0][0] - t[0] > step * (1 + STAIR_REL_TOL):
+                        break
+                if any(t[1] == i for t in chain) and len(chain) > len(best):
+                    best = chain
         if len(best) < STAIR_MIN_RISERS:
             continue
         used.update(t[1] for t in best)
-        lines = [(t[2], t[3]) for t in best]
-        runs.append(_StairRun(lines, _step_order(lines, texts)))
+        lanes.append(best)
+
+    def mid(t):
+        return ((t[2][0] + t[3][0]) / 2, (t[2][1] + t[3][1]) / 2)
+
+    def twin_offset(A, B) -> float | None:
+        """Offset of lane B from lane A along A's order, if B is A's nosing/riser twin."""
+        if len(A) != len(B):
+            return None
+        (ax, ay), (bx, by) = mid(A[0]), mid(A[1])
+        step = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / step, (by - ay) / step
+        offs = []
+        for p, q in zip(A, B):
+            (px, py), (qx, qy) = mid(p), mid(q)
+            along, across = (qx - px) * ux + (qy - py) * uy, (qx - px) * -uy + (qy - py) * ux
+            if abs(across) > STAIR_REL_TOL * step:
+                return None
+            offs.append(along)
+        if not (0 < abs(offs[0]) <= STAIR_NOSING_PER_GOING * step):
+            return None
+        return offs[0] if all(abs(o - offs[0]) <= STAIR_REL_TOL * step for o in offs) else None
+
+    runs: list[_StairRun] = []
+    taken: set[int] = set()
+    for x, A in enumerate(lanes):
+        if x in taken:
+            continue
+        twin = next(((y, o) for y, B in enumerate(lanes) if y != x and y not in taken
+                     and (o := twin_offset(A, B)) is not None), None)
+        lines = [(t[2], t[3]) for t in A]
+        up = _step_order(lines, texts)
+        if twin is not None:
+            y, off = twin
+            taken.add(y)
+            other = [(t[2], t[3]) for t in lanes[y]]
+            if up is not None:
+                # the riser is the twin's upper line: B lies up the flight when its offset runs the way the flight rises
+                lines = other if (off > 0) == up else lines
+        run = _StairRun(lines, up)
+        if up is not None:
+            run.goes_on = _goes_on(lines if up else lines[::-1], texts)
+        runs.append(run)
     return runs, [sg for i, sg in enumerate(segs) if i not in used]
 
 
+def _goes_on(lines, texts: list[_Text]) -> bool:
+    """A step number one past the run's last (N+1) near the run: the stair continues (winders, a landing and a second
+    flight) and the run is only part of it; its riser count would not divide the storey height."""
+    n = len(lines)
+    a, b = lines[-1]
+    cx, cy, w = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.dist(a, b)
+    for t in texts:
+        m = _STEP_NO.match(t.text)
+        if m and int(m.group(1)) == n + 1 and math.hypot(t.x - cx, t.y - cy) <= STAIR_GOES_ON_PER_WIDTH * w:
+            return True
+    return False
+
+
 def _step_order(lines, texts: list[_Text]) -> bool | None:
-    """Step numbers stand on the tread above their riser: number j+1 between riser j and riser j+1 (the last one past
-    the last riser). The order of the lines in which numbers 1..N read that way is bottom -> top: True if it is the
-    order given, False if reversed, None if neither (numbers missing or out of order: not settled)."""
-    nums = [t for t in texts if _STEP_NO.match(t.text) and not t.stair]
+    """Step numbers stand on the tread above their riser: number j+1 on the tread between riser j and riser j+1 (the
+    last one on the strip past the last riser), anywhere along it (offices write it at one end or on the walking
+    line). The order of the lines in which numbers 1..N read that way is bottom -> top: True if it is the order
+    given, False if reversed, None if neither (numbers missing or out of order: not settled)."""
+    nums = [(t, int(m.group(1))) for t in texts if (m := _STEP_NO.match(t.text)) and not t.stair]
 
     def read(ls) -> list[_Text] | None:
-        mids = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in ls]
-        step = math.dist(mids[0], mids[1])
+        (a0, b0), (a1, _) = ls[0], ls[1]
+        w = math.dist(a0, b0)
+        tx, ty = (b0[0] - a0[0]) / w, (b0[1] - a0[1]) / w
+        nx, ny = -ty, tx
+        if ((a1[0] - a0[0]) * nx + (a1[1] - a0[1]) * ny) < 0:
+            nx, ny = -nx, -ny                                      # the normal points along this order
+        u = [((a[0] - a0[0]) * nx + (a[1] - a0[1]) * ny) for a, _ in ls]
+        step = (u[-1] - u[0]) / (len(u) - 1)
         got: list[_Text] = []
-        for j, (mx, my) in enumerate(mids):
-            o = mids[j + 1] if j + 1 < len(mids) else (2 * mx - mids[j - 1][0], 2 * my - mids[j - 1][1])
-            cx, cy = (mx + o[0]) / 2, (my + o[1]) / 2
-            near = min(nums, key=lambda t: math.hypot(t.x - cx, t.y - cy), default=None)
-            m = _STEP_NO.match(near.text) if near is not None and math.hypot(near.x - cx, near.y - cy) <= step / 2 else None
-            if near is None or m is None or int(m.group(1)) != j + 1:
+        for j in range(len(ls)):
+            lo, hi = u[j], (u[j + 1] if j + 1 < len(u) else u[j] + step)
+            on = [(t, k) for t, k in nums
+                  if lo < (t.x - a0[0]) * nx + (t.y - a0[1]) * ny < hi
+                  and -0.1 * w <= (t.x - a0[0]) * tx + (t.y - a0[1]) * ty <= 1.1 * w]
+            mine = [t for t, k in on if k == j + 1]
+            if not mine or any(k != j + 1 for _, k in on):
                 return None
-            got.append(near)
+            got.append(mine[0])
         return got
 
     for order, ls in ((True, lines), (False, lines[::-1])):
@@ -720,6 +793,11 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs=
                 sorular.append(Soru(nerede=f"{kid}:{kv['kimlik']}", ne="merdiven yönü",
                                     ayrinti=f"{len(run.lines)} rıht çizgisi okundu, basamak numaraları sırayı vermiyor; "
                                             "yalnız merdiven kovası modellendi"))
+            elif run.goes_on:
+                sorular.append(Soru(nerede=f"{kid}:{kv['kimlik']}", ne="merdiven devamı",
+                                    ayrinti=f"{len(run.lines)} rıhtlık düz kolun ardından {len(run.lines) + 1} numaralı "
+                                            "basamak var (dönen basamak ya da sahanlık); merdivenin tamamı okunamadı, "
+                                            "yalnız kova modellendi"))
             else:
                 ls = run.lines if run.up else run.lines[::-1]
                 kv["rihtlar"] = [[list(a), list(b)] for a, b in ls]

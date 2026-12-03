@@ -14,6 +14,15 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
 - Section C-C along the stair flight when neither A-A nor B-B runs along it; A-A and B-B are unchanged.
 - The floor slab above a flight is open over its well.
 - The fictional house has a 16-riser flight in its stair room; section C-C in the example.
+- Stairs measured on 24 real drafts ([report](docs/benchmark/stairs-real-drafts.md)). Three drafting habits the
+  synthetic drafts did not have are now handled:
+  - Steps drawn as twin lines (nosing + riser) are read as one riser each, by the reader and by the audit's own rule.
+    Before, the 3 cm twins were paired as walls and the whole draft produced no model.
+  - Step numbers anywhere on the tread count. Before, no real flight's direction was settled.
+  - A run the stair continues past (number N + 1 nearby) is a question (`merdiven devamı`), and so is a flight
+    whose storey ÷ risers is outside 140-220 mm (`merdiven rıht yüksekliği`). Before, both gave a silently wrong
+    riser height.
+- The synthetic writer can draw nosing twins (`dxf_yaz(..., burun_mm=)`).
 
 ## [0.1.0] - 2026-12-02
 

@@ -1,6 +1,7 @@
 """Sentetik Bina → taslak DXF (yalnız YAZAR; okumaz)."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import ezdxf
@@ -18,9 +19,10 @@ def _noktalar(c: Cokgen, dx: float, olcek: float):
 
 
 def dxf_yaz(bina: Bina, yol: Path, katmanlar: dict[str, str] = KATMANLAR_VARSAYILAN,
-            birim_metre: float = 100.0, kat_arasi_bosluk_mm: float = 10000.0) -> dict[str, int]:
+            birim_metre: float = 100.0, kat_arasi_bosluk_mm: float = 10000.0, burun_mm: float = 0.0) -> dict[str, int]:
     """Katlar x ekseninde yan yana; her katın üstünde başlık TEXT'i, çevresinde çerçeve.
-    birim_metre = 1 m kaç DXF birimi (100 → cm)."""
+    birim_metre = 1 m kaç DXF birimi (100 → cm). burun_mm > 0: her rıhtın bu kadar aşağısında basamak burnu çizgisi
+    (taslaklardaki çift çizgi); rıhtın kendisi yerinde kalır."""
     olcek = birim_metre / 1000.0  # mm → DXF birimi
     doc = ezdxf.new("R2010")
     doc.header["$INSUNITS"] = {1000.0: 4, 100.0: 5, 1.0: 6}.get(birim_metre, 0)  # mm / cm / m
@@ -77,6 +79,12 @@ def dxf_yaz(bina: Bina, yol: Path, katmanlar: dict[str, str] = KATMANLAR_VARSAYI
                 sayim[mk] = sayim.get(mk, 0) + 1
                 nxt = rs[j + 1] if j + 1 < len(rs) else None
                 g = ((nxt.a.x - r.a.x, nxt.a.y - r.a.y) if nxt else (r.a.x - rs[j - 1].a.x, r.a.y - rs[j - 1].a.y))
+                if burun_mm > 0:
+                    gl = math.hypot(*g)
+                    ox, oy = -g[0] / gl * burun_mm, -g[1] / gl * burun_mm
+                    msp.add_line(((r.a.x + ox + dx) * olcek, (r.a.y + oy) * olcek),
+                                 ((r.b.x + ox + dx) * olcek, (r.b.y + oy) * olcek), dxfattribs={"layer": mk})
+                    sayim[mk] += 1
                 mx, my = (r.a.x + r.b.x) / 2 + g[0] / 2, (r.a.y + r.b.y) / 2 + g[1] / 2
                 yazi(str(j + 1), mx + dx, my, 120.0, katman=mk)
         pay = 3000.0

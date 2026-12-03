@@ -63,7 +63,7 @@ pip install -e .[dev]
 archplan demo --shape T --storeys 2 --out out     # shapes: dikdortgen | L | T | U
 archplan run your_plan.dxf --out out --sill 0.9   # your own draft plan; declarations are flags
 archplan bench --n 300                            # randomised benchmark, 13 rows (≈20 min)
-pytest --cov                                      # 312 tests; CI fails under 85 % coverage
+pytest --cov                                      # 346 tests; CI fails under 85 % coverage
 ruff check . && mypy                              # both run in CI and must be clean
 ```
 
@@ -264,9 +264,12 @@ projects, metamorphic tests and the measure-first rules above.
 - The reader handles walls as closed polygons, as their own line pairs or cut at openings, columns, openings,
   straight stair flights and TEXT/MTEXT. A merged wall outline (faces split at T-junctions), blocks, hatches and
   dimension entities are not read yet.
-- Stairs: straight single flights only. Landings, dog-leg and winding stairs are not modelled. Reader and audit
-  share one convention, one drawn line per riser with the last at the floor above, so the audit cannot catch a
-  draft that omits the last line. It is tested on synthetic drafts only, which follow it.
+- Stairs: straight single flights only. Landings, dog-leg and winding stairs are not modelled. They become a
+  question ("the stair goes on", or "storey ÷ risers is not a riser height"), so no riser height is guessed. Reader
+  and audit share two conventions: one drawn line per riser with the last at the floor above, and, of a twin line,
+  the upper one is the riser. Measured on 24 real drafts: no numbered flight had fewer lines than step numbers. Most
+  real stairs continue past a straight run, so today they come out as questions
+  ([stairs on real drafts](docs/benchmark/stairs-real-drafts.md)).
 - Storey alignment uses column anchors; without three stacked columns it falls back to the wall envelope's centre
   and asks a question.
 - Interior rooms come only from enclosed regions. A region holding two room names is reported, not split.

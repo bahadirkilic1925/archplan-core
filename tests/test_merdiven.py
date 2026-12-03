@@ -290,3 +290,170 @@ def test_sections_A_and_B_do_not_move_for_a_stair():
     md = with_stair.katlar[0].merdivenler[0]
     yc = sum((r.a.y + r.b.y) / 2 for r in md.rihtlar) / len(md.rihtlar)
     assert h1["C"].a.y == pytest.approx(yc) and h1["C"].b.y == pytest.approx(yc)
+
+
+# --- real drafting habits (measured on real drafts: docs/benchmark/stairs-real-drafts.md) ------------------------
+
+NOSING = 30.0      # mm; offices draw each step as a twin line: the tread's nosing, then the riser a few cm up the flight
+
+
+@pytest.mark.parametrize("kind", ["none", "units_mm", "rot_30", "jitter_0.5", "clutter"])
+@pytest.mark.parametrize("p", SHAPES, ids=lambda p: p.sekil)
+def test_nosing_twins_read_as_one_riser_each_at_1mm(tmp_path, p, kind):
+    truth = uret(p)
+    raw, f = tmp_path / "raw.dxf", tmp_path / "plan.dxf"
+    dxf_yaz(truth, raw, birim_metre=1000.0 if kind == "units_mm" else 100.0, burun_mm=NOSING)
+    deg = _perturb(raw, f, kind, random.Random(100))
+    got, q = _read(f, p)
+    assert got is not None, [s.ayrinti for s in q]                 # before: 3 cm "walls" broke the unit, no model
+    assert not [s for s in q if s.ne.startswith("merdiven")]
+    err = _riser_error(truth, got, deg)
+    assert err is not None and err <= 1.0, err                      # the riser line, not the nosing 30 mm below it
+    for k in got.katlar:
+        for md in k.merdivenler:
+            well = shapely_e(md.prizma.taban).buffer(-1.0)
+            assert not [d.id for d in k.duvarlar if shapely_e(d.prizma.taban).intersects(well)]
+
+
+def _nosing_plan(tmp_path, reverse, reorder):
+    """A twin-line draft; reverse: the flight rises along -x; reorder: the stair LINEs stored in the opposite order
+    (which line of a twin the reader meets first must not decide which one is the riser)."""
+    truth = uret(REC)
+    if reverse:
+        for k in truth.katlar:
+            for md in k.merdivenler:
+                md.rihtlar = md.rihtlar[::-1]
+    plan = tmp_path / "plan.dxf"
+    dxf_yaz(truth, plan, burun_mm=NOSING)
+    if reorder:
+        doc = ezdxf.readfile(str(plan))
+        msp = doc.modelspace()
+        ls = [e for e in msp.query("LINE") if e.dxf.layer == "MERDIVEN"]
+        ends = [((e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)) for e in ls]
+        for e in ls:
+            msp.delete_entity(e)
+        for a, b in reversed(ends):
+            msp.add_line(a, b, dxfattribs={"layer": "MERDIVEN"})
+        doc.saveas(str(plan))
+    return truth, plan
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("reorder", [False, True])
+def test_nosing_twin_whichever_way_and_order(tmp_path, reverse, reorder):
+    truth, plan = _nosing_plan(tmp_path, reverse, reorder)
+    got, _ = _read(plan, REC)
+    assert _riser_error(truth, got, 0.0) <= 1e-6
+    pipeline.run(plan, tmp_path / "out", proje=_proje(REC), denizlik_m=0.9)
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))["section_C"]
+    assert a["ok"], a["problems"]
+
+
+def test_nosing_twins_without_numbers_are_one_flight_and_a_question(tmp_path):
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf", burun_mm=NOSING)
+    doc = ezdxf.readfile(str(tmp_path / "raw.dxf"))
+    for e in list(doc.modelspace().query("TEXT")):
+        if e.dxf.layer == "MERDIVEN":
+            doc.modelspace().delete_entity(e)
+    doc.saveas(str(tmp_path / "plan.dxf"))
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert sum(s.ne == "merdiven yönü" for s in q) == 2
+    assert [len(k.merdivenler) for k in got.katlar] == [1, 1, 0]   # one flight per storey, not two lanes
+
+
+def test_section_through_nosing_twins_passes_the_audit(tmp_path):
+    plan = tmp_path / "plan.dxf"
+    dxf_yaz(uret(REC), plan, burun_mm=NOSING)
+    pipeline.run(plan, tmp_path / "out", proje=_proje(REC), denizlik_m=0.9)
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))["section_C"]
+    assert a["ok"], a["problems"]
+    assert [b["risers_plan"] for b in a["bands"] if b["risers_plan"]] == [16, 16]
+
+
+def test_audit_catches_risers_drawn_at_the_nosing(tmp_path):
+    plan = tmp_path / "plan.dxf"
+    dxf_yaz(uret(REC), plan, burun_mm=NOSING)
+    pipeline.run(plan, tmp_path / "out", proje=_proje(REC), denizlik_m=0.9)
+    from bina.sema import Bina
+    b = Bina.model_validate(json.loads((tmp_path / "out" / "model.json").read_text(encoding="utf-8")))
+    for k in b.katlar:
+        for md in k.merdivenler:
+            for r in md.rihtlar or []:                             # the flight rises along +x: nosing is 30 mm lower
+                r.a, r.b = Nokta2(x=r.a.x - NOSING, y=r.a.y), Nokta2(x=r.b.x - NOSING, y=r.b.y)
+    sec = tmp_path / "out" / "10_section_C-C.dxf"
+    kesit_dxf(b, pipeline._section_lines(b)["C"], "C", S, sec)
+    r, _, _ = _audit(plan, sec)
+    assert not r.ok and any("has no section riser" in s for s in r.problems)
+
+
+def _add_step_number(path, out, text, dx_mm):
+    """Put a step-number TEXT dx_mm past the last number of the first sheet's flight."""
+    doc = ezdxf.readfile(str(path))
+    nums = [e for e in doc.modelspace().query("TEXT") if e.dxf.layer == "MERDIVEN"]
+    last = max(nums, key=lambda e: int(e.dxf.text) * 1e6 - e.dxf.insert.x)   # "16" of the first sheet
+    x, y = last.dxf.insert.x, last.dxf.insert.y
+    doc.modelspace().add_text(text, dxfattribs={"layer": "MERDIVEN", "height": 12}).set_placement((x + dx_mm / 10, y))
+    doc.saveas(str(out))
+
+
+def test_a_stair_that_goes_on_past_the_straight_run_is_a_question(tmp_path):
+    # winders or a landing and a second flight: the run is only part of the stair, storey / 16 would be a guess
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    _add_step_number(tmp_path / "raw.dxf", tmp_path / "plan.dxf", "17", 400.0)
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert sum(s.ne == "merdiven devamı" for s in q) == 1
+    assert got.katlar[0].merdivenler[0].rihtlar is None and got.katlar[0].merdivenler[0].riht_yukseklik is None
+    assert got.katlar[1].merdivenler[0].rihtlar is not None        # the other storey's flight is unaffected
+
+
+def test_a_far_number_does_not_stop_the_flight(tmp_path):
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    _add_step_number(tmp_path / "raw.dxf", tmp_path / "plan.dxf", "17", 3000.0)   # 3 m away: beyond 2 flight widths
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert not [s for s in q if s.ne.startswith("merdiven")]
+    assert got.katlar[0].merdivenler[0].rihtlar is not None
+
+
+@pytest.mark.parametrize("n", [4, 11, 25])
+def test_a_flight_whose_risers_cannot_climb_the_storey_is_a_question(tmp_path, n):
+    # entrance steps, a split level, a run that is part of a longer stair: storey / N is not a riser height (seen on
+    # real drafts: a numbered 4-step flight), so the reader asks instead of drawing 750 mm risers
+    p = Parametre(sekil="dikdortgen", govde=(12000, 9000), kat_sayisi=2, merdiven=(n, 150.0 if n == 25 else 280.0, 1000.0))
+    dxf_yaz(uret(p), tmp_path / "plan.dxf")
+    got, q = _read(tmp_path / "plan.dxf", p)
+    assert sum(s.ne == "merdiven rıht yüksekliği" for s in q) == 1
+    md = got.katlar[0].merdivenler[0]
+    assert md.rihtlar is None and md.riht_yukseklik is None
+
+
+def test_numbers_anywhere_on_the_tread_count_and_numbers_beyond_its_ends_do_not(tmp_path):
+    # offices write the step number at one end of the tread or on the walking line, not at its centre; a number
+    # lying on the tread's line but beyond the flight (another drawing's label) is not on that tread
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    doc = ezdxf.readfile(str(tmp_path / "raw.dxf"))
+    msp = doc.modelspace()
+    nums = [e for e in msp.query("TEXT") if e.dxf.layer == "MERDIVEN"]
+    for e in nums:                                                  # every number moved to 0.1 m from a tread end
+        e.set_placement((e.dxf.insert.x, e.dxf.insert.y - 40.0))
+    one = min((e for e in nums if e.dxf.text == "1"), key=lambda e: e.dxf.insert.x)
+    msp.add_text("7", dxfattribs={"layer": "MERDIVEN", "height": 12}).set_placement(
+        (one.dxf.insert.x, one.dxf.insert.y + 300.0))                # on tread 1's line, 3 m past the flight's side
+    doc.saveas(str(tmp_path / "plan.dxf"))
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert not [s for s in q if s.ne.startswith("merdiven")]
+    assert _riser_error(uret(REC), got, 0.0) == 0.0
+
+
+def test_a_tread_holding_two_step_numbers_is_not_settled(tmp_path):
+    # a second number on tread 1 (a label of another flight laid over it): which one counts is not in the drawing
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    doc = ezdxf.readfile(str(tmp_path / "raw.dxf"))
+    msp = doc.modelspace()
+    one = min((e for e in msp.query("TEXT") if e.dxf.layer == "MERDIVEN" and e.dxf.text == "1"),
+              key=lambda e: e.dxf.insert.x)
+    msp.add_text("9", dxfattribs={"layer": "MERDIVEN", "height": 12}).set_placement(
+        (one.dxf.insert.x, one.dxf.insert.y + 30.0))
+    doc.saveas(str(tmp_path / "plan.dxf"))
+    got, q = _read(tmp_path / "plan.dxf", REC)
+    assert sum(s.ne == "merdiven yönü" for s in q) == 1
+    assert got.katlar[0].merdivenler[0].rihtlar is None

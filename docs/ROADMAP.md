@@ -57,8 +57,15 @@ position, height and direction at 1 mm (7 mutations, each caught). Reading: 4 sh
 0.25 mm (`tests/test_merdiven.py`); the fictional house has a 16-riser flight read and audited
 (`tests/test_kurgu_ev.py`). Still open: landings and dog-leg or winding stairs, which need a landing
 level the plan does not give (a question). Not independent: reader and audit share the riser-count convention (one
-line per riser, the last at the floor above); measuring it on real drafts, and asking when the step numbers and the
-line count disagree, is the next step.
+line per riser, the last at the floor above) and the twin rule (the upper line of a nosing twin is the riser).
+*Measured on 24 real drafts* ([report](benchmark/stairs-real-drafts.md)):
+- No numbered flight had fewer lines than step numbers.
+- Steps are drawn as twin lines, which used to break the whole read; they are now read as one riser each.
+- Step numbers sit anywhere on the tread; they are now read on the tread strip.
+- Most runs continue into winders or a landing; these are now a question, as is any flight whose storey ÷ risers
+  falls outside 140-220 mm.
+
+**Next:** winders and landings, so that these real stairs are modelled instead of asked about.
 
 **G2 · Dimension lines on sections and elevations.** *Done.* A storey chain, overall height and overall width as
 DXF DIMENSION entities (cm, one decimal), placed only on levels that are drawn: where the facade has no line at the

@@ -21,10 +21,13 @@ Stairs (G1), same files, same offset:
   checks           same riser count per storey; every riser at the plan's position within the tolerance; the risers
                    split the storey band evenly and run from its floor to the floor above; the bottom riser is at
                    the plan's step 1 end (a flight drawn the wrong way round fails)
-  SHARED CONVENTION (not independent of the pipeline): one riser line per riser, the last line at the floor
-                   above, so riser height = storey band / line count. A drafting habit that omits the last riser
-                   line (the slab edge) would make reader and audit wrong the same way and still PASS. It is a
-                   declared convention, measured so far only on synthetic drafts that follow it.
+  nosing twins     a second crossing within STAIR_NOSING_FRAC of the going next to every riser line is the tread's
+                   nosing; the riser is the twin's upper line (taken from the step-1 end), the audit's own rule
+  SHARED CONVENTIONS (not independent of the pipeline): one riser line per riser, the last line at the floor
+                   above, so riser height = storey band / line count; and of a twin line the upper one is the riser.
+                   A drafting habit that breaks either would make reader and audit wrong the same way and still PASS.
+                   Measured on 24 real draft plans of one practice (docs/benchmark/stairs-real-drafts.md): no
+                   numbered flight had fewer riser lines than step numbers; steps were drawn as twin lines.
 
 Conventions the audit shares with the pipeline, stated explicitly (they are declarations, not readings):
   * storey heights come from the project declaration;
@@ -208,6 +211,7 @@ def section_intervals(section_path: Path, stil: dict, storey_bands_mm: list[tupl
 
 STAIR_GOING_MM = (150.0, 400.0)   # the audit's own flight rule (spacing of riser lines along the cut)
 STAIR_MATCH_MM = 2.0              # grouping crossings into one flight (matching only; positions are checked at tol)
+STAIR_NOSING_FRAC = 0.25          # a twin crossing within this share of the going is a tread nosing
 
 
 def plan_risers(plan_path: Path, hat_mm) -> list[tuple[list[float], float | None]]:
@@ -247,11 +251,23 @@ def plan_risers(plan_path: Path, hat_mm) -> list[tuple[list[float], float | None
         if not best:
             out.append(([], None))
             continue
-        bottom = None
+        bottom_first = None
         if ones:
             one = min(ones, key=lambda q: min(q.distance(best[0][2]), q.distance(best[-1][2])))
-            bottom = best[0][0] if one.distance(best[0][2]) < one.distance(best[-1][2]) else best[-1][0]
-        out.append(([h[0] for h in best], bottom))
+            bottom_first = one.distance(best[0][2]) < one.distance(best[-1][2])
+        us = [h[0] for h in best]
+        # a twin line a few cm from every riser line (tread nosing + riser, as offices draw a step): the riser is the
+        # twin's upper line, so the twin is settled only when the bottom end is known
+        g = (us[-1] - us[0]) / (len(us) - 1)
+        for d in sorted({round(h[0] - us[0], 1) for h in hits if 0 < abs(h[0] - us[0]) <= STAIR_NOSING_FRAC * g}):
+            other = [next((h for h in hits if abs(h[0] - u - d) <= STAIR_MATCH_MM
+                           and abs(h[1] - best[0][1]) <= STAIR_MATCH_MM), None) for u in us]
+            if all(o is not None for o in other):
+                if bottom_first is not None and (d > 0) == bottom_first:
+                    us = [o[0] for o in other if o is not None]
+                break
+        bottom = None if bottom_first is None else (us[0] if bottom_first else us[-1])
+        out.append((us, bottom))
     return out
 
 
