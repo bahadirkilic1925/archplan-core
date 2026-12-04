@@ -47,7 +47,7 @@ green on the first run; [what it found →](examples/turev_ev/)
 
 **Highlights**
 
-- **Measured, not claimed:** **3,880 of 3,900 randomised buildings round-trip at 1 mm** across 13 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, deleted door/window tags, and a *messy* row that composes them with grid lines, dimensions, hatches and furniture. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails and [one change to the comparison method](docs/benchmark/README.md) (3,809 under the earlier one; both counts are reported on every row).
+- **Measured, not claimed:** **3,869 of 3,900 randomised buildings round-trip at 1 mm** across 13 perturbations, including a 30° rotated drawing, erased or renamed layer names, walls drawn as loose lines or cut at every opening, deleted door/window tags, and a *messy* row that composes them with grid lines, dimensions, hatches and furniture. A name-based baseline reader drops to **0 / 300** when layer names are erased. See the [benchmark](#benchmark), including the row that fails and [one change to the comparison method](docs/benchmark/README.md) (3,798 under the earlier one; both counts are reported on every row). The audits found a blind spot in this benchmark's own shape comparison; fixing it turned 11 passes in two rows into failures ([audit benchmark](docs/benchmark/audits.md)).
 - **An audit that does not trust the pipeline:** generated sections are checked against the *raw* draft plan
   file at 1 mm, never against the model. Mutation tests prove the audit fails when it should ([ADR 0004](docs/adr/0004-independent-audit-channel.md)).
 - **Questions, not guesses:** whatever the drawing does not state comes back as a question. Every model field carries
@@ -146,6 +146,7 @@ reader or the generators.
 | Elevation audit: openings on each facade FILE vs the raw plan at 1 mm, with the audit's own visibility rule (ray casting from the viewer, the style's declared hiding ratios); passes on every demo shape incl. a setback; fails on a window 5 mm off, a deleted window, and hidden windows that are drawn | `tests/test_gorunus_denetim.py` |
 | Roof-plan audit: the eaves outline in the roof-plan FILE vs the raw plan's top storey offset by the declared eaves, 1 mm; fails on eaves 5 mm off, 5 mm too wide, or a roof on the wrong storey's outline (setback) | `tests/test_cati_denetim.py` |
 | Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider; passes with and without a plinth (ground slab below ±0.00) | `tests/test_olcu.py` |
+| Audits on line-drawn and cut walls (V7): one building drawn three ways gives the audit the same cut intervals and facade openings at 1 mm; the full chain passes on each style; a cut wall 5 mm off, a deleted window and eaves 5 mm off still fail on a line-drawn plan; grid lines, door leaves and stair flights are not walls, one tag names one opening, a 30x60 column is not a window, a door gap is read from its swing arc | `tests/test_ham_plan.py` |
 | English API (`archplan`) builds a model byte-identical to the pipeline's and its audits return the pipeline's numbers | `tests/test_api.py` |
 | CLI end to end (`archplan demo`, `archplan run`) | `tests/test_cli.py` |
 
@@ -167,10 +168,10 @@ cases attempted, so crashes and missing models count as failures. Per-case data:
 | `jitter_0.1` | **300 / 300** | — | 0.1647 | 0.2868 | 3.0 | 0.435 | 300 |
 | `jitter_0.5` | **280 / 300** | over_1mm 20 | 0.728 | 1.3146 | 3.0 | 0.446 | 209 |
 | `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.364 | 300 |
-| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.406 | 300 |
+| `line_pairs` | **292 / 300** | over_1mm 8 | 0.0 | 300.0 | 3.0 | 0.231 | 292 |
 | `broken_walls` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.245 | 300 |
 | `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.249 | 300 |
-| `messy` | **300 / 300** | — | 0.1728 | 0.2852 | 3.0 | 0.534 | 300 |
+| `messy` | **297 / 300** | over_1mm 3 | 0.1736 | 250.0097 | 3.0 | 0.329 | 297 |
 
 ¹ passed when the model's origin convention (floor-0 wall bbox min) is compared with the truth's instead of aligning the building by one translation; see docs/benchmark/README.md.
 
@@ -181,6 +182,10 @@ How to read it:
 - `line_pairs`: walls arrive as loose LINEs up to the column faces, as office drafts draw them. Parallel lines are
   paired into wall bodies, unit-free and name-free. Wall segmentation is a modelling choice there, so the row
   compares the load-bearing body (walls + columns) at 1 mm. Before this reader: 0 / 20 on the development seed.
+  The 8 failures are T plans where the reader **invents a wall** closing the junction. They were reported as passes
+  (300 / 300) until 5 Dec 2026: the comparison measured between vertices, and the invented wall's corners are all
+  truth corners. The audit benchmark caught it (a section showed a wall the raw plan does not have). The comparison now
+  also measures the width of the symmetric difference ([details](docs/benchmark/README.md)); `messy` lost 3 the same way.
 - `broken_walls`: every wall is cut at its openings; a window keeps its glazing rectangle in the gap, a door leaves
   an empty gap with a leaf line and a swing arc. Pieces are re-joined only where the gap agrees with the written
   width of a nearby tag within 5 mm, so geometry and text must both say so. Before: 0 / 20 on the development seed.
@@ -273,8 +278,11 @@ projects, metamorphic tests and the measure-first rules above.
 - Storey alignment uses column anchors; without three stacked columns it falls back to the wall envelope's centre
   and asks a question.
 - Interior rooms come only from enclosed regions. A region holding two room names is reported, not split.
-- The audits read walls drawn as closed polygons. On drafts with walls as loose lines or cut at openings they report
-  failures that belong to the instrument, not to the drawing; the reader handles those drafts, the audits do not yet.
+- The audits read all three wall drafting styles (closed polygons, loose line pairs, walls cut at openings) with a
+  reading of their own ([audit benchmark](docs/benchmark/audits.md), seed 7, n = 30 per row). In the composed `messy`
+  row, 4 roof plans are 5–21 mm off and are not yet triaged. The audits also caught pipeline errors that the main
+  benchmark cannot see: an invented T-junction wall, a stair invented from grid lines, and a crash in section
+  generation.
 - No foundations or sheet packaging in this release.
 
 ## Roadmap

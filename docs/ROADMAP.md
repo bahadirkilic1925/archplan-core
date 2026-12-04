@@ -8,6 +8,15 @@ measure-first rules, "done" means the benchmark or the audit says so, not that t
 **R1 · Line-pair walls.** Most real drafts draw walls as two parallel LINEs, not closed polylines.
 *Accept:* new benchmark perturbation `line_pairs` (synthetic walls exploded to lines) reaches ≥ 299/300 at 1 mm.
 The existing rows do not regress.
+*Reopened 5 Dec 2026:* 292 / 300 once the comparison also measures area (it measured vertices only). The 8
+failures are T plans where the reader closes the junction with a wall that is not drawn.
+
+**R1d · No wall across a T junction.** *Accept:* `line_pairs` and `messy` ≥ 299/300 under the new comparison; the
+audit benchmark's two `line_pairs` section failures (cases 11 and 26, seed 7) pass.
+
+**R1e · No stair from grid lines.** On `clutter` the reader made a 52 × 20 m flight of the structural grid, marked
+DOGRULANDI. *Accept:* the main benchmark compares stairs (count, riser lines at 1 mm); `clutter` and `messy` stay ≥
+299/300 with it; audit benchmark `clutter` case 7 and `messy` case 10 pass.
 
 **R1b · Walls drawn as one merged outline.** R1 reads walls drawn as their own line pairs. Many drafts draw the
 merged outline instead, so a wall face is split into pieces at every T-junction and one long outer line faces several
@@ -116,6 +125,25 @@ A shared edge is impossible on slanted lines after quantisation, so the original
 was replaced: an end corner within 0.5 mm of a neighbour along the wall's axis is moved onto it and 0.1 mm in
 (`bina/geometri/birlesme.py`); corners already on the face are not moved. Now every storey of both examples is one
 body with exactly one hole per room (`tests/test_birlesme.py`, which fails with the step disabled).
+
+**V7 · Audits on loose-line and cut walls.** *Done* (5 Dec 2026). `dogrula/ham_plan.py`: the audit's own
+reading of solids and openings, by a method the reader does not use. Solids are the regions between the ink of
+the lines, kept when an erosion by half of 600 mm removes them. Openings follow four rules, with the tag width as a
+shared declaration. Audit benchmark (`python -m dogrula.denetim_benchmark`, seed 7, n = 30 per row, before → after):
+- `line_pairs` elevation 0 → 29 / 30, section 13 → 28 / 30, roof 13 → 30 / 30;
+- `broken_walls` elevation 0 → 30 / 30, roof 24 → 30 / 30;
+- `messy` elevation 12 → 28 / 29.
+
+Every remaining failure is triaged in [docs/benchmark/audits.md](benchmark/audits.md). Two defects in the old audit
+were found on the way (floor frames, square columns), and one blind spot in the main benchmark's comparison.
+
+**V8 · Roof plans 5–21 mm off on `messy`.** 4 of 29 cases, all three wall styles, rotation and noise together. Not
+yet triaged: reader or the audit's outline rules. *Accept:* triaged with a cause; the side at fault fixed; `messy`
+roof ≥ 28 / 29.
+
+**G4 · Section generation crash.** `messy` case 14 (seed 7): `GEOSException` in `kesit()` on an invalid prism.
+*Accept:* no crash on the audit benchmark; the invalid prism is either repaired where it is made or raised as a
+question.
 
 ## Product surface
 

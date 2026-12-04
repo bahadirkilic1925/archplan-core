@@ -43,3 +43,19 @@ unchanged.
 
 The origin-anchored count is still computed and reported in every row (column "origin-anchored" in `table.md`), so
 the effect of the change is visible on every row and no earlier number is hidden.
+
+## A second change: the shape error sees area, not only vertices (5 Dec 2026)
+
+The wall/body comparison used shapely's `hausdorff_distance`, which measures between **vertices**. A wall the reader
+invents between two existing corners (closing the junction of a T plan) has every vertex on a truth vertex: it scored
+0.0 mm while adding 0.86 m² of wall. It was not found by this benchmark but by the audit benchmark
+([audits.md](audits.md)): the section drawn from that model had a wall the raw plan does not have.
+
+The error is now `max(Hausdorff, width of the thickest part of the symmetric difference)` (`shape_err` in
+`dogrula/benchmark.py`; width = diameter of the largest inscribed circle; parts thinner than 1 mm are skipped, they
+cannot change pass/fail). The 1 mm threshold is unchanged.
+
+Seed 7, n = 300, all 13 rows re-run: 11 rows unchanged; **`line_pairs` 300 → 292 / 300** (8 invented walls, up to
+300 mm) and **`messy` 300 → 297 / 300** (3, up to 250 mm). The earlier table is kept in
+`history/2026-12-03_before-shape-width_table.md`; its `line_pairs` and `messy` counts were wrong and are not comparable
+with the new ones.

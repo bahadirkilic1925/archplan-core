@@ -6,7 +6,22 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
 
 ## [Unreleased]
 
+### Changed
+- **Benchmark numbers corrected: 3,880 → 3,869 / 3,900** (seed 7). The shape comparison measured between vertices
+  only, so a wall the reader invents between two existing corners scored 0.0 mm. It now also measures the width of
+  the symmetric difference. `line_pairs` 300 → 292, `messy` 300 → 297; the other 11 rows are unchanged. The v0.1.0
+  figure below was wrong for those two rows. Old table: `docs/benchmark/history/2026-12-03_before-shape-width_table.md`.
+
+### Fixed
+- Audit floor frames: a long outer wall holding three windows was taken for a sheet frame (4-storey T/U plans read
+  as 16–20 storeys).
+- Audit openings: a square column as thick as its wall was taken for a window or door.
+
 ### Added
+- Audits read walls drawn as loose line pairs or cut at every opening (V7, `dogrula/ham_plan.py`). Audit benchmark
+  `python -m dogrula.denetim_benchmark` with the table and a triage of every failure in `docs/benchmark/audits.md`.
+  Seed 7, n = 30, before → after: `line_pairs` elevation 0 → 29 / 30, `broken_walls` elevation 0 → 30 / 30,
+  `messy` elevation 12 → 28 / 29.
 - Stairs from plan projection (G1): straight flights read from the plan's riser lines and step numbers (without
   numbers the direction is a question); sections draw each riser where the cut crosses it in the plan, flights behind
   the cut as their stepped outline; the section audit checks risers from both files (count, position, height,

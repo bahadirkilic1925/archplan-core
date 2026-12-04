@@ -186,6 +186,22 @@ class Result:
     detail: dict = field(default_factory=dict)
 
 
+def shape_err(a, b) -> float:
+    """max(discrete Hausdorff, width of the thickest part of the symmetric difference).
+    Discrete Hausdorff looks at vertices only: a wall the reader invents between two existing corners (closing a T
+    junction) has all its vertices on the truth's and scored 0.0 mm while adding 0.86 m2 (measured, line_pairs dev
+    case found by the audit bench). The width is twice the radius of the largest inscribed circle. Pieces thinner
+    than TOL_MM (they vanish under an erosion by TOL_MM / 2) cannot decide pass/fail and are skipped: noisy rows
+    leave thousands of such slivers along every face."""
+    import shapely
+    err = a.hausdorff_distance(b)
+    sd = a.symmetric_difference(b)
+    for g in getattr(sd, "geoms", [sd]):
+        if g.geom_type == "Polygon" and g.area > 0 and not g.buffer(-TOL_MM / 2.0).is_empty:
+            err = max(err, 2.0 * shapely.maximum_inscribed_circle(g, 0.05).length)
+    return err
+
+
 def _walls(kat):
     return unary_union([shapely_e(d.prizma.taban) for d in kat.duvarlar])
 
@@ -233,7 +249,7 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str
             if (not body_mode and len(kg.duvarlar) != len(kt.duvarlar)) or len(kg.kolonlar) != len(kt.kolonlar):
                 return Result(False, "element_count", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
             a, b = (T(_body(kt)), _body(kg)) if body_mode else (T(_walls(kt)), _walls(kg))
-            err = max(err, a.hausdorff_distance(b))
+            err = max(err, shape_err(a, b))
             # (no centroid pair for the wall union: overlaps at junctions move its centroid by up to 10 mm while its
             #  boundary is within 0.8 mm — not a position estimate)
             for e in kt.kolonlar:

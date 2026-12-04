@@ -47,6 +47,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 from bina.geometri.hizalama import kolon_capasi
+from dogrula.ham_plan import ELONGATED, read_storeys
 from turet.stil import katman
 
 _UNITS_MM = {4: 1.0, 5: 10.0, 6: 1000.0}
@@ -87,35 +88,75 @@ def _merge(iv: list[tuple[float, float]], gap: float) -> list[tuple[float, float
     return [(a, b) for a, b in out]
 
 
+def _spans(h) -> bool:
+    """An opening runs along its wall: long side >= ELONGATED x depth. A square column as thick as the wall lies wholly
+    inside the corner's wall rectangles and was an "opening" (measured, audit bench seed 11, 3 of 30 clean cases)."""
+    xs, ys = h.minimum_rotated_rectangle.exterior.xy
+    e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5
+    e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5
+    return min(e1, e2) > 0 and max(e1, e2) >= ELONGATED * min(e1, e2)
+
+
+_FRAMES_CACHE: dict = {}
+
+
 def _plan_frames(plan_path: Path):
-    """Floor frames of the raw plan: the largest polygons that contain other polygons, left to right."""
+    """Floor frames of the raw plan: the largest polygons that contain other polygons, left to right.
+    -> (unit, frames, content (solids per storey), doors, drawn closed polygons, openings of V7 rules b-d).
+    Cached per file state: every audit channel reads the same plan."""
+    st = Path(plan_path).stat()
+    key = (str(Path(plan_path).resolve()), st.st_mtime_ns, st.st_size)
+    if key not in _FRAMES_CACHE:
+        if len(_FRAMES_CACHE) > 16:
+            _FRAMES_CACHE.clear()
+        _FRAMES_CACHE[key] = _plan_frames_read(plan_path)
+    return _FRAMES_CACHE[key]
+
+
+def _plan_frames_read(plan_path: Path):
     doc = ezdxf.readfile(str(plan_path))
     unit = _UNITS_MM.get(int(doc.header.get("$INSUNITS", 0)))
     polys = [g for _, g in _closed_polys(doc.modelspace())]
-    frames = [g for g in polys if sum(1 for h in polys if h is not g and g.contains(h)) >= 3]
+    # contents of a sheet frame lie well inside it; a window shares the faces of its wall. With `contains`, a long
+    # outer wall holding >= 3 windows was a "frame" (4-storey T/U: 16-20 storeys read; measured, audit bench seed 11)
+    frames = [g for g in polys if sum(1 for h in polys if h is not g and g.contains_properly(h)) >= 3]
     frames = [f for f in frames if not any(o is not f and f.contains(o) for o in frames)]
     frames.sort(key=lambda f: f.bounds[0])
-    content = [[h for h in polys if f.contains(h) and h not in frames] for f in frames]
+    drawn = [[h for h in polys if f.contains(h) and h not in frames] for f in frames]
     # doors: a polygon lying inside another polygon whose nearest plan tag reads "K<n> w/h" (door tag).
     # Read here from the raw TEXT, independently of the reader.
     tags = [(Point(e.dxf.insert.x, e.dxf.insert.y), e.dxf.text) for e in doc.modelspace().query("TEXT")
             if _TAG.match(e.dxf.text or "")]
     doors = []
-    for polys_f in content:
+    for polys_f in drawn:
         d = []
         for h in polys_f:
-            if any(o is not h and o.area > h.area and o.intersection(h).area >= 0.95 * h.area for o in polys_f) and tags:
+            if _spans(h) and any(o is not h and o.area > h.area and o.intersection(h).area >= 0.95 * h.area for o in polys_f) and tags:
                 near = min(tags, key=lambda t: t[0].distance(h.centroid))
                 if near[1].strip().upper().startswith("K"):
                     d.append(h)
         doors.append(d)
-    return unit, frames, content, doors
+    # V7: walls drawn as loose lines or cut at openings (dogrula/ham_plan.py, the audit's own reading). Solid faces
+    # and door gaps join the storey's content; openings of rules b-d join the doors / the facade openings.
+    # On a drawing of closed polygons this adds nothing.
+    content: list[list[Polygon]] = []
+    extra: list[list[Polygon]] = []
+    raw = read_storeys(doc, unit, frames, drawn) if unit is not None else [None] * len(frames)
+    for i, st in enumerate(raw):
+        if st is None:
+            content.append(drawn[i]); extra.append([])
+            continue
+        content.append(drawn[i] + st.faces + st.gaps)
+        ops = [o for o in st.openings if not any(o.poly is d for d in doors[i])]
+        doors[i] += [o.poly for o in ops if o.kind == "K"]
+        extra.append([o.poly for o in ops])
+    return unit, frames, content, doors, drawn, extra
 
 
 def _storey_lines(plan_path: Path, hat_mm):
     """-> (unit, content per storey, doors per storey, the line in each storey's drawing coordinates, walls per storey).
     The model-to-drawing frame per storey: floor-0 wall-bbox origin, storeys aligned on columns (audit's own rules)."""
-    unit, frames, content, doors = _plan_frames(plan_path)
+    unit, frames, content, doors, _drawn, _extra = _plan_frames(plan_path)
     if unit is None:
         raise ValueError("plan has no $INSUNITS; the audit does not guess units")
     # model origin convention: floor-0 bbox-min of the WALLS. The audit finds walls with its own rule (elongated
@@ -389,17 +430,19 @@ TAG_NEAR_MM = 2000.0
 RAYS = 21
 
 
-def _plan_openings(plan_path: Path, content, unit):
+def _plan_openings(plan_path: Path, unit):
+    """Rule (a) on the DRAWN closed polygons (as before V7), plus the openings of rules b-d (dogrula/ham_plan.py)."""
     doc = ezdxf.readfile(str(plan_path))
     tags = [Point(e.dxf.insert.x, e.dxf.insert.y) for e in doc.modelspace().query("TEXT") if _TAG.match(e.dxf.text or "")]
+    _, _, _, _, drawn, extra = _plan_frames(plan_path)
     out = []
-    for polys in content:
+    for polys, more in zip(drawn, extra):
         ops = []
         for h in polys:
-            inside = any(o is not h and o.area > h.area and o.intersection(h).area >= 0.95 * h.area for o in polys)
+            inside = _spans(h) and any(o is not h and o.area > h.area and o.intersection(h).area >= 0.95 * h.area for o in polys)
             if inside and tags and min(t.distance(h.centroid) for t in tags) * unit <= TAG_NEAR_MM:
                 ops.append(h)
-        out.append(ops)
+        out.append(ops + [m for m in more if not any(m is o for o in ops)])
     return out
 
 
@@ -407,7 +450,7 @@ def plan_facade_openings(plan_path: Path, hat_mm, stil: dict) -> tuple[list[list
     """-> (visible opening intervals per storey, mm along the line; the wall envelope's min u over all storeys)."""
     import math
     unit, content, _, lines, walls, _ = _storey_lines(plan_path, hat_mm)
-    openings = _plan_openings(plan_path, content, unit)
+    openings = _plan_openings(plan_path, unit)
     hide = float(stil["gorunus"]["ortulme_orani"])
     edge = float(stil["gorunus"]["kenar_gorunum_orani"])
     out, emin = [], math.inf
