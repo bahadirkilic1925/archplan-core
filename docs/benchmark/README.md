@@ -59,3 +59,11 @@ Seed 7, n = 300, all 13 rows re-run: 11 rows unchanged; **`line_pairs` 300 → 2
 300 mm) and **`messy` 300 → 297 / 300** (3, up to 250 mm). The earlier table is kept in
 `history/2026-12-03_before-shape-width_table.md`; its `line_pairs` and `messy` counts were wrong and are not comparable
 with the new ones.
+
+**Then the reader was fixed** (same day, R1d and R1e in the roadmap). Same seed, same comparison: `line_pairs`
+292 → **300 / 300**, `messy` 297 → **300 / 300**, the other 11 rows identical in count and error. Total
+**3,869 → 3,880 / 3,900**. Development seed 11, `line_pairs`: 291 → 300 / 300 after both fixes (the first fix alone gave
+299: it removed an accidental compensation and uncovered the false stair of R1e).
+
+That brings the total back to the figure published before the comparison was corrected, but the rows are not the same:
+the earlier 3,880 counted 11 cases with invented walls as passes.

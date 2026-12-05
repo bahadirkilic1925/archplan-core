@@ -13,6 +13,15 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
   figure below was wrong for those two rows. Old table: `docs/benchmark/history/2026-12-03_before-shape-width_table.md`.
 
 ### Fixed
+- **Reader: no wall across a T junction (R1d).** A line pair is a wall only if the distance between the two lines is
+  a wall thickness (50–600 mm). The filter looked at the rectangle's short side, so the two end lines of the walls
+  either side of a narrow T stem (25 cm long, 4.2 m apart) made a 25 × 420 cm wall. Seed 7: `line_pairs` 292 → 300,
+  `messy` 297 → 300 (with the next fix); the other 11 rows identical. Total 3,869 → 3,880 / 3,900.
+- **Reader: no stair from wall faces or grid lines (R1e).** A run of equal parallel lines whose rectangle wholly holds
+  a closed polygon (window, column, wall) is not a flight. Before, the inner faces of a U plan's side walls, one per
+  sheet, made an 8-riser "flight", and grid lines a 52 × 20 m one. On the 24 real drafts the stair detector finds the
+  same 219 runs, 55 with direction settled, as before. This false flight also caused the section crash on `messy`
+  case 14 (G4), found by bisection.
 - Audit floor frames: a long outer wall holding three windows was taken for a sheet frame (4-storey T/U plans read
   as 16–20 storeys).
 - Audit openings: a square column as thick as its wall was taken for a window or door.

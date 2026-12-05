@@ -11,12 +11,17 @@ The existing rows do not regress.
 *Reopened 5 Dec 2026:* 292 / 300 once the comparison also measures area (it measured vertices only). The 8
 failures are T plans where the reader closes the junction with a wall that is not drawn.
 
-**R1d · No wall across a T junction.** *Accept:* `line_pairs` and `messy` ≥ 299/300 under the new comparison; the
-audit benchmark's two `line_pairs` section failures (cases 11 and 26, seed 7) pass.
+**R1d · No wall across a T junction.** *Done* (5 Dec 2026). *Accept:* `line_pairs` and `messy` ≥ 299/300 under the
+new comparison; the audit benchmark's two `line_pairs` section failures (cases 11 and 26, seed 7) pass.
+*Result:* `line_pairs` 300 / 300, `messy` 300 / 300 (with R1e); audit `line_pairs` 30 / 30 on every channel. Cause:
+the line-pair filter tested the rectangle's short side instead of the distance between the lines.
 
 **R1e · No stair from grid lines.** On `clutter` the reader made a 52 × 20 m flight of the structural grid, marked
 DOGRULANDI. *Accept:* the main benchmark compares stairs (count, riser lines at 1 mm); `clutter` and `messy` stay ≥
 299/300 with it; audit benchmark `clutter` case 7 and `messy` case 10 pass.
+*Partly done* (5 Dec 2026): a run whose rectangle wholly holds a closed polygon is not a flight; the audit cases pass
+(`clutter` and `messy` section 30 / 30) and the 24 real drafts give the same 219 runs. Still open: the main benchmark
+does not compare stairs.
 
 **R1b · Walls drawn as one merged outline.** R1 reads walls drawn as their own line pairs. Many drafts draw the
 merged outline instead, so a wall face is split into pieces at every T-junction and one long outer line faces several
@@ -143,7 +148,8 @@ roof ≥ 28 / 29.
 
 **G4 · Section generation crash.** `messy` case 14 (seed 7): `GEOSException` in `kesit()` on an invalid prism.
 *Accept:* no crash on the audit benchmark; the invalid prism is either repaired where it is made or raised as a
-question.
+question. *5 Dec 2026:* no crash on the audit benchmark any more; the prism came from R1e's false stair (bisected).
+Still open: `kesit()` itself is not guarded against an invalid prism.
 
 ## Product surface
 

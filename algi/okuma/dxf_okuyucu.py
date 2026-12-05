@@ -23,6 +23,7 @@ from __future__ import annotations
 import math
 import re
 import statistics
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -72,6 +73,7 @@ class _Poly:
     angle: float = 0.0                         # direction of the long side, degrees [0, 180)
     layer: str = ""
     from_lines: bool = False                   # rebuilt from a pair of loose LINEs (issue R1)
+    sep: float = 0.0                           # from_lines: distance between the two lines (the wall thickness)
 
 
 @dataclass
@@ -166,7 +168,7 @@ def _rects_from_lines(segs: list[tuple[tuple[float, float], tuple[float, float],
             continue
         used.update((i, j))
         sides, ang = _rect_metrics(g)
-        out.append(_Poly(pts, g, sides=sides, angle=ang, layer=L[i][4], from_lines=True))
+        out.append(_Poly(pts, g, sides=sides, angle=ang, layer=L[i][4], from_lines=True, sep=abs(sep)))
     return out
 
 
@@ -178,8 +180,8 @@ STAIR_GOES_ON_PER_WIDTH = 2.0              # number N+1 within this many line le
 _STEP_NO = re.compile(r"^\s*(\d{1,2})\s*$")
 
 
-def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]],
-                texts: list[_Text]) -> tuple[list[_StairRun], list[tuple[tuple[float, float], tuple[float, float], str]]]:
+def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]], texts: list[_Text],
+                polys: Sequence[_Poly] = ()) -> tuple[list[_StairRun], list[tuple[tuple[float, float], tuple[float, float], str]]]:
     """Riser lines of straight flights (G1), by geometry only: >= STAIR_MIN_RISERS loose lines that are parallel, of
     equal length, with aligned ends and equal spacing, the spacing a step's going for that length. Wall faces drawn
     as lines come in pairs with unequal gaps and do not form such a run. The step numbers next to the lines give the
@@ -188,6 +190,11 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
     Offices often draw each step as a twin line: the tread's nosing and, a few cm up the flight, the riser. Two runs
     of the same count and going, offset by at most STAIR_NOSING_PER_GOING of the going, are one flight; its risers
     are the upper line of each twin, so the twin is settled only together with the direction.
+
+    A flight is open floor between its risers: a run whose rectangle wholly holds a closed polygon (a window, a
+    column, a wall) is not a flight (R1e). Without this, the inner faces of a U plan's side walls, one per sheet
+    10.6 m apart and 18.5 m long, made an 8-riser "flight" and lost their walls; structural grid lines made a
+    52 x 20 m one. No size gate relative to the going: on such a false run the "going" is metres long.
     Returns (runs, the segments that are not risers)."""
     L = []
     for i, (a, b, _) in enumerate(segs):
@@ -238,6 +245,8 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
                     best = chain
         if len(best) < STAIR_MIN_RISERS:
             continue
+        if _holds_a_polygon(best, polys):
+            continue
         used.update(t[1] for t in best)
         lanes.append(best)
 
@@ -283,6 +292,20 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
             run.goes_on = _goes_on(lines if up else lines[::-1], texts)
         runs.append(run)
     return runs, [sg for i, sg in enumerate(segs) if i not in used]
+
+
+def _holds_a_polygon(lane, polys: Sequence[_Poly]) -> bool:
+    """True if the rectangle spanned by the lane's first and last lines wholly holds a closed polygon. Shrunk by
+    STAIR_REL_TOL of the going so that a polygon touching the outer risers or the risers' ends (a stringer, a landing)
+    does not count."""
+    if not polys:
+        return False
+    (_, _, a0, b0), (_, _, a1, b1) = lane[0], lane[-1]
+    step = abs(lane[-1][0] - lane[0][0]) / (len(lane) - 1)
+    rect = Polygon([a0, b0, b1, a1]).convex_hull.buffer(-STAIR_REL_TOL * step)
+    if rect.is_empty:
+        return False
+    return any(rect.contains(p.geom) for p in polys)
 
 
 def _goes_on(lines, texts: list[_Text]) -> bool:
@@ -369,7 +392,7 @@ def _collect(doc) -> tuple[list[_Poly], list[_Text], list[_StairRun]]:
                 polys.append(_Poly(pts, g, sides=sides, angle=ang, layer=str(e.dxf.layer)))
     runs: list[_StairRun] = []
     if segs:
-        runs, segs = _stair_runs(segs, texts)   # before line pairing: risers 280 mm apart would pair into "walls"
+        runs, segs = _stair_runs(segs, texts, polys)   # before line pairing: risers 280 mm apart would pair into "walls"
     if segs:
         polys += _rects_from_lines(segs)
     return polys, texts, runs
@@ -628,7 +651,10 @@ def _oku_siniflanmis(doc, polys, texts, sorular, denizlik_m, by_name: bool, runs
                           int(doc.header.get("$INSUNITS", 0)), [])
         if mm0 is not None:
             lo_t, hi_t = LINE_PAIR_THICKNESS_MM
-            keep = [p for p in polys if not p.from_lines or lo_t <= p.sides[0] * mm0 <= hi_t]
+            # the SEPARATION is the thickness, not the rectangle's short side: the two 15 cm end lines of the walls
+            # either side of a T junction are 4.2 m apart and made a 15 x 420 cm "wall" closing the junction
+            # (R1d, found by the audit benchmark). A wall is two parallel faces whose distance is a wall thickness.
+            keep = [p for p in polys if not p.from_lines or lo_t <= p.sep * mm0 <= hi_t]
             polys[:] = keep
 
     # 1) frames: polygons that fully contain >= 3 polygons, among them elongated ones running in at least two

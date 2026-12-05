@@ -10,6 +10,7 @@ from shapely.ops import unary_union
 from algi.a1.adaptor import cevir
 from algi.okuma.dxf_okuyucu import oku
 from bina.geometri.cokgen import shapely_e
+from dogrula.benchmark import shape_err
 from dogrula.sentetik.dxf_yaz import dxf_yaz
 from dogrula.sentetik.uretici import Parametre, uret
 
@@ -57,7 +58,7 @@ def test_round_trip_1mm(tmp_path, p, birim_metre):
         assert len(kg.kolonlar) == len(kt.kolonlar)
         assert sorted(b.tur for b in kg.bosluklar) == sorted(b.tur for b in kt.bosluklar)
         # wall footprint union: Hausdorff distance at 1 mm
-        assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM
+        assert shape_err(T(_walls(kt)), _walls(kg)) <= TOL_MM
         # columns and openings: every true element has a read element within 1 mm (centre and footprint)
         for kind in ("kolonlar", "bosluklar"):
             for e in getattr(kt, kind):
@@ -164,7 +165,21 @@ def test_ablation_name_based_baseline_breaks_when_names_change(tmp_path):
     assert geo is not None and len(geo.katlar) == len(truth.katlar)
 
 
-@pytest.mark.parametrize("p", CASES[:4], ids=lambda p: p.sekil)
+# R1d / R1e, dev seed 11 of the benchmark (`line_pairs` cases 102 and 224):
+# - narrow T stem: the two end lines of the walls either side of the junction are 4.2 m apart and paired into a
+#   25 x 420 cm wall closing the junction (the thickness filter looked at the short side, not the separation);
+# - U on 4 sheets: the inner faces of the side walls, one per sheet, are equal parallel lines at equal spacing and
+#   were taken as an 8-riser stair; the walls survived only because their end lines rebuilt them, which the fix above
+#   stopped, and 2 windows per storey lost their host wall.
+LINE_CASES = CASES[:4] + [
+    Parametre(sekil="T", govde=(20500.0, 7400.0), kanat=(4700.0, 4200.0), kat_sayisi=2, kat_yukseklik=3000.0, duvar_kalinlik=250.0,
+              kolon=500.0, pencere=(1200.0, 1400.0, 900.0), mahal_sayisi=1),
+    Parametre(sekil="U", govde=(11200.0, 13600.0), kanat=(3500.0, 5900.0), kat_sayisi=4, kat_yukseklik=3000.0, duvar_kalinlik=250.0,
+              kolon=500.0, pencere=(1200.0, 1400.0, 900.0), mahal_sayisi=1),
+]
+
+
+@pytest.mark.parametrize("p", LINE_CASES, ids=lambda p: f"{p.sekil}-{p.govde[0]:g}")
 def test_walls_drawn_as_loose_lines(tmp_path, p):
     """Issue R1: walls drawn as LINEs up to the column faces. The load-bearing body (walls + columns) and every
     opening must still be read at 1 mm."""
@@ -179,7 +194,7 @@ def test_walls_drawn_as_loose_lines(tmp_path, p):
     r, got = _read(f)
     T = _aligned(truth, got)
     for kt, kg in zip(truth.katlar, got.katlar):
-        assert T(_body(kt)).hausdorff_distance(_body(kg)) <= TOL_MM
+        assert shape_err(T(_body(kt)), _body(kg)) <= TOL_MM
         assert len(kg.kolonlar) == len(kt.kolonlar) and len(kg.bosluklar) == len(kt.bosluklar)
 
 
@@ -198,7 +213,7 @@ def test_walls_broken_at_openings(tmp_path, p):
     T = _aligned(truth, got)
     for kt, kg in zip(truth.katlar, got.katlar):
         assert len(kg.duvarlar) == len(kt.duvarlar)
-        assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM
+        assert shape_err(T(_walls(kt)), _walls(kg)) <= TOL_MM
         assert sorted(b.tur for b in kg.bosluklar) == sorted(b.tur for b in kt.bosluklar)
 
 
@@ -256,4 +271,4 @@ def test_untagged_gap_ends_a_chain_without_rejecting_it(tmp_path):
     T = _aligned(truth, got)
     kt, kg = truth.kat(0), got.katlar[0]
     assert len(kg.duvarlar) == len(kt.duvarlar)
-    assert T(_walls(kt)).hausdorff_distance(_walls(kg)) <= TOL_MM
+    assert shape_err(T(_walls(kt)), _walls(kg)) <= TOL_MM

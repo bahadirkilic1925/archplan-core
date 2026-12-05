@@ -17,15 +17,15 @@
   },
   "no_audit": {},
   "failures": [],
-  "seconds": 273.1
+  "seconds": 279.1
  },
  {
   "row": "line_pairs",
   "n": 30,
   "seed": 7,
   "pass": {
-   "section": 28,
-   "elevation": 29,
+   "section": 30,
+   "elevation": 30,
    "roof": 30,
    "dimensions": 30
   },
@@ -36,43 +36,8 @@
    "dimensions": 30
   },
   "no_audit": {},
-  "failures": [
-   {
-    "case": 11,
-    "shape": "T",
-    "storeys": 3,
-    "problems": {
-     "section_A": [
-      "storey 0: section interval 13250.0–13400.0 mm has no counterpart within 1.0 mm (off by 5900.0)",
-      "storey 1: section interval 13250.0–13400.0 mm has no counterpart within 1.0 mm (off by 5900.0)",
-      "storey 2: section interval 13250.0–13400.0 mm has no counterpart within 1.0 mm (off by 5900.0)"
-     ],
-     "elevation_sag": [
-      "storey 0: plan 2 visible openings, elevation 3",
-      "storey 1: plan 2 visible openings, elevation 3",
-      "storey 2: plan 2 visible openings, elevation 3"
-     ],
-     "elevation_sol": [
-      "storey 0: plan 2 visible openings, elevation 3",
-      "storey 1: plan 2 visible openings, elevation 3",
-      "storey 2: plan 2 visible openings, elevation 3"
-     ]
-    }
-   },
-   {
-    "case": 26,
-    "shape": "T",
-    "storeys": 3,
-    "problems": {
-     "section_A": [
-      "storey 0: section interval 12050.0–12300.0 mm has no counterpart within 1.0 mm (off by 6800.0)",
-      "storey 1: section interval 12050.0–12300.0 mm has no counterpart within 1.0 mm (off by 6800.0)",
-      "storey 2: section interval 12050.0–12300.0 mm has no counterpart within 1.0 mm (off by 6800.0)"
-     ]
-    }
-   }
-  ],
-  "seconds": 140.7
+  "failures": [],
+  "seconds": 284.8
  },
  {
   "row": "broken_walls",
@@ -92,14 +57,14 @@
   },
   "no_audit": {},
   "failures": [],
-  "seconds": 154.5
+  "seconds": 321.7
  },
  {
   "row": "clutter",
   "n": 30,
   "seed": 7,
   "pass": {
-   "section": 29,
+   "section": 30,
    "elevation": 30,
    "roof": 30,
    "dimensions": 30
@@ -111,42 +76,26 @@
    "dimensions": 30
   },
   "no_audit": {},
-  "failures": [
-   {
-    "case": 7,
-    "shape": "L",
-    "storeys": 3,
-    "problems": {
-     "section_A": [
-      "storey 2: plan has 0 risers along the cut, section 2"
-     ],
-     "section_B": [
-      "storey 2: plan has 0 risers along the cut, section 2"
-     ]
-    }
-   }
-  ],
-  "seconds": 139.0
+  "failures": [],
+  "seconds": 288.7
  },
  {
   "row": "messy",
   "n": 30,
   "seed": 7,
   "pass": {
-   "section": 28,
-   "elevation": 28,
-   "roof": 25,
-   "dimensions": 29
+   "section": 30,
+   "elevation": 29,
+   "roof": 26,
+   "dimensions": 30
   },
   "of": {
-   "section": 29,
-   "elevation": 29,
-   "roof": 29,
-   "dimensions": 29
+   "section": 30,
+   "elevation": 30,
+   "roof": 30,
+   "dimensions": 30
   },
-  "no_audit": {
-   "crash:GEOSException": 1
-  },
+  "no_audit": {},
   "failures": [
    {
     "case": 9,
@@ -157,29 +106,6 @@
       "eaves outline 20.9 mm from the plan outline offset by 600 mm"
      ]
     }
-   },
-   {
-    "case": 10,
-    "shape": "U",
-    "storeys": 4,
-    "problems": {
-     "section_A": [
-      "storey 0: plan has 0 risers along the cut, section 2",
-      "storey 1: plan has 0 risers along the cut, section 2",
-      "storey 2: plan has 0 risers along the cut, section 2"
-     ],
-     "section_B": [
-      "storey 0: plan has 0 risers along the cut, section 2",
-      "storey 1: plan has 0 risers along the cut, section 2",
-      "storey 2: plan has 0 risers along the cut, section 2"
-     ]
-    }
-   },
-   {
-    "case": 14,
-    "shape": "U",
-    "storeys": 4,
-    "crash": "GEOSException: TopologyException: side location conflict at -25719.600000000002 9370.1000000000004. This can occur if the input geometry is invalid."
    },
    {
     "case": 15,
@@ -217,6 +143,6 @@
     }
    }
   ],
-  "seconds": 303.0
+  "seconds": 626.4
  }
 ]

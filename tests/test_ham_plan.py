@@ -217,3 +217,21 @@ def test_a_door_gap_is_read_from_its_swing_arc():
     st = read_storeys(doc, 10.0, [Polygon(frame)], [[Polygon(p) for p in pieces]])[0]
     assert [o.rule + o.kind for o in st.openings] == ["dK"]
     assert st.openings[0].poly.symmetric_difference(Polygon(_rect(200, 0, 290, 20))).area < 1e-6
+
+
+def test_one_wrong_tag_width_is_caught_on_a_line_drawn_plan(line_run, tmp_path):
+    """The audit and the reader share the tag convention (README, known limitations). One tag stating a width 10 cm
+    off the drawing must not pass silently: the reader asks a CONFLICT question, and the audit fails a facade."""
+    plan, _, proje = line_run
+    doc = ezdxf.readfile(str(plan))
+    tag = next(e for e in doc.modelspace().query("TEXT") if e.dxf.text.startswith("P"))
+    kind, rest = tag.dxf.text.split(" ")
+    w, h = rest.split("/")
+    tag.dxf.text = f"{kind} {int(w) + 10}/{h}"
+    bad = tmp_path / "plan.dxf"
+    doc.saveas(str(bad))
+    p = CASES[1]
+    run(bad, tmp_path / "out", proje=proje, denizlik_m=p.pencere[2] / 1000)
+    assert "ÇELİŞKİ" in (tmp_path / "out" / "QUESTIONS.md").read_text(encoding="utf-8")
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))
+    assert any(not v.get("ok") for k, v in a.items() if k.startswith("elevation")), a.keys()

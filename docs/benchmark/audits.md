@@ -9,18 +9,20 @@ generated files, never the model. A case counts per channel. Raw results: `audit
 A FAIL means one of two things, and every one below is triaged: the audit caught a real error of the pipeline, or the
 audit itself misread the draft (an instrument defect).
 
-## Seed 7, n = 30 per row, before and after V7
+## Seed 7, n = 30 per row
 
-| row | section | elevation | roof plan | dimensions | before V7: section / elevation / roof |
-|---|---|---|---|---|---|
-| `none` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 29 / 29 / 29 |
-| `line_pairs` | 28 / 30 | 29 / 30 | 30 / 30 | 30 / 30 | 13 / **0** / 13 |
-| `broken_walls` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / **0** / 24 |
-| `clutter` | 29 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 28 / 29 / 29 |
-| `messy` | 28 / 29 | 28 / 29 | 25 / 29 | 29 / 29 | 24 / 12 / 20 |
+After the reader fixes R1d and R1e (current), after V7 alone, and before V7:
 
-`messy` has 29 audited cases: one case crashes in section generation before any audit runs (below).
-Dimensions did not change; that audit reads only the generated files.
+| row | section | elevation | roof plan | dimensions | after V7 only: section / elevation / roof | before V7 |
+|---|---|---|---|---|---|---|
+| `none` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 29 / 29 / 29 |
+| `line_pairs` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 28 / 29 / 30 | 13 / **0** / 13 |
+| `broken_walls` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 30 / **0** / 24 |
+| `clutter` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 29 / 30 / 30 | 28 / 29 / 29 |
+| `messy` | 30 / 30 | 29 / 30 | 26 / 30 | 30 / 30 | 28 / 28 / 25 of 29 | 24 / 12 / 20 |
+
+After V7 alone, `messy` had 29 audited cases: case 14 crashed in section generation. Dimensions did not change; that
+audit reads only the generated files.
 
 Before V7 the audits read only closed polygons. On loose line walls they saw no walls at all. The `line_pairs` section
 passes before V7 were luck: in the dev cases inspected, the cut line crossed windows, and a window rectangle is as wide
@@ -28,22 +30,33 @@ as its wall.
 
 ## Triage of every remaining FAIL
 
-**Caught pipeline errors (the audit is right):**
+**Caught pipeline errors (the audit is right), all fixed since:**
 
 - `line_pairs` cases 11 and 26, T plans: the reader **invents a wall** that closes the T junction. Section A shows a
   wall the raw plan does not have (case 11 also on the right facade). The main benchmark scored these as passes until
   its comparison was fixed the same day ([README](README.md), second change): `line_pairs` 300 → 292 / 300.
+  *Fixed (R1d):* the reader checked the short side of the paired rectangle, not the distance between the lines;
+  the two end lines across the junction passed as a wall. Both cases pass now.
 - `clutter` case 7 and `messy` case 10: the reader **invents a stair** from structural grid lines (a 52 × 20 m "flight"
   marked DOGRULANDI on the top storey). The section draws its outline; the plan has no riser lines. The main benchmark
-  does not compare stairs.
+  does not compare stairs. *Fixed (R1e):* a run whose rectangle holds a closed polygon is not a flight. Both pass.
 - `messy` case 14: **crash in section generation** (`GEOSException` in `kesit()`, an invalid prism in the model). The
-  main benchmark does not run generation.
+  main benchmark does not run generation. *Cause, by bisection:* the false stair of R1e; with the R1e rule disabled
+  the crash returns, with the R1d fix reverted it does not.
 
 **Not yet triaged:**
 
-- `messy` cases 9, 15, 19 and 20: the roof plan's eaves are 4.9–20.9 mm off the raw top-storey outline, in all three
+- `messy` cases 9, 15, 19 and 20 (unchanged by the reader fixes): the roof plan's eaves are 4.9–20.9 mm off the raw top-storey outline, in all three
   wall styles. Case 20 also has facade openings 5 mm off. Every case has 0.5° rotation and 0.1 mm noise together.
   Unknown whether the reader or the audit's outline rules (closing, opening, Douglas-Peucker 30 mm) are wrong.
+
+## What the audits share with the reader
+
+ADR 0004 asks the audit not to reuse the reader's rules. On loose-line and cut walls it still shares one convention
+with it: an opening is a rectangle (or a door gap) whose width a nearby tag states within 5 mm, tags read as
+`K1 90/210` in cm, walls at most 600 mm thick. A wrong width in one tag is caught (the reader raises a CONFLICT and
+uses the drawn width; the audit does not find the opening and fails the elevation). A wrong convention for a whole
+office is not. On closed-polygon walls the audit's opening rule uses no tag.
 
 ## Instrument defects found and fixed while building this table
 
