@@ -22,6 +22,11 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
   sheet, made an 8-riser "flight", and grid lines a 52 × 20 m one. On the 24 real drafts the stair detector finds the
   same 219 runs, 55 with direction settled, as before. This false flight also caused the section crash on `messy`
   case 14 (G4), found by bisection.
+- **Audit: roof plans of the `messy` row (V8).** Two instrument defects, the generated roof plans were right. Noise
+  at a reflex corner became a 90 mm chamfer in the audit's own outline (now simplified by 0.2 mm before the mitre
+  closing), and a non-square wall stub fell outside the audit's wall rule, moving the origin 4.8 mm on a rotated
+  drawing. Audit benchmark seed 7: `messy` elevation 29 → 30 / 30, roof 26 → 30 / 30; every row now passes every
+  channel. `--cases FROM TO` runs a long row in slices.
 - Audit floor frames: a long outer wall holding three windows was taken for a sheet frame (4-storey T/U plans read
   as 16–20 storeys).
 - Audit openings: a square column as thick as its wall was taken for a window or door.

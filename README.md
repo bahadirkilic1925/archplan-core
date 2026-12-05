@@ -282,8 +282,9 @@ projects, metamorphic tests and the measure-first rules above.
   and asks a question.
 - Interior rooms come only from enclosed regions. A region holding two room names is reported, not split.
 - The audits read all three wall drafting styles (closed polygons, loose line pairs, walls cut at openings) with a
-  reading of their own ([audit benchmark](docs/benchmark/audits.md), seed 7, n = 30 per row). In the composed `messy`
-  row, 4 roof plans are 5–21 mm off and are not yet triaged. The audits also caught pipeline errors that the main
+  reading of their own ([audit benchmark](docs/benchmark/audits.md), seed 7, n = 30 per row): every row passes every
+  channel. The last four failures, roof plans 5–21 mm off in the composed `messy` row, were the audit's own errors
+  (noise at a reflex corner, a wall stub outside its wall rule). The audits also caught pipeline errors that the main
   benchmark could not see (an invented T-junction wall, a stair invented from grid lines, which also crashed section
   generation); both are fixed. The main benchmark still does not compare stairs.
 - **A convention the audit shares with the reader.** On walls drawn as loose lines or cut at openings, the audit

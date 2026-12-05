@@ -69,3 +69,29 @@ def test_roof_on_the_wrong_storey_fails(case, tmp_path):
     pts = [(x / 10.0, y / 10.0) for x, y in list(g.exterior.coords)[:-1]]                # mm -> cm file
     m = _mutated(out, tmp_path, lambda e: e.set_points(pts, format="xy"))
     assert not cati_denetle(plan, m, EAVES_MM, STIL).ok
+
+
+def _messy_case(i: int, seed: int, tmp):
+    """Case i of the audit benchmark's `messy` row: one wall style, clutter, 0.5 deg rotation, 0.1 mm noise."""
+    import random
+
+    from dogrula.benchmark import _perturb, random_parametre
+    rng = random.Random(seed)
+    for k in range(i + 1):
+        p = random_parametre(rng)
+        raw, f = tmp / f"r{k}.dxf", tmp / f"f{k}.dxf"
+        dxf_yaz(uret(p), raw, birim_metre=100.0)
+        _perturb(raw, f, "messy", rng)
+    run(f, tmp / "out", proje={"kat_yuksekligi": p.kat_yukseklik / 1000, "subasman": 0.0, "kademe": p.kademe > 0},
+        denizlik_m=p.pencere[2] / 1000)
+    return json.loads((tmp / "out" / "AUDIT.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("i, cause", [(24, "noise at a reflex corner"), (4, "a wall stub drawn with five vertices")])
+def test_messy_roof_plans_that_were_right_pass(i, cause, tmp_path):
+    """V8 (dev seed 11): the generated roof plan was right and the audit wrong. Case 24: 0.1 mm noise at a reflex
+    corner became a 90 mm chamfer in the audit's outline (16.7 mm off). Case 4: a 550 x 250 mm wall stub outside the
+    audit's wall rule moved the origin 4.9 mm, failing the roof plan and the right facade."""
+    a = _messy_case(i, 11, tmp_path)
+    bad = {k: v["problems"] for k, v in a.items() if k != "dimensions" and not v["ok"]}
+    assert not bad, (cause, bad)

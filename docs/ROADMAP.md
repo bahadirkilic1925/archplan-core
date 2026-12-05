@@ -142,9 +142,14 @@ shared declaration. Audit benchmark (`python -m dogrula.denetim_benchmark`, seed
 Every remaining failure is triaged in [docs/benchmark/audits.md](benchmark/audits.md). Two defects in the old audit
 were found on the way (floor frames, square columns), and one blind spot in the main benchmark's comparison.
 
-**V8 · Roof plans 5–21 mm off on `messy`.** 4 of 29 cases, all three wall styles, rotation and noise together. Not
-yet triaged: reader or the audit's outline rules. *Accept:* triaged with a cause; the side at fault fixed; `messy`
-roof ≥ 28 / 29.
+**V8 · Roof plans 5–21 mm off on `messy`.** *Done* (6 Dec 2026). 4 of 29 cases, all three wall styles, rotation and
+noise together. *Accept:* triaged with a cause; the side at fault fixed; `messy` roof ≥ 28 / 29.
+*Result:* the audit was at fault, twice; the generated roof plans were right. (1) 0.1 mm noise left a zigzag at a
+reflex corner, which the mitre closing of the audit's outline turned into a 90 mm chamfer (cases 9, 15, 19); the
+outline is simplified by 0.2 mm first. (2) A 550 × 250 mm wall stub failed the audit's elongated-wall rule and moved
+the origin 4.8 mm on a rotated drawing (case 20, also its right facade); a non-square compact rectangle as thick as
+the walls is now a stub, the model's convention. Seed 7: `messy` elevation 29 → 30 / 30, roof 26 → 30 / 30, every
+row 30 / 30 on every channel. Dev seed 11: `messy` elevation 27 → 30, roof 26 → 30.
 
 **G4 · Section generation crash.** `messy` case 14 (seed 7): `GEOSException` in `kesit()` on an invalid prism.
 *Accept:* no crash on the audit benchmark; the invalid prism is either repaired where it is made or raised as a

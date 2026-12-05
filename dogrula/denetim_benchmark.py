@@ -26,7 +26,7 @@ ROWS = ["none", "line_pairs", "broken_walls", "clutter", "messy"]
 CHANNELS = ["section", "elevation", "roof", "dimensions"]
 
 
-def run_row(kind: str, n: int, seed: int, tmp: Path) -> dict:
+def run_row(kind: str, n: int, seed: int, tmp: Path, cases: range | None = None) -> dict:
     import pipeline
     rng = random.Random(seed)
     ok: Counter = Counter()
@@ -41,6 +41,8 @@ def run_row(kind: str, n: int, seed: int, tmp: Path) -> dict:
         _perturb(raw, f, kind, rng)
         proje = {"kat_yuksekligi": p.kat_yukseklik / 1000.0, "subasman": 0.0, "kademe": p.kademe > 0}
         out = tmp / f"{kind}-{i}"
+        if cases is not None and i not in cases:   # drawn and perturbed anyway: the random stream stays the same
+            continue
         try:
             s = pipeline.run(f, out, proje=proje, denizlik_m=p.pencere[2] / 1000.0)
         except Exception as e:   # a crash is a failure class, not a skipped case
@@ -86,11 +88,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--rows", nargs="*", default=ROWS)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--cases", type=int, nargs=2, metavar=("FROM", "TO"),
+                    help="run only cases FROM <= i < TO (a long row in slices; the cases are the same as in a full run)")
     a = ap.parse_args(argv)
     rows = []
     with tempfile.TemporaryDirectory() as d:
         for k in a.rows:
-            r = run_row(k, a.n, a.seed, Path(d))
+            r = run_row(k, a.n, a.seed, Path(d), range(*a.cases) if a.cases else None)
             print(json.dumps({x: r[x] for x in ("row", "pass", "of", "no_audit", "seconds")}), flush=True)
             for f in r["failures"]:
                 print("  ", json.dumps(f, ensure_ascii=False), flush=True)

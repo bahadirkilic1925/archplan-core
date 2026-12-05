@@ -52,6 +52,8 @@ from turet.stil import katman
 
 _UNITS_MM = {4: 1.0, 5: 10.0, 6: 1000.0}
 SAMPLE_ABOVE_FLOOR_MM = 10.0
+STUB_MIN_ASPECT = 1.2     # below this a compact rectangle is a column, never a wall stub (origin convention)
+STUB_THICKNESS_MM = 5.0   # a wall stub is as thick as an elongated wall of its storey, within this
 MIN_SOLID_MM = 10.0   # narrower solid intervals are drafting slivers (e.g. a door rectangle 0.1 mm off its wall);
                       # the thinnest real body is a partition of ~80 mm
 _TAG = re.compile(r"^\s*[KP]\d*\s+\d+(?:[.,]\d+)?\s*/\s*\d", re.I)
@@ -163,15 +165,24 @@ def _storey_lines(plan_path: Path, hat_mm):
     # quadrilaterals, aspect >= 2.5); taking the bbox of ALL polygons was an instrument defect — a corner column
     # of a rotated drawing sticks out of the walls by a few mm, and a section line nearly parallel to a face
     # turns that into hundreds of mm along the line (adapted example, cut A: 243 mm).
+    # A compact rectangle that is not square and is as thick as the elongated walls (within 5 mm) is a wall stub
+    # too: without it, a 550 x 250 stub on floor 0 (aspect 2.2) left the walls' bbox and moved the origin 4.8 mm
+    # on a rotated drawing (audit bench messy case 20: roof plan and right facade 4.9 mm off). The model counts
+    # such a stub as a wall; this is the same CONVENTION (stated in docs/benchmark/audits.md), not the reader's code.
+    def sides(g):   # of the minimum rotated rectangle (a rectangle drawn with extra vertices on its edges too)
+        r = g.minimum_rotated_rectangle
+        xs, ys = r.exterior.xy
+        e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5
+        e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5
+        return min(e1, e2), max(e1, e2)
+
     def elongated(polys):
-        out_e = []
-        for g in polys:
-            r = g.minimum_rotated_rectangle
-            xs, ys = r.exterior.xy
-            e1 = ((xs[1] - xs[0]) ** 2 + (ys[1] - ys[0]) ** 2) ** 0.5
-            e2 = ((xs[2] - xs[1]) ** 2 + (ys[2] - ys[1]) ** 2) ** 0.5
-            if min(e1, e2) > 0 and max(e1, e2) / min(e1, e2) >= 2.5:
-                out_e.append(g)
+        sd = [(g, *sides(g)) for g in polys]
+        out_e = [g for g, a, b in sd if a > 0 and b / a >= 2.5]
+        thick = {a for g, a, b in sd if a > 0 and b / a >= 2.5}
+        out_e += [g for g, a, b in sd if a > 0 and STUB_MIN_ASPECT <= b / a < 2.5
+                  and g.area >= 0.99 * a * b
+                  and any(abs(a - t) * unit <= STUB_THICKNESS_MM for t in thick)]
         return out_e or list(polys)
 
     envs = [unary_union(elongated(c)).bounds for c in content]
@@ -553,6 +564,11 @@ def gorunus_denetle(plan_path: Path, elev_path: Path, hat_mm, storey_bands_mm, s
 # the DECLARED eaves width (mitre corners), at 1 mm. The top storey is the last floor frame of the plan; its outline
 # is the exterior of the union of every closed polygon in that frame (no classification).
 # ---------------------------------------------------------------------------------------------------------------
+# 0.1 mm drafting noise leaves sub-mm zigzags at the outline's corners, and a mitre buffer turns such a zigzag at a
+# reflex corner into a 90 mm chamfer (audit bench messy cases 9, 15, 19: roof plan 8-21 mm off). Twice the noise.
+_DENOISE_MM = 0.2
+
+
 def cati_denetle(plan_path: Path, roof_path: Path, sacak_mm: float, stil: dict, tol_mm: float = 1.0) -> AuditResult:
     from shapely.affinity import scale, translate
     unit, content, _, _, _, frames_t = _storey_lines(plan_path, ((0.0, 0.0), (1.0, 0.0)))
@@ -564,7 +580,7 @@ def cati_denetle(plan_path: Path, roof_path: Path, sacak_mm: float, stil: dict, 
     rules = yaml.safe_load((Path(__file__).resolve().parents[1] / "kurallar" / "degismez.yaml").read_text(encoding="utf-8"))["dis_hat"]
     k, a, dp = (float(rules[x]) / unit for x in ("kapatma_mm", "acma_mm", "sadelestirme_mm"))
     mit = dict(join_style=2, mitre_limit=10.0)
-    top = unary_union(content[-1]).buffer(k, **mit).buffer(-k, **mit)
+    top = unary_union(content[-1]).simplify(_DENOISE_MM / unit).buffer(k, **mit).buffer(-k, **mit)
     outline = Polygon(max(getattr(top, "geoms", [top]), key=lambda g: g.area).exterior)
     if a > 0:
         op = outline.buffer(-a, **mit).buffer(a, **mit)

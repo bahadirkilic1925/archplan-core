@@ -2,6 +2,9 @@
 
     python -m dogrula.denetim_benchmark --n 30 --seed 7 --out docs/benchmark
 
+A long row can run in slices (`--rows messy --cases 0 10`, then `10 20`, `20 30`); every case is still drawn and
+perturbed, so the cases are the same as in a full run. The current table was run that way.
+
 Each case: a random synthetic building → DXF → perturbation (same rows as the main benchmark) → the **full chain**
 (reader, model, sections, elevations, roof plan) → the four independent audits, which read the raw draft and the
 generated files, never the model. A case counts per channel. Raw results: `audits.json`.
@@ -11,15 +14,18 @@ audit itself misread the draft (an instrument defect).
 
 ## Seed 7, n = 30 per row
 
-After the reader fixes R1d and R1e (current), after V7 alone, and before V7:
+After the audit fixes of V8 (current), after the reader fixes R1d and R1e, after V7 alone, and before V7:
 
-| row | section | elevation | roof plan | dimensions | after V7 only: section / elevation / roof | before V7 |
-|---|---|---|---|---|---|---|
-| `none` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 29 / 29 / 29 |
-| `line_pairs` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 28 / 29 / 30 | 13 / **0** / 13 |
-| `broken_walls` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 30 / **0** / 24 |
-| `clutter` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 29 / 30 / 30 | 28 / 29 / 29 |
-| `messy` | 30 / 30 | 29 / 30 | 26 / 30 | 30 / 30 | 28 / 28 / 25 of 29 | 24 / 12 / 20 |
+| row | section | elevation | roof plan | dimensions | after R1d/R1e: elevation / roof | after V7 only: section / elevation / roof | before V7 |
+|---|---|---|---|---|---|---|---|
+| `none` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 29 / 29 / 29 |
+| `line_pairs` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 28 / 29 / 30 | 13 / **0** / 13 |
+| `broken_walls` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 / 30 | 30 / **0** / 24 |
+| `clutter` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 29 / 30 / 30 | 28 / 29 / 29 |
+| `messy` | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 | 29 / 26 | 28 / 28 / 25 of 29 | 24 / 12 / 20 |
+
+On the development seed 11 (same n), V8 took `messy` elevation 27 → 30 / 30 and roof 26 → 30 / 30; every other row
+is 30 / 30 on every channel with the V8 audit.
 
 After V7 alone, `messy` had 29 audited cases: case 14 crashed in section generation. Dimensions did not change; that
 audit reads only the generated files.
@@ -28,7 +34,7 @@ Before V7 the audits read only closed polygons. On loose line walls they saw no 
 passes before V7 were luck: in the dev cases inspected, the cut line crossed windows, and a window rectangle is as wide
 as its wall.
 
-## Triage of every remaining FAIL
+## Triage of every FAIL
 
 **Caught pipeline errors (the audit is right), all fixed since:**
 
@@ -44,11 +50,13 @@ as its wall.
   main benchmark does not run generation. *Cause, by bisection:* the false stair of R1e; with the R1e rule disabled
   the crash returns, with the R1d fix reverted it does not.
 
-**Not yet triaged:**
+**Instrument defects (the audit was wrong), fixed in V8:**
 
-- `messy` cases 9, 15, 19 and 20 (unchanged by the reader fixes): the roof plan's eaves are 4.9–20.9 mm off the raw top-storey outline, in all three
-  wall styles. Case 20 also has facade openings 5 mm off. Every case has 0.5° rotation and 0.1 mm noise together.
-  Unknown whether the reader or the audit's outline rules (closing, opening, Douglas-Peucker 30 mm) are wrong.
+- `messy` cases 9, 15 and 19: the roof plan's eaves 8.5–20.9 mm off. A noise zigzag at one reflex corner became a
+  chamfer in the audit's own outline; the generated roof plan has the true corner (item 6 below).
+- `messy` case 20: roof plan 4.9 mm off and right facade openings 5 mm off. A wall stub outside the audit's wall rule
+  moved the origin of every storey (item 7 below). Seed 11 cases 4 and 13 were the same, with the stub drawn with a
+  fifth vertex on one edge.
 
 ## What the audits share with the reader
 
@@ -57,6 +65,11 @@ with it: an opening is a rectangle (or a door gap) whose width a nearby tag stat
 `K1 90/210` in cm, walls at most 600 mm thick. A wrong width in one tag is caught (the reader raises a CONFLICT and
 uses the drawn width; the audit does not find the opening and fails the elevation). A wrong convention for a whole
 office is not. On closed-polygon walls the audit's opening rule uses no tag.
+
+A second shared convention is the model's origin: the bounding box of the ground floor's **walls**. The audit finds
+walls with its own rule (elongated rectangles), and since V8 it also counts a compact rectangle that is not square
+and is as thick as the walls (within 5 mm) as a wall stub. The reader classifies such a stub the same way. A square
+compact rectangle is a column on both sides.
 
 ## Instrument defects found and fixed while building this table
 
@@ -78,6 +91,14 @@ office is not. On closed-polygon walls the audit's opening rule uses no tag.
 
    The audit now reads regions between the **ink** (every line widened by 1 mm). This closes gaps up to 2 mm without
    any topology. Solid regions are grown back with mitre corners, which is exact for rectangles.
+
+6. **Noise at reflex corners (V8).** 0.1 mm noise leaves sub-millimetre zigzags where the outline turns inward. The
+   mitre buffer of the roof-plan audit's outline closing turned such a zigzag into a 90 mm chamfer, so the expected
+   eaves were 8–21 mm off a roof plan that was right (checked against the raw corner). The outline is now simplified
+   by 0.2 mm (twice the noise) before closing.
+7. **Wall stubs and the origin (V8).** A 550 × 250 mm stub on the ground floor (aspect 2.2) failed the audit's
+   elongated-wall rule. On a rotated drawing the walls' bounding box then lost its lowest corner and every storey
+   moved 4.8 mm: roof plan and side elevation 4.9 mm off. See the shared convention above.
 
 Items 1 and 2 were in the audit before V7. They were hidden in the published examples because no example has a long
 wall with three windows or a column as thick as its wall.
