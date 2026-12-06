@@ -52,6 +52,20 @@ def _kat_no_coz(katlar: list[dict], sorular: list[Soru]) -> list[int]:
     return out
 
 
+def _gecerli(elemanlar: list, kat_no: int, sorular: list[Soru], taban=lambda e: e.prizma.taban) -> list:
+    """Elements whose base is a valid polygon of positive area; each other one becomes a question (G4)."""
+    from shapely.validation import explain_validity
+    kalan = []
+    for e in elemanlar:
+        g = shapely_e(taban(e))
+        if g.is_valid and g.area > 0:
+            kalan.append(e)
+        else:
+            sorular.append(Soru(nerede=f"kat{kat_no}:{e.id}", ne="geçersiz taban",
+                                ayrinti=f"{explain_validity(g)}, alan {g.area:.0f} mm²; eleman modellenmedi"))
+    return kalan
+
+
 def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None, list[Soru]]:
     sorular: list[Soru] = []
     proje = proje or {}
@@ -159,6 +173,13 @@ def cevir(d: dict, proje: dict | None = None, ad: str = "") -> tuple[Bina | None
             merdivenler.append(Merdiven(id=f"kat{no}-merdiven-{kv['kimlik']}", prizma=kova_prizma(kv, c, z0, yuk),
                                         rihtlar=rs, riht_yukseklik=yuk / len(rs) if rs else None,
                                         meta=_meta(kanit=[kv["kimlik"]])))
+        # G4: an element whose base is not a valid polygon is not modelled; it is a question. Generation would
+        # otherwise crash on it (GEOS) or draw it wrongly. Where the reader makes such a base is a reader defect.
+        duvarlar = _gecerli(duvarlar, no, sorular)
+        kolonlar = _gecerli(kolonlar, no, sorular)
+        bosluklar = _gecerli(bosluklar, no, sorular)
+        merdivenler = _gecerli(merdivenler, no, sorular)
+        mahaller = _gecerli(mahaller, no, sorular, lambda m: m.sinir)
         girdi = [dv.prizma.taban for dv in duvarlar] + [ko.prizma.taban for ko in kolonlar] + [m.sinir for m in mahaller]
         dh, rapor = dis_hat(girdi, kurallar["dis_hat"]["kapatma_mm"], kurallar["dis_hat"]["sadelestirme_mm"],
                             kurallar["dis_hat"].get("acma_mm", 0.0),

@@ -157,8 +157,13 @@ row 30 / 30 on every channel. Dev seed 11: `messy` elevation 27 → 30, roof 26 
 
 **G4 · Section generation crash.** `messy` case 14 (seed 7): `GEOSException` in `kesit()` on an invalid prism.
 *Accept:* no crash on the audit benchmark; the invalid prism is either repaired where it is made or raised as a
-question. *5 Dec 2026:* no crash on the audit benchmark any more; the prism came from R1e's false stair (bisected).
-Still open: `kesit()` itself is not guarded against an invalid prism.
+question. *Done* (6 Dec 2026). The prism was a stair well: the detector did not orient riser lines, so a first and
+last riser drawn opposite ways made a zero-area bowtie well. On the 24 real drafts **25 of 219 wells** were such
+bowties; now 0, with the same 219 runs and 55 directions. Riser lines are oriented along the flight (where the prism is
+made); an element whose base is still invalid is not modelled but raised as a question (`geçersiz taban`, adaptor);
+invariant D8 rejects a model with one. The reproduced crash (R1e rule disabled) no longer happens. Main benchmark
+seed 7 unchanged. Tests: risers drawn backwards (well, risers, section C audit), an invalid base becomes a question,
+D8; each fails when its fix is reverted.
 
 ## Product surface
 

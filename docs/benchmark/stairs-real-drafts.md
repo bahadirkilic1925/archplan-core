@@ -66,6 +66,12 @@ The 219 runs include repeats: the same flight on several sheets, and partial run
 The 6 full straight flights have 4 to 11 risers. With a 3.0 m storey, none of them gives a riser between 140 and
 220 mm, so all 6 become questions too. Two were checked by eye: a numbered 4-step flight and an 11-riser flight.
 
+**Well outlines (G4, 6 Dec 2026).** The well of a run is the rectangle of its first and last riser. Drafters draw
+some riser lines from the other end, and the detector did not orient them, so **25 of the 219 wells** were
+zero-area "bowtie" quadrilaterals. On a synthetic case one crashed section generation. The lines of a run are now
+oriented one way: 0 of 219 invalid, with the same 219 runs and 55 directions settled. An element whose base is still
+invalid is not modelled and becomes a question.
+
 **Net result.** No riser height is guessed on these drafts. Real stairs, though, still come out as questions rather
 than as modelled flights. Winders and landings (ROADMAP G1, still open) are the next step.
 

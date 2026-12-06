@@ -48,7 +48,9 @@ as its wall.
   does not compare stairs. *Fixed (R1e):* a run whose rectangle holds a closed polygon is not a flight. Both pass.
 - `messy` case 14: **crash in section generation** (`GEOSException` in `kesit()`, an invalid prism in the model). The
   main benchmark does not run generation. *Cause, by bisection:* the false stair of R1e; with the R1e rule disabled
-  the crash returns, with the R1d fix reverted it does not.
+  the crash returns, with the R1d fix reverted it does not. *Root cause (G4):* the false flight's first and last
+  lines ran opposite ways, so its well was a bowtie; the detector now orients riser lines, and an invalid base is a
+  question. With the R1e rule disabled again the case no longer crashes.
 
 **Instrument defects (the audit was wrong), fixed in V8:**
 

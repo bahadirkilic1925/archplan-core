@@ -457,3 +457,50 @@ def test_a_tread_holding_two_step_numbers_is_not_settled(tmp_path):
     got, q = _read(tmp_path / "plan.dxf", REC)
     assert sum(s.ne == "merdiven yönü" for s in q) == 1
     assert got.katlar[0].merdivenler[0].rihtlar is None
+
+
+# --- G4: riser lines drawn backwards, invalid well ---------------------------------------------------------------
+
+def _backwards(tmp_path):
+    """REC with every second riser LINE drawn from its other end, as drafters do."""
+    dxf_yaz(uret(REC), tmp_path / "raw.dxf")
+    doc = ezdxf.readfile(str(tmp_path / "raw.dxf"))
+    risers = [e for e in doc.modelspace().query("LINE") if e.dxf.layer == "MERDIVEN"]
+    for e in risers[1::2]:
+        e.dxf.start, e.dxf.end = e.dxf.end, e.dxf.start
+    doc.saveas(str(tmp_path / "plan.dxf"))
+    return tmp_path / "plan.dxf"
+
+
+def test_risers_drawn_backwards_give_a_valid_well_and_the_same_risers(tmp_path):
+    """The well [first riser, last riser] was a zero-area bowtie when they were drawn opposite ways, and section
+    generation crashed on it (G4, `GEOSException` in kesit())."""
+    truth = uret(REC)
+    got, _ = _read(_backwards(tmp_path), REC)
+    for kt, kg in zip(truth.katlar, got.katlar):
+        for a, b in zip(kt.merdivenler, kg.merdivenler):
+            w = shapely_e(b.prizma.taban)
+            assert w.is_valid and abs(w.area - shapely_e(a.prizma.taban).area) < 1.0
+    assert _riser_error(truth, got, 0.0) == 0.0
+
+
+def test_section_along_a_backwards_drawn_flight(tmp_path):
+    plan = _backwards(tmp_path)
+    pipeline.run(plan, tmp_path / "out", proje=_proje(REC), denizlik_m=0.9)
+    a = json.loads((tmp_path / "out" / "AUDIT.json").read_text(encoding="utf-8"))
+    assert a["section_C"]["ok"], a["section_C"]
+
+
+def test_an_invalid_base_is_a_question_not_a_crash(tmp_path):
+    """Whatever the reader hands over, an element with an invalid base is not modelled: one question, and the
+    pipeline runs on (G4). Here the well of storey 0 is made a bowtie in the reader's output."""
+    from bina.degismez import kontrol
+    dxf_yaz(uret(REC), tmp_path / "plan.dxf")
+    r = oku(tmp_path / "plan.dxf", denizlik_m=0.9)
+    kv = r.sozluk["kat"][0]["merdiven_kova"][0]
+    s = kv["sinir"]
+    kv["sinir"] = [s[0], s[1], s[3], s[2]]
+    b, q = cevir(r.sozluk, proje=_proje(REC), ad="t")
+    assert [x.ne for x in q if x.nerede.startswith("kat0:")] == ["geçersiz taban"]
+    assert not b.katlar[0].merdivenler and len(b.katlar[1].merdivenler) == 1
+    assert not [i for i in kontrol(b) if i.kod == "D8_TABAN_GECERLI"]

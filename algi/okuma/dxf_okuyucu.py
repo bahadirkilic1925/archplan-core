@@ -217,6 +217,11 @@ def _stair_runs(segs: list[tuple[tuple[float, float], tuple[float, float], str]]
             if abs(s0) > STAIR_REL_TOL * n:
                 continue
             m = ((a2[0] + b2[0]) / 2 - a[0]) * -ty + ((a2[1] + b2[1]) / 2 - a[1]) * tx
+            if (b2[0] - a2[0]) * tx + (b2[1] - a2[1]) * ty < 0:
+                # every riser of a lane runs the same way: a drafter draws some lines backwards, and the well
+                # [a0, b0, b1, a1] of a first and last riser drawn opposite ways is a zero-area bowtie (G4: it
+                # crashed section generation)
+                a2, b2 = b2, a2
             grp.append((m, j, a2, b2))
         grp.sort()
         # the longest chain of equal steps that contains line i; lines in between (the other line of a twin, a grid

@@ -22,6 +22,11 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
   sheet, made an 8-riser "flight", and grid lines a 52 × 20 m one. On the 24 real drafts the stair detector finds the
   same 219 runs, 55 with direction settled, as before. This false flight also caused the section crash on `messy`
   case 14 (G4), found by bisection.
+- **Stair wells drawn as bowties (G4).** The stair detector did not orient riser lines; a first and last riser drawn
+  opposite ways gave a zero-area, self-intersecting well, which crashed section generation. On the 24 real drafts 25
+  of 219 wells were invalid; now 0, the same 219 runs and 55 directions. An element with an invalid base is now a
+  question (`geçersiz taban`) instead of a model element, and invariant D8 rejects such a model. Main benchmark seed
+  7 unchanged.
 - **Benchmark compares stairs (R1e).** The random buildings had no stairs and the comparison ignored them, so an
   invented flight could pass. Most multi-storey cases now carry a straight flight drawn from its own random stream;
   flight count, riser count, every riser line at 1 mm in order and riser height are compared. Seed 7: 3,880 / 3,900,

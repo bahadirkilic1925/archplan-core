@@ -65,3 +65,13 @@ def test_alt_kat_kolonu_ustte_devam_etmiyorsa_D2_YUKARI_kademe_beyani_susturur()
     assert [i.eleman_id for i in ihl if i.kod == "D2_KOLON_SUREKLI_YUKARI"] == [eksik]
     d["kademe"] = True
     assert not [i for i in kontrol(Bina.model_validate(d)) if i.kod == "D2_KOLON_SUREKLI_YUKARI"]
+
+
+def test_gecersiz_taban_D8():
+    """G4: a bowtie base (zero area, self-intersecting) breaks the cuts of generation."""
+    b = uret(Parametre(sekil="dikdortgen", govde=(10000, 10000), kat_sayisi=2))
+    d = b.model_dump()
+    d["katlar"][0]["kolonlar"].append(Kolon(id="kat0-kolon-x", meta=M,
+        prizma=Prizma(taban=P((5000, 5000), (5300, 5300), (5300, 5000), (5000, 5300)), z0=0.0, yukseklik=2800.0)).model_dump())
+    ihl = kontrol(Bina.model_validate(d))
+    assert [i.eleman_id for i in ihl if i.kod == "D8_TABAN_GECERLI"] == ["kat0-kolon-x"]

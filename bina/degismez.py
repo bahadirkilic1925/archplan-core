@@ -36,6 +36,15 @@ def kontrol(bina: Bina) -> list[Ihlal]:
     ortusme_bosluk = float(kr["ortusme_bosluk"])
     d4_pay = float(kr.get("d4_pay_mm", HASSASIYET_MM))
     ihl: list[Ihlal] = []
+    # D8 (G4): every element's base is a valid polygon of positive area. Checked first and alone: the other rules
+    # cut and unite bases, and GEOS raises on an invalid one; the model is rejected either way.
+    for kat in bina.katlar:
+        for e in [*kat.duvarlar, *kat.kolonlar, *kat.kirisler, *kat.dosemeler, *kat.bosluklar, *kat.merdivenler]:
+            g = shapely_e(e.prizma.taban)
+            if not g.is_valid or g.area <= 0:
+                ihl.append(Ihlal("D8_TABAN_GECERLI", e.id, "eleman tabanı geçerli bir çokgen değil", g.area))
+    if ihl:
+        return ihl
     for k0, k1 in zip(bina.katlar, bina.katlar[1:]):
         fark = abs((k0.kot + k0.yukseklik) - k1.kot)
         if fark > HASSASIYET_MM:
