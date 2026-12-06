@@ -67,3 +67,17 @@ with the new ones.
 
 That brings the total back to the figure published before the comparison was corrected, but the rows are not the same:
 the earlier 3,880 counted 11 cases with invented walls as passes.
+
+**Stairs are compared** (6 Dec 2026, R1e). Until then the benchmark buildings had no stairs and the comparison did not
+look at them, which is how a 52 × 20 m flight invented from grid lines passed. Now most multi-storey cases carry a
+straight flight (16–18 risers, going 250–300 mm, width 1.0–1.2 m) on every storey but the top, drawn as office drafts
+draw it: riser LINEs and step numbers. Per storey the number of flights must match (an invented flight is the failure
+class `stair_count`); per flight the riser count (`riser_count`), each riser line's ends at 1 mm in order (riser 1 is
+the bottom step, so a reversed flight fails) and the riser height. The flight comes from a stream of its own, so every
+other part of every case is the same building as before. Acceptance, fixed before the run: `clutter` and `messy`
+≥ 299 / 300.
+
+Seed 7: **3,880 / 3,900**, every row's count and maximum error as before; `clutter` and `messy` 300 / 300. One median
+moved (`rot_30` 0.0666 → 0.0703 mm: the riser lines now enter the error). Development seed 11: every row 300 / 300 but
+`jitter_0.5` 277 / 300, the same 23 cases with and without stairs. Earlier table:
+`history/2026-12-06_before-stairs_table.md`.

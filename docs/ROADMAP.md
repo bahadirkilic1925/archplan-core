@@ -19,9 +19,13 @@ the line-pair filter tested the rectangle's short side instead of the distance b
 **R1e · No stair from grid lines.** On `clutter` the reader made a 52 × 20 m flight of the structural grid, marked
 DOGRULANDI. *Accept:* the main benchmark compares stairs (count, riser lines at 1 mm); `clutter` and `messy` stay ≥
 299/300 with it; audit benchmark `clutter` case 7 and `messy` case 10 pass.
-*Partly done* (5 Dec 2026): a run whose rectangle wholly holds a closed polygon is not a flight; the audit cases pass
-(`clutter` and `messy` section 30 / 30) and the 24 real drafts give the same 219 runs. Still open: the main benchmark
-does not compare stairs.
+*Done* (6 Dec 2026). 5 Dec: a run whose rectangle wholly holds a closed polygon is not a flight; the audit cases pass
+(`clutter` and `messy` section 30 / 30) and the 24 real drafts give the same 219 runs. 6 Dec: the main benchmark
+compares stairs. Most multi-storey cases carry a straight flight (from a stream of its own, so the other parts of each
+case do not change); flight count per storey, riser count, every riser line at 1 mm in order, riser height.
+*Result:* seed 7 3,880 / 3,900, every row's count and maximum error unchanged, `clutter` and `messy` 300 / 300;
+dev seed 11 every row 300 / 300 but `jitter_0.5` 277 (the same 23 cases without stairs). Mutation tests: a reversed
+flight, a riser 2 mm off, a missing riser and an invented flight each fail the case.
 
 **R1b · Walls drawn as one merged outline.** R1 reads walls drawn as their own line pairs. Many drafts draw the
 merged outline instead, so a wall face is split into pieces at every T-junction and one long outer line faces several

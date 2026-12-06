@@ -153,25 +153,26 @@ reader or the generators.
 ## Benchmark
 
 Each case is a random building with known truth: shape T / L / U / rectangle, 1–4 storeys, setbacks, wall
-150–300 mm and column 300–500 mm. It is written to DXF, the file is perturbed independently of the reader, and the result is read back and compared
+150–300 mm and column 300–500 mm, and in most multi-storey cases a straight stair flight of 16–18 risers on every storey
+but the top (its risers are compared line by line, in order, so a flight read the wrong way fails). It is written to DXF, the file is perturbed independently of the reader, and the result is read back and compared
 element by element. Command: `archplan bench --n 300 --seed 7`. Threshold: **1 mm, fixed before the run.** Denominator:
 cases attempted, so crashes and missing models count as failures. Per-case data: [docs/benchmark](docs/benchmark/).
 
 | perturbation | passed / cases | failure classes | median err (mm) | max err (mm) | median questions | s/case | origin-anchored ¹ |
 |---|---|---|---|---|---|---|---|
-| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.469 | 300 |
-| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.425 | 300 |
-| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.433 | 300 |
-| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.418 | 300 |
-| `rot_0.5` | **300 / 300** | — | 0.0985 | 0.1923 | 3.0 | 0.443 | 300 |
-| `rot_30` | **300 / 300** | — | 0.0666 | 0.153 | 3.0 | 0.465 | 300 |
-| `jitter_0.1` | **300 / 300** | — | 0.1647 | 0.2868 | 3.0 | 0.435 | 300 |
-| `jitter_0.5` | **280 / 300** | over_1mm 20 | 0.728 | 1.3146 | 3.0 | 0.446 | 209 |
-| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.364 | 300 |
-| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.542 | 300 |
-| `broken_walls` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.245 | 300 |
-| `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.249 | 300 |
-| `messy` | **300 / 300** | — | 0.1728 | 0.2852 | 3.0 | 0.5 | 300 |
+| `none` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.277 | 300 |
+| `units_mm` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.266 | 300 |
+| `no_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.254 | 300 |
+| `renamed_layers` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.261 | 300 |
+| `rot_0.5` | **300 / 300** | — | 0.0985 | 0.1923 | 3.0 | 0.273 | 300 |
+| `rot_30` | **300 / 300** | — | 0.0703 | 0.153 | 3.0 | 0.28 | 300 |
+| `jitter_0.1` | **300 / 300** | — | 0.1647 | 0.2868 | 3.0 | 0.27 | 300 |
+| `jitter_0.5` | **280 / 300** | over_1mm 20 | 0.728 | 1.3146 | 3.0 | 0.287 | 209 |
+| `no_tags` | **300 / 300** | — | 0.0 | 0.0 | 20.0 | 0.232 | 300 |
+| `line_pairs` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.262 | 300 |
+| `broken_walls` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.308 | 300 |
+| `clutter` | **300 / 300** | — | 0.0 | 0.0 | 3.0 | 0.472 | 300 |
+| `messy` | **300 / 300** | — | 0.1728 | 0.2852 | 3.0 | 0.454 | 300 |
 
 ¹ passed when the model's origin convention (floor-0 wall bbox min) is compared with the truth's instead of aligning the building by one translation; see docs/benchmark/README.md.
 
@@ -286,7 +287,7 @@ projects, metamorphic tests and the measure-first rules above.
   channel. The last four failures, roof plans 5–21 mm off in the composed `messy` row, were the audit's own errors
   (noise at a reflex corner, a wall stub outside its wall rule). The audits also caught pipeline errors that the main
   benchmark could not see (an invented T-junction wall, a stair invented from grid lines, which also crashed section
-  generation); both are fixed. The main benchmark still does not compare stairs.
+  generation); both are fixed. Since R1e the main benchmark compares stairs too, so an invented flight fails there.
 - **A convention the audit shares with the reader.** On walls drawn as loose lines or cut at openings, the audit
   accepts an opening only if a tag within 2 m states its width within 5 mm. Both channels use the same tag format
   (`K1 90/210`, width/height in cm) and the same 600 mm upper bound on wall thickness. A single wrong tag is still

@@ -35,7 +35,7 @@ import re
 import statistics
 import tempfile
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal
 
@@ -43,6 +43,7 @@ import ezdxf
 from ezdxf.math import Matrix44
 from shapely.affinity import rotate as s_rotate
 from shapely.affinity import translate as s_translate
+from shapely.geometry import Point
 from shapely.ops import unary_union
 
 from algi.a1.adaptor import cevir
@@ -81,6 +82,26 @@ def random_parametre(rng: random.Random) -> Parametre:
                      kat_sayisi=katlar, kat_yukseklik=float(rng.choice([2800, 3000, 3200])),
                      duvar_kalinlik=float(rng.choice([150, 200, 250, 300])), kolon=float(rng.choice([300, 350, 400, 500])),
                      kademe=kademe, mahal_sayisi=1)
+
+
+STAIR_RISERS = (16, 17, 18)
+STAIR_GOING_MM = (250.0, 270.0, 280.0, 300.0)
+STAIR_WIDTH_MM = (1000.0, 1100.0, 1200.0)
+
+
+def with_stair(p: Parametre, srng: random.Random) -> Parametre:
+    """R1e: one straight flight on every storey but the top, where it fits in the first room (the generator's
+    rule). Drawn from its OWN stream `srng`, three draws per case whether used or not, so every other part of every
+    case is the same building as without stairs."""
+    st = (srng.choice(STAIR_RISERS), srng.choice(STAIR_GOING_MM), srng.choice(STAIR_WIDTH_MM))
+    if p.kat_sayisi < 2:
+        return p
+    q = replace(p, merdiven=st)
+    try:
+        uret(q)
+    except ValueError:   # "merdiven ilk mahale sığmıyor": a wing corner outside the shape (L/T/U); no flight
+        return p
+    return q
 
 
 def _steps(kind: str, rng: random.Random) -> list[str]:
@@ -257,6 +278,22 @@ def run_case(p: Parametre, kind: str, rng: random.Random, tmp: Path, reader: str
                 best = shapely_e(min(kg.kolonlar, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(gt.centroid)).prizma.taban)
                 err = max(err, gt.hausdorff_distance(best))
                 pairs.append((gt.centroid, best.centroid))
+            # stairs (R1e): the same number of flights per storey (an invented flight fails), each matched to
+            # the nearest; the same riser count; every riser line's ends at 1 mm, in order (the direction is
+            # tested: riser 1 is the bottom step); the riser height.
+            if len(kg.merdivenler) != len(kt.merdivenler):
+                return Result(False, "stair_count", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
+            for m in kt.merdivenler:
+                c = T(shapely_e(m.prizma.taban)).centroid
+                mg = min(kg.merdivenler, key=lambda g: shapely_e(g.prizma.taban).centroid.distance(c))
+                rt, rg = m.rihtlar or [], mg.rihtlar or []
+                if len(rg) != len(rt):
+                    return Result(False, "riser_count", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
+                for a, b in zip(rt, rg):
+                    ta, tb = T(Point(a.a.x, a.a.y)), T(Point(a.b.x, a.b.y))
+                    ga, gb = Point(b.a.x, b.a.y), Point(b.b.x, b.b.y)
+                    err = max(err, min(max(ta.distance(ga), tb.distance(gb)), max(ta.distance(gb), tb.distance(ga))))
+                err = max(err, abs((mg.riht_yukseklik or 0.0) - (m.riht_yukseklik or 0.0)))
             if kind == "no_tags":
                 if kg.bosluklar:   # an opening without a tag must NOT be modelled (height unknown)
                     return Result(False, "invented_opening", questions=nq, seconds=time.perf_counter() - t0), 0.0, []
@@ -345,7 +382,8 @@ def main() -> int:
         tmp = Path(td)
         for kind in (a.only or PERTURBATIONS):
             rng = random.Random(f"{a.seed}-{kind}")
-            res = [run_case(random_parametre(rng), kind, rng, tmp, a.reader) for _ in range(a.n)]
+            srng = random.Random(f"{a.seed}-{kind}-stairs")
+            res = [run_case(with_stair(random_parametre(rng), srng), kind, rng, tmp, a.reader) for _ in range(a.n)]
             fails: dict[str, int] = {}
             for r in res:
                 if not r.ok:

@@ -22,6 +22,10 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
   sheet, made an 8-riser "flight", and grid lines a 52 × 20 m one. On the 24 real drafts the stair detector finds the
   same 219 runs, 55 with direction settled, as before. This false flight also caused the section crash on `messy`
   case 14 (G4), found by bisection.
+- **Benchmark compares stairs (R1e).** The random buildings had no stairs and the comparison ignored them, so an
+  invented flight could pass. Most multi-storey cases now carry a straight flight drawn from its own random stream;
+  flight count, riser count, every riser line at 1 mm in order and riser height are compared. Seed 7: 3,880 / 3,900,
+  every row's count and maximum error unchanged (`clutter`, `messy` 300 / 300; acceptance was ≥ 299).
 - **Audit: roof plans of the `messy` row (V8).** Two instrument defects, the generated roof plans were right. Noise
   at a reflex corner became a 90 mm chamfer in the audit's own outline (now simplified by 0.2 mm before the mitre
   closing), and a non-square wall stub fell outside the audit's wall rule, moving the origin 4.8 mm on a rotated
