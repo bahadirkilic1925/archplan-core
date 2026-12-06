@@ -11,7 +11,7 @@ Principles (see README):
   * Drawing unit is inferred from wall thickness and cross-checked with $INSUNITS;
     disagreement becomes a question, never a silent pick.
   * Text is only a *prior*: it names rooms, gives floor numbers from sheet titles and the
-    door/window type + size from tags such as "K1 90/210" (cm). It never removes geometry.
+    door/window type + size from tags such as "K1(90/210)" or "K1 90/210" (cm). It never removes geometry.
   * Anything the drawing does not state (window sill height, storey alignment) is returned
     as a question (`Soru`) — the model is never filled with an invented value.
 
@@ -53,7 +53,22 @@ FACE_CLUSTER_MM = 2.0
 AXIS_SNAP_DEG = 1.0                       # a rectangle within this of the storey's dominant axes is regularised
 TAG_WIDTH_AGREE_MM = 5.0                  # written opening width vs drawn width: agree -> the WRITTEN value is used
                                           # (a written dimension outranks the drawing); disagree -> CONFLICT question
-_TAG = re.compile(r"^\s*([KP])\s*\d*\s+(\d+(?:[.,]\d+)?)\s*/\s*(\d+(?:[.,]\d+)?)\s*$", re.I)
+# Door/window tag (shared convention with the audit, docs/benchmark/audits.md): TYPE(W/H) or TYPE W/H, in cm, the
+# separator "/", "x" or "×". TYPE is K (door), P (window) or F (glazed door/window, kind not stated) with an optional
+# number. Measured on 24 real drafts (6 Dec 2026): 1,093 typed tags, 1,040 of them TYPE(W/H); the old rule
+# (TYPE W/H only) read 15. Other prefixes in the same form are structural (PZ/PB shear walls, SZ...) and a bare W/H is
+# a COLUMN size, so neither is a door/window tag (a whitelist: an unknown family is never taken for an opening).
+_W = r"(\d+(?:[.,]\d+)?)\s*[/xX×]\s*(\d+(?:[.,]\d+)?)"
+_TAG = re.compile(r"^\s*([KPF])\s*\d*\s*(?:\(\s*" + _W + r"\s*\)|\s" + _W + r")\s*$", re.I)
+
+
+def _tag(text: str) -> tuple[str, float, float] | None:
+    """-> (type letter, width cm, height cm) of a door/window tag, else None."""
+    m = _TAG.match(text or "")
+    if not m:
+        return None
+    w, h = (m.group(2), m.group(3)) if m.group(2) is not None else (m.group(4), m.group(5))
+    return m.group(1).upper(), float(w.replace(",", ".")), float(h.replace(",", "."))
 _AREA = re.compile(r"^\s*\d+(?:[.,]\d+)?\s*m(²|2)\s*$", re.I)
 _TITLE = re.compile(r"PLAN", re.I)
 
@@ -494,8 +509,7 @@ def _merge_broken_walls(polys: list[_Poly], texts: list[_Text], mm: float) -> in
     (a glazing rectangle in the gap, or an empty door gap) agrees with the written width of a nearby tag within
     TAG_WIDTH_AGREE_MM. Two independent channels, geometry and text, must agree; otherwise nothing is merged.
     Returns the number of chains merged. Mutates `polys`."""
-    matches = [(t, _TAG.match(t.text)) for t in texts]
-    tags = [(Point(t.x, t.y), float(m.group(2).replace(",", ".")) * 10.0) for t, m in matches if m]
+    tags = [(Point(t.x, t.y), g[1] * 10.0) for t in texts if (g := _tag(t.text))]
     tol = FACE_CLUSTER_MM / mm
     # squares are excluded: a square column on the same face lines as a wall of its thickness is not a wall piece
     # (benchmark none, cases 210/220: 300 mm walls with 300x300 columns lost a column to the chain)
@@ -755,7 +769,7 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs=
 
         # openings + nearest unused tag (greedy by distance; unmatched -> no height -> question in adaptor)
         openings = [p for p in own if p.kind == "opening"]
-        tags = [(t, m) for t in ftexts if (m := _TAG.match(t.text))]
+        tags = [(t, g) for t in ftexts if (g := _tag(t.text))]
         pairs = sorted(((Point(t.x, t.y).distance(o.geom.centroid) * mm, oi, ti)
                         for oi, o in enumerate(openings) for ti, (t, _) in enumerate(tags)), key=lambda x: x[0])
         o_tag: dict[int, int] = {}
@@ -773,10 +787,10 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs=
                  "tur": {"deger": "dograma"}, "yukseklik_cm": {"deger": None}, "denizlik_cm": {"deger": None},
                  "dograma_cinsi": {"deger": None}}
             if oi in o_tag:
-                _, m = tags[o_tag[oi]]
-                cins = "kapi" if m.group(1).upper() == "K" else "pencere"
-                h_mm = float(m.group(3).replace(",", ".")) * 10.0
-                w_mm = float(m.group(2).replace(",", ".")) * 10.0
+                _, (typ, w_cm, h_cm) = tags[o_tag[oi]]
+                # F: the drafts use it for glazed openings without saying door or window -> asked, not guessed
+                cins = {"K": "kapi", "P": "pencere"}.get(typ)
+                h_mm, w_mm = h_cm * 10.0, w_cm * 10.0
                 b["yukseklik_cm"] = {"deger": h_mm / mm}
                 drawn_mm = o.sides[1] * mm
                 if abs(drawn_mm - w_mm) <= TAG_WIDTH_AGREE_MM:   # two channels agree: written value wins
@@ -786,6 +800,10 @@ def _assemble(yol, polys, texts, frames, unknown, mm, sorular, denizlik_m, runs=
                     sorular.append(Soru(nerede=f"{kid}:{b['kimlik']}", ne="doğrama genişliği ÇELİŞKİ",
                                         ayrinti=f"etiket {w_mm:.0f} mm, çizim {drawn_mm:.1f} mm; çizim kullanıldı (GEÇİCİ)"))
                 b["dograma_cinsi"] = {"deger": cins}
+                if cins is None:
+                    sorular.append(Soru(nerede=f"{kid}:{b['kimlik']}", ne="doğrama cinsi",
+                                        ayrinti=f"{typ} etiketi kapı mı pencere mi söylemiyor; ölçüsüyle açıklık "
+                                                "olarak modellendi (GEÇİCİ)"))
                 if cins == "pencere" and denizlik_m is not None:
                     b["denizlik_cm"] = {"deger": denizlik_m * 1000.0 / mm, "kaynak": "beyan"}
                 elif cins == "pencere":

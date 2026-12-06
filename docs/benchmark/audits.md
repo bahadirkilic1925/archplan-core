@@ -64,9 +64,16 @@ as its wall.
 
 ADR 0004 asks the audit not to reuse the reader's rules. On loose-line and cut walls it still shares one convention
 with it: an opening is a rectangle (or a door gap) whose width a nearby tag states within 5 mm, tags read as
-`K1 90/210` in cm, walls at most 600 mm thick. A wrong width in one tag is caught (the reader raises a CONFLICT and
-uses the drawn width; the audit does not find the opening and fails the elevation). A wrong convention for a whole
-office is not. On closed-polygon walls the audit's opening rule uses no tag.
+`K1(90/210)` or `K1 90/210` in cm with K, P or F as the type, walls at most 600 mm thick. A wrong width in one tag is
+caught (the reader raises a CONFLICT and uses the drawn width; the audit does not find the opening and fails the
+elevation). A wrong convention for a whole office is not. On closed-polygon walls the audit finds the opening
+without a tag, but uses the nearest tag to tell a door (K) from a window and to keep untagged rectangles off the
+facade.
+
+That a shared convention cannot check itself was not hypothetical: until 6 Dec 2026 both channels read only
+`K1 90/210`, the form the synthetic drafts write, while 1,040 of 1,093 typed tags on 24 real drafts are written
+`K3(100/210)` ([tags on real drafts](tags-real-drafts.md)). Every audit passed on synthetic drafts throughout. One
+test table now pins the grammar for the reader and both audit modules (`tests/test_dograma_etiketi.py`).
 
 A second shared convention is the model's origin: the bounding box of the ground floor's **walls**. The audit finds
 walls with its own rule (elongated rectangles), and since V8 it also counts a compact rectangle that is not square

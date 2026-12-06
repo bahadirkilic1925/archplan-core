@@ -56,7 +56,9 @@ STUB_MIN_ASPECT = 1.2     # below this a compact rectangle is a column, never a 
 STUB_THICKNESS_MM = 5.0   # a wall stub is as thick as an elongated wall of its storey, within this
 MIN_SOLID_MM = 10.0   # narrower solid intervals are drafting slivers (e.g. a door rectangle 0.1 mm off its wall);
                       # the thinnest real body is a partition of ~80 mm
-_TAG = re.compile(r"^\s*[KP]\d*\s+\d+(?:[.,]\d+)?\s*/\s*\d", re.I)
+# door/window tag: TYPE(W/H) or TYPE W/H in cm, TYPE K/P/F (shared convention with the reader, audits.md)
+_W = r"(\d+(?:[.,]\d+)?)\s*[/xX×]\s*(\d+(?:[.,]\d+)?)"
+_TAG = re.compile(r"^\s*([KPF])\s*\d*\s*(?:\(\s*" + _W + r"\s*\)|\s" + _W + r")\s*$", re.I)
 
 
 @dataclass

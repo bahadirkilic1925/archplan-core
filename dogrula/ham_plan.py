@@ -47,7 +47,9 @@ FREE = 0.1             # share of a side that may touch a solid and still count 
 ELONGATED = 1.2        # an opening's long side is at least this many times its depth
 TAG_NEAR_MM = 2000.0
 TAG_WIDTH_AGREE_MM = 5.0
-_TAG = re.compile(r"^\s*([KP])\s*\d*\s+(\d+(?:[.,]\d+)?)\s*/\s*\d", re.I)
+# door/window tag: TYPE(W/H) or TYPE W/H in cm, TYPE K/P/F (shared convention with the reader, audits.md)
+_W = r"(\d+(?:[.,]\d+)?)\s*[/xX×]\s*(\d+(?:[.,]\d+)?)"
+_TAG = re.compile(r"^\s*([KPF])\s*\d*\s*(?:\(\s*" + _W + r"\s*\)|\s" + _W + r")\s*$", re.I)
 
 
 @dataclass
@@ -200,7 +202,8 @@ def read_storeys(doc, unit: float, frames: list[Polygon], polys_per_frame: list[
     for e in msp.query("TEXT"):
         m = _TAG.match(e.dxf.text or "")
         if m:
-            tags.append((Point(e.dxf.insert.x, e.dxf.insert.y), m.group(1).upper(), float(m.group(2).replace(",", "."))))
+            w = m.group(2) if m.group(2) is not None else m.group(4)
+            tags.append((Point(e.dxf.insert.x, e.dxf.insert.y), m.group(1).upper(), float(w.replace(",", "."))))
     segs_all = _segments(msp)
     arcs = list(msp.query("ARC"))
     out = []

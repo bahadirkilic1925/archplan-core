@@ -1,4 +1,7 @@
-"""Fiziksel değişmezler — modelin kabul sınavı. İhlal varsa model fail-closed reddedilir.
+"""Fiziksel değişmezler — modelin kabul sınavı: `kontrol` ihlalleri listeler; boş liste = kabul.
+
+Not (6 Ara 2026): `kontrol` bugün yalnız testlerden çağrılır, `pipeline.run` onu çalıştırmaz; ihlalli bir model
+yine çizim üretir (yol haritası V9).
 
 Hata sınıfı 'sessizce yanlış değer'dir (G1 hükmü); sayaç değil bu değişmezler yakalar.
 Sabitler kurallar/degismez.yaml'da (S2); kodda eşik literal'i yok (bekçi).

@@ -61,6 +61,18 @@ snapped vertex is listed in the report.
 *Accept:* synthetic generator emits interior partitions. Rooms are matched at 1 mm, and two names without a partition
 are still reported, not split.
 
+**R9 · Door/window tags as real drafts write them.** *Done* (6 Dec 2026). On 24 real drafts 1,040 of 1,093 typed
+tags are written `K3(100/210)`; reader and audits read only `K1 90/210`, the synthetic form (15 tags). The grammar is
+shared, so no audit could notice. *Accept:* both forms read by the reader and both audit modules; structural families
+in the same form (PZ, SZ, PB) and bare sizes are not tags; a synthetic draft retagged to `TYPE(W/H)` gives the same
+model and passes every audit. *Result:* 15 → 1,025 tags read (the other 68 are structural); undoing the change in
+any of the three modules fails a test ([report](benchmark/tags-real-drafts.md)).
+
+**R8 · The whole reader on the 24 real drafts.** The stair and tag measurements read only what they needed. On the
+first real draft the whole reader ran 16 minutes and produced no storey (the unit could not be inferred).
+*Accept:* every draft read within a stated time, each one either a model or questions naming why; per-draft counts
+of storeys, walls, openings and questions published; then the tag/drawing width disagreement rate.
+
 ## Generation (turet)
 
 **G1 · Stairs from plan projection.** *Done.* A straight flight is read from the plan's riser lines (loose LINEs:
@@ -161,9 +173,15 @@ question. *Done* (6 Dec 2026). The prism was a stair well: the detector did not 
 last riser drawn opposite ways made a zero-area bowtie well. On the 24 real drafts **25 of 219 wells** were such
 bowties; now 0, with the same 219 runs and 55 directions. Riser lines are oriented along the flight (where the prism is
 made); an element whose base is still invalid is not modelled but raised as a question (`geçersiz taban`, adaptor);
-invariant D8 rejects a model with one. The reproduced crash (R1e rule disabled) no longer happens. Main benchmark
+invariant D8 flags a model with one (in tests only: see V9, the invariants are not run in the pipeline). The reproduced crash (R1e rule disabled) no longer happens. Main benchmark
 seed 7 unchanged. Tests: risers drawn backwards (well, risers, section C audit), an invalid base becomes a question,
 D8; each fails when its fix is reverted.
+
+**V9 · Run the model invariants in the pipeline.** `bina/degismez.kontrol` (D1 storey stacking, D2 column
+continuity, D3 openings inside walls, D5 outline, D8 valid bases) is called only by tests; `pipeline.run` never calls
+it, so a model breaking an invariant still produces drawings, and only the independent audits can catch it.
+*Accept:* the pipeline runs `kontrol` and a violation becomes a question or stops the run, as each rule states; the
+main benchmark and the audit benchmark are run before and after, and every row that changes is explained.
 
 ## Product surface
 

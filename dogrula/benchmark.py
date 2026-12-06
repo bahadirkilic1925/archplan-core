@@ -62,7 +62,7 @@ LAYER_ALIASES = {"DUVAR": ["DUVAR", "WALL", "A-WALL", "Duv_dis", "TUĞLA", "BİM
                  "KAPI": ["KAPI", "A-DOOR", "Doğrama", "DOGRAMA", "0"],
                  "PENCERE": ["PENCERE", "A-GLAZ", "Doğrama", "DOGRAMA", "0"],
                  "CERCEVE": ["CERCEVE", "PAFTA", "Defpoints", "0"]}
-_TAG = re.compile(r"^\s*[KP]\d*\s+\d")
+_TAG = re.compile(r"^\s*[KPF]\s*\d*\s*[\s(]\s*\d", re.I)   # a door/window tag in either form (audits.md)
 
 
 def random_parametre(rng: random.Random) -> Parametre:

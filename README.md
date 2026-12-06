@@ -147,6 +147,7 @@ reader or the generators.
 | Roof-plan audit: the eaves outline in the roof-plan FILE vs the raw plan's top storey offset by the declared eaves, 1 mm; fails on eaves 5 mm off, 5 mm too wide, or a roof on the wrong storey's outline (setback) | `tests/test_cati_denetim.py` |
 | Dimension audit: every DIMENSION on sections and elevations re-measured from the geometry drawn in the same file at 1 mm (text, anchoring, storey chain, overall height and width); fails on a wrong text, a point 5 mm off, a missing chain link, a body 5 mm wider; passes with and without a plinth (ground slab below ±0.00) | `tests/test_olcu.py` |
 | Audits on line-drawn and cut walls (V7): one building drawn three ways gives the audit the same cut intervals and facade openings at 1 mm; the full chain passes on each style; a cut wall 5 mm off, a deleted window and eaves 5 mm off still fail on a line-drawn plan; grid lines, door leaves and stair flights are not walls, one tag names one opening, a 30x60 column is not a window, a door gap is read from its swing arc | `tests/test_ham_plan.py` |
+| Door/window tags in both forms, `K3(100/210)` (most real drafts) and `K1 90/210`: one table pins the grammar for the reader and both audit modules; a retagged draft gives the same model and passes every audit; structural tags (PZ, SZ, PB) and bare column sizes are not tags; an F tag asks door or window | `tests/test_dograma_etiketi.py` |
 | English API (`archplan`) builds a model byte-identical to the pipeline's and its audits return the pipeline's numbers | `tests/test_api.py` |
 | CLI end to end (`archplan demo`, `archplan run`) | `tests/test_cli.py` |
 
@@ -289,12 +290,15 @@ projects, metamorphic tests and the measure-first rules above.
   benchmark could not see (an invented T-junction wall, a stair invented from grid lines, which also crashed section
   generation); both are fixed. Since R1e the main benchmark compares stairs too, so an invented flight fails there.
 - **A convention the audit shares with the reader.** On walls drawn as loose lines or cut at openings, the audit
-  accepts an opening only if a tag within 2 m states its width within 5 mm. Both channels use the same tag format
-  (`K1 90/210`, width/height in cm) and the same 600 mm upper bound on wall thickness. A single wrong tag is still
+  accepts an opening only if a tag within 2 m states its width within 5 mm. Both channels use the same tag grammar
+  (`K1(90/210)` or `K1 90/210`, width/height in cm; only K, P and F are doors/windows) and the same 600 mm upper bound
+  on wall thickness. A single wrong tag is still
   caught: the reader asks a CONFLICT question and the audit, not finding the opening, fails the elevation. A wrong
   *convention* is not caught: if an office writes tags in mm or height first, both channels misread alike. On walls
-  drawn as closed polygons the audit finds openings without tags. How often tags and drawings disagree on real
-  drafts is not measured yet.
+  drawn as closed polygons the audit still uses tags to tell doors from windows. On 24 real drafts, 1,040 of 1,093
+  typed tags are written `TYPE(W/H)`; until 6 Dec 2026 reader and audits read only `TYPE W/H`, 15 tags in all
+  ([tags on real drafts](docs/benchmark/tags-real-drafts.md)). How often tags and drawings disagree on real drafts is
+  not measured yet: that needs the whole reader on real drafts (R8).
 - No foundations or sheet packaging in this release.
 
 ## Roadmap

@@ -13,6 +13,10 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
   figure below was wrong for those two rows. Old table: `docs/benchmark/history/2026-12-03_before-shape-width_table.md`.
 
 ### Fixed
+- **Reader and audits: door/window tags written `K3(100/210)` (R9).** Both read only `K1 90/210`, the form the
+  synthetic drafts write. On 24 real drafts 1,040 of 1,093 typed tags use brackets: 15 were read, now 1,025 (the
+  other 68 are structural families such as PZ shear walls, kept out by a K/P/F whitelist). An F tag gives the size
+  and asks whether it is a door or a window. Synthetic drafts are unchanged (same model with either form).
 - **Reader: no wall across a T junction (R1d).** A line pair is a wall only if the distance between the two lines is
   a wall thickness (50–600 mm). The filter looked at the rectangle's short side, so the two end lines of the walls
   either side of a narrow T stem (25 cm long, 4.2 m apart) made a 25 × 420 cm wall. Seed 7: `line_pairs` 292 → 300,
@@ -25,7 +29,8 @@ n = 300 per row, 1 mm) or an audit, before and after; see [CONTRIBUTING](CONTRIB
 - **Stair wells drawn as bowties (G4).** The stair detector did not orient riser lines; a first and last riser drawn
   opposite ways gave a zero-area, self-intersecting well, which crashed section generation. On the 24 real drafts 25
   of 219 wells were invalid; now 0, the same 219 runs and 55 directions. An element with an invalid base is now a
-  question (`geçersiz taban`) instead of a model element, and invariant D8 rejects such a model. Main benchmark seed
+  question (`geçersiz taban`) instead of a model element, and invariant D8 flags such a model (the invariants run in tests, not yet in the pipeline:
+  roadmap V9). Main benchmark seed
   7 unchanged.
 - **Benchmark compares stairs (R1e).** The random buildings had no stairs and the comparison ignored them, so an
   invented flight could pass. Most multi-storey cases now carry a straight flight drawn from its own random stream;
